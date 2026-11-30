@@ -3,6 +3,22 @@ import { extractErrorMessage } from "../utils/errorHandler.js";
 
 const baseURL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
 
+const getCookie = (name) => {
+  if (typeof document === "undefined") return null;
+  const match = document.cookie.match(new RegExp("(^|;\\s*)(" + name + ")=([^;]*)"));
+  return match ? decodeURIComponent(match[3]) : null;
+};
+
+let currentCsrfToken = null;
+
+export const setClientCsrfToken = (token) => {
+  currentCsrfToken = token;
+};
+
+export const getClientCsrfToken = () => {
+  return currentCsrfToken || getCookie("csrfToken");
+};
+
 const api = axios.create({
   baseURL,
   withCredentials: true,
@@ -14,6 +30,10 @@ const api = axios.create({
 
 api.interceptors.request.use(
   (config) => {
+    const csrf = getClientCsrfToken();
+    if (csrf && ["post", "put", "patch", "delete"].includes(config.method?.toLowerCase())) {
+      config.headers["x-csrf-token"] = csrf;
+    }
     return config;
   },
   (error) => {
@@ -23,6 +43,9 @@ api.interceptors.request.use(
 
 api.interceptors.response.use(
   (response) => {
+    if (response.data?.data?.csrfToken) {
+      setClientCsrfToken(response.data.data.csrfToken);
+    }
     return response;
   },
   (error) => {
