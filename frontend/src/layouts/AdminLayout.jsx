@@ -32,6 +32,8 @@ export const AdminLayout = () => {
     ? [{ label: currentTitle }]
     : location.pathname.startsWith("/admin/products/")
     ? [{ label: "Products", to: "/admin/products" }, { label: "Equipment Details" }]
+    : location.pathname.startsWith("/admin/customers/")
+    ? [{ label: "Customers", to: "/admin/customers" }, { label: "Customer Details" }]
     : [{ label: "Admin" }];
 
   return (
