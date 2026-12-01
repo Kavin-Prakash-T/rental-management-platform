@@ -27,10 +27,12 @@ export const AdminLayout = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
 
-  const currentTitle = routeTitleMap[location.pathname] || "Admin";
-  const breadcrumbs = [
-    { label: currentTitle },
-  ];
+  const currentTitle = routeTitleMap[location.pathname];
+  const breadcrumbs = currentTitle
+    ? [{ label: currentTitle }]
+    : location.pathname.startsWith("/admin/products/")
+    ? [{ label: "Products", to: "/admin/products" }, { label: "Equipment Details" }]
+    : [{ label: "Admin" }];
 
   return (
     <div className="flex h-screen bg-surface overflow-hidden">
