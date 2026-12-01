@@ -1,3 +1,11 @@
+export const rupeesToPaise = (rupees) => {
+  const numericAmount = Number(rupees);
+  if (isNaN(numericAmount) || rupees === null || rupees === undefined || rupees === "") {
+    return 0;
+  }
+  return Math.round(numericAmount * 100);
+};
+
 export const paiseToRupees = (paise) => {
   const numericAmount = Number(paise);
   if (isNaN(numericAmount) || paise === null || paise === undefined) {

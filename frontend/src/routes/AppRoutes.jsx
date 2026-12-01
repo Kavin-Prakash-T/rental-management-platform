@@ -3,6 +3,7 @@ import NotFound from "../pages/public/NotFound.jsx";
 import Login from "../pages/admin/Login.jsx";
 import ChangePassword from "../pages/admin/ChangePassword.jsx";
 import Dashboard from "../pages/admin/Dashboard.jsx";
+import Settings from "../pages/admin/Settings.jsx";
 import ProtectedRoute from "./ProtectedRoute.jsx";
 import AdminLayout from "../layouts/AdminLayout.jsx";
 
@@ -44,6 +45,7 @@ export const AppRoutes = () => {
       >
         <Route index element={<Navigate to="/admin/dashboard" replace />} />
         <Route path="dashboard" element={<Dashboard />} />
+        <Route path="settings" element={<Settings />} />
         <Route path="change-password" element={<ChangePassword />} />
       </Route>
 
