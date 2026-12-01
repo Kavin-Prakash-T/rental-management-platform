@@ -1,6 +1,14 @@
-export const formatCurrency = (amount, options = {}) => {
-  const numericAmount = Number(amount);
-  if (isNaN(numericAmount) || amount === null || amount === undefined) {
+export const paiseToRupees = (paise) => {
+  const numericAmount = Number(paise);
+  if (isNaN(numericAmount) || paise === null || paise === undefined) {
+    return 0;
+  }
+  return Number((numericAmount / 100).toFixed(2));
+};
+
+export const formatRupees = (rupees, options = {}) => {
+  const numericAmount = Number(rupees);
+  if (isNaN(numericAmount) || rupees === null || rupees === undefined) {
     return "₹0.00";
   }
 
@@ -17,18 +25,19 @@ export const formatCurrency = (amount, options = {}) => {
   }).format(numericAmount);
 };
 
-export const formatCurrencyCompact = (amount) => {
-  const numericAmount = Number(amount);
-  if (isNaN(numericAmount) || amount === null || amount === undefined) {
-    return "₹0";
-  }
+export const formatCurrency = (paise, options = {}) => {
+  return formatRupees(paiseToRupees(paise), options);
+};
+
+export const formatCurrencyCompact = (paise) => {
+  const rupees = paiseToRupees(paise);
 
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
     notation: "compact",
     maximumFractionDigits: 1,
-  }).format(numericAmount);
+  }).format(rupees);
 };
 
 export default formatCurrency;
