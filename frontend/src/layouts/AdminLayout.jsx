@@ -10,6 +10,7 @@ const routeTitleMap = {
   "/admin/categories": "Categories",
   "/admin/customers": "Customers",
   "/admin/bookings": "Bookings",
+  "/admin/calendar": "Calendar",
   "/admin/inventory": "Inventory",
   "/admin/maintenance": "Maintenance",
   "/admin/invoices": "Invoices",
@@ -34,6 +35,12 @@ export const AdminLayout = () => {
     ? [{ label: "Products", to: "/admin/products" }, { label: "Equipment Details" }]
     : location.pathname.startsWith("/admin/customers/")
     ? [{ label: "Customers", to: "/admin/customers" }, { label: "Customer Details" }]
+    : location.pathname === "/admin/bookings/new"
+    ? [{ label: "Bookings", to: "/admin/bookings" }, { label: "New Booking" }]
+    : location.pathname.match(/^\/admin\/bookings\/[^/]+\/edit$/)
+    ? [{ label: "Bookings", to: "/admin/bookings" }, { label: "Edit Booking" }]
+    : location.pathname.startsWith("/admin/bookings/")
+    ? [{ label: "Bookings", to: "/admin/bookings" }, { label: "Booking Details" }]
     : [{ label: "Admin" }];
 
   return (

@@ -8,6 +8,11 @@ import ProductDetails from "../pages/admin/ProductDetails.jsx";
 import Categories from "../pages/admin/Categories.jsx";
 import Customers from "../pages/admin/Customers.jsx";
 import CustomerDetails from "../pages/admin/CustomerDetails.jsx";
+import Bookings from "../pages/admin/Bookings.jsx";
+import CreateBooking from "../pages/admin/CreateBooking.jsx";
+import EditBooking from "../pages/admin/EditBooking.jsx";
+import BookingDetails from "../pages/admin/BookingDetails.jsx";
+import Calendar from "../pages/admin/Calendar.jsx";
 import Settings from "../pages/admin/Settings.jsx";
 import ProtectedRoute from "./ProtectedRoute.jsx";
 import AdminLayout from "../layouts/AdminLayout.jsx";
@@ -55,6 +60,11 @@ export const AppRoutes = () => {
         <Route path="categories" element={<Categories />} />
         <Route path="customers" element={<Customers />} />
         <Route path="customers/:id" element={<CustomerDetails />} />
+        <Route path="bookings" element={<Bookings />} />
+        <Route path="bookings/new" element={<CreateBooking />} />
+        <Route path="bookings/:id" element={<BookingDetails />} />
+        <Route path="bookings/:id/edit" element={<EditBooking />} />
+        <Route path="calendar" element={<Calendar />} />
         <Route path="settings" element={<Settings />} />
         <Route path="change-password" element={<ChangePassword />} />
       </Route>

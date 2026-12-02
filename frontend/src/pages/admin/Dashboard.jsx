@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   IndianRupee,
   CalendarCheck,
@@ -69,6 +70,7 @@ const EXPORT_OPTIONS = [
 ];
 
 export const Dashboard = () => {
+  const navigate = useNavigate();
   const initialBounds = getCurrentMonthBounds();
   const currentYear = new Date().getFullYear();
   const yearOptions = [currentYear - 1, currentYear, currentYear + 1];
@@ -369,9 +371,7 @@ export const Dashboard = () => {
               variant="primary"
               size="sm"
               icon={Plus}
-              onClick={() =>
-                toast("Bookings creation will be available once the Bookings module is added.")
-              }
+              onClick={() => navigate("/admin/bookings/new")}
             >
               New Booking
             </Button>
