@@ -131,12 +131,71 @@ export const Inventory = () => {
   }, []);
 
   useEffect(() => {
-    loadSummaryAndOverdue();
-  }, [loadSummaryAndOverdue]);
+    let isMounted = true;
+    Promise.all([
+      dashboardService.getSummary(),
+      inventoryService.getOverdueRentals(),
+    ])
+      .then(([sumRes, overdueRes]) => {
+        if (!isMounted) return;
+        setOverdueError(null);
+        setSummary(sumRes.data || null);
+        setOverdueRentals(overdueRes.data || []);
+      })
+      .catch((err) => {
+        if (!isMounted) return;
+        setOverdueError(extractErrorMessage(err, "Failed to load inventory status."));
+      })
+      .finally(() => {
+        if (isMounted) {
+          setSummaryLoading(false);
+          setOverdueLoading(false);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   useEffect(() => {
-    loadInventoryTable();
-  }, [loadInventoryTable]);
+    let isMounted = true;
+    const [sortBy, sortOrder] = sortValue.split(":");
+
+    inventoryService
+      .getInventoryOverview({
+        search,
+        category: categoryFilter,
+        page,
+        limit,
+        sortBy,
+        sortOrder,
+      })
+      .then((res) => {
+        if (!isMounted) return;
+        setTableError(null);
+        setInventory(res.data?.inventory || []);
+        setPagination(
+          res.data?.pagination || {
+            page,
+            limit,
+            total: 0,
+            totalPages: 1,
+          }
+        );
+      })
+      .catch((err) => {
+        if (!isMounted) return;
+        setTableError(extractErrorMessage(err, "Failed to load warehouse inventory."));
+      })
+      .finally(() => {
+        if (isMounted) setTableLoading(false);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [search, categoryFilter, sortValue, page, limit]);
 
   const handleRefreshAll = async () => {
     await Promise.all([loadSummaryAndOverdue(), loadInventoryTable()]);
@@ -413,9 +472,9 @@ export const Inventory = () => {
               {productDetail.futureAvailability && (
                 <div className="p-2.5 rounded-lg bg-card border border-border flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="text-text-secondary">
-                    Serviceable Stock: <strong>{productDetail.futureAvailability.serviceableStock}</strong>{" "}
-                    | Overlapping Committed:{" "}
-                    <strong>{productDetail.futureAvailability.overlappingCommitted}</strong>
+                    Total Stock: <strong>{productDetail.futureAvailability.totalQuantity}</strong>{" "}
+                    | Peak Committed / Damaged:{" "}
+                    <strong>{productDetail.futureAvailability.peakReservedQuantity}</strong>
                   </span>
                   <span
                     className={`font-semibold ${

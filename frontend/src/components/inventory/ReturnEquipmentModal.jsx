@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { useForm, useFieldArray, useWatch } from "react-hook-form";
 import { RotateCcw, AlertCircle, Wrench, CheckCircle2 } from "lucide-react";
 import Modal from "../common/Modal.jsx";
@@ -52,19 +52,13 @@ const buildDefaultReturnValues = (booking) => {
   };
 };
 
-export const ReturnEquipmentModal = ({
-  isOpen,
-  onClose,
-  booking,
-  onSuccess,
-}) => {
+const ReturnEquipmentForm = ({ booking, onClose, onSuccess }) => {
   const [serverError, setServerError] = useState("");
 
   const {
     register,
     control,
     handleSubmit,
-    reset,
     formState: { errors, isSubmitting },
   } = useForm({
     defaultValues: buildDefaultReturnValues(booking),
@@ -74,13 +68,6 @@ export const ReturnEquipmentModal = ({
     control,
     name: "items",
   });
-
-  useEffect(() => {
-    if (isOpen && booking) {
-      setServerError("");
-      reset(buildDefaultReturnValues(booking));
-    }
-  }, [isOpen, booking, reset]);
 
   const watchedItems = useWatch({ control, name: "items" });
 
@@ -114,8 +101,6 @@ export const ReturnEquipmentModal = ({
     };
   }, [watchedItems]);
 
-  if (!booking) return null;
-
   const onSubmit = async (data) => {
     setServerError("");
 
@@ -141,7 +126,9 @@ export const ReturnEquipmentModal = ({
     }
 
     if (activeReturnItems.length === 0) {
-      setServerError("Specify a return quantity greater than 0 for at least one equipment item.");
+      setServerError(
+        "Specify a return quantity greater than 0 for at least one equipment item."
+      );
       return;
     }
 
@@ -179,6 +166,200 @@ export const ReturnEquipmentModal = ({
   };
 
   return (
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      {serverError && (
+        <div className="p-3 rounded-lg bg-red-50 border border-red-200 flex items-start gap-2 text-xs text-danger">
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+          <span>{serverError}</span>
+        </div>
+      )}
+
+      {fields.length === 0 ? (
+        <div className="p-6 text-center text-xs text-text-secondary bg-surface rounded-lg border border-border">
+          All issued items on this booking have already been returned.
+        </div>
+      ) : (
+        <div className="space-y-3 max-h-[45vh] overflow-y-auto pr-1">
+          {fields.map((field, index) => {
+            const currentCondition = watchedItems?.[index]?.condition || "good";
+            const isDamagedCondition =
+              currentCondition === "damaged" || currentCondition === "poor";
+
+            return (
+              <div
+                key={field.id}
+                className={`p-4 rounded-xl border space-y-3 ${
+                  isDamagedCondition
+                    ? "bg-red-50/40 border-red-200"
+                    : "bg-surface border-border"
+                }`}
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <p className="text-sm font-semibold text-text-primary">
+                      {field.name}
+                    </p>
+                    <p className="text-xs font-mono text-text-secondary">
+                      {field.sku}
+                    </p>
+                  </div>
+
+                  <div className="text-xs text-right space-y-0.5">
+                    <p className="text-text-secondary">
+                      Issued: <strong className="text-text-primary">{field.issuedQuantity}</strong>{" "}
+                      | Returned: <strong className="text-text-primary">{field.returnedSoFar}</strong>
+                    </p>
+                    <p className="font-semibold text-primary">
+                      Remaining to return: {field.remaining}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-text-primary mb-1">
+                      Return Qty Now (0–{field.remaining})
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      max={field.remaining}
+                      step={1}
+                      className="w-full px-3 py-2 text-sm bg-card border border-border rounded-lg focus:outline-none focus:border-primary"
+                      {...register(`items.${index}.quantity`, {
+                        valueAsNumber: true,
+                        min: { value: 0, message: "Cannot be negative" },
+                        max: {
+                          value: field.remaining,
+                          message: `Max ${field.remaining} remaining`,
+                        },
+                      })}
+                    />
+                    {errors?.items?.[index]?.quantity && (
+                      <p className="text-xs text-danger mt-1">
+                        {errors.items[index].quantity.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-text-primary mb-1">
+                      Return Condition
+                    </label>
+                    <select
+                      className="w-full px-3 py-2 text-sm bg-card border border-border rounded-lg focus:outline-none focus:border-primary"
+                      {...register(`items.${index}.condition`)}
+                    >
+                      {CONDITION_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-text-primary mb-1">
+                      Item Condition Notes
+                    </label>
+                    <input
+                      type="text"
+                      placeholder={
+                        isDamagedCondition
+                          ? "Describe damage for maintenance ticket"
+                          : "Optional inspection note"
+                      }
+                      className="w-full px-3 py-2 text-sm bg-card border border-border rounded-lg focus:outline-none focus:border-primary"
+                      {...register(`items.${index}.notes`, {
+                        maxLength: { value: 500, message: "Max 500 chars" },
+                      })}
+                    />
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-border">
+        <Input
+          label="Check-In Date & Time"
+          type="datetime-local"
+          {...register("returnDate")}
+        />
+
+        <Textarea
+          label="General Return Log Notes"
+          rows={2}
+          placeholder="Returned by venue coordinator, cables counted..."
+          {...register("notes", {
+            maxLength: { value: 1000, message: "Notes cannot exceed 1000 characters" },
+          })}
+        />
+      </div>
+
+      <div className="p-3.5 rounded-lg bg-slate-50 border border-border flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            Serviceable: {returnSummary.serviceableCount}
+          </span>
+          <span
+            className={`inline-flex items-center gap-1 font-medium ${
+              returnSummary.damagedCount > 0 ? "text-danger" : "text-text-secondary"
+            }`}
+          >
+            <Wrench className="w-3.5 h-3.5" />
+            Damaged (to Maintenance): {returnSummary.damagedCount}
+          </span>
+        </div>
+
+        <span className="font-semibold text-text-primary">
+          {returnSummary.totalReturning === 0
+            ? "Select quantities to return"
+            : returnSummary.willCompleteBooking
+            ? "Final Return -> Completes Booking"
+            : "Partial Return -> Booking Stays Issued"}
+        </span>
+      </div>
+
+      <div className="flex items-center justify-end gap-3 pt-2 border-t border-border">
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          onClick={onClose}
+          disabled={isSubmitting}
+        >
+          Cancel
+        </Button>
+        <Button
+          type="submit"
+          variant="primary"
+          size="sm"
+          icon={RotateCcw}
+          isLoading={isSubmitting}
+          disabled={fields.length === 0}
+        >
+          Record Return ({returnSummary.totalReturning} units)
+        </Button>
+      </div>
+    </form>
+  );
+};
+
+export const ReturnEquipmentModal = ({
+  isOpen,
+  onClose,
+  booking,
+  onSuccess,
+}) => {
+  if (!booking) return null;
+
+  const returnLogSignature = (booking.returnLogs || []).length;
+
+  return (
     <Modal
       isOpen={isOpen}
       onClose={onClose}
@@ -186,186 +367,14 @@ export const ReturnEquipmentModal = ({
       description="Record full or partial physical returns and inspect equipment condition."
       maxWidth="max-w-3xl"
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        {serverError && (
-          <div className="p-3 rounded-lg bg-red-50 border border-red-200 flex items-start gap-2 text-xs text-danger">
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-            <span>{serverError}</span>
-          </div>
-        )}
-
-        {fields.length === 0 ? (
-          <div className="p-6 text-center text-xs text-text-secondary bg-surface rounded-lg border border-border">
-            All issued items on this booking have already been returned.
-          </div>
-        ) : (
-          <div className="space-y-3 max-h-[45vh] overflow-y-auto pr-1">
-            {fields.map((field, index) => {
-              const currentCondition = watchedItems?.[index]?.condition || "good";
-              const isDamagedCondition =
-                currentCondition === "damaged" || currentCondition === "poor";
-
-              return (
-                <div
-                  key={field.id}
-                  className={`p-4 rounded-xl border space-y-3 ${
-                    isDamagedCondition
-                      ? "bg-red-50/40 border-red-200"
-                      : "bg-surface border-border"
-                  }`}
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <p className="text-sm font-semibold text-text-primary">
-                        {field.name}
-                      </p>
-                      <p className="text-xs font-mono text-text-secondary">
-                        {field.sku}
-                      </p>
-                    </div>
-
-                    <div className="text-xs text-right space-y-0.5">
-                      <p className="text-text-secondary">
-                        Issued: <strong className="text-text-primary">{field.issuedQuantity}</strong>{" "}
-                        | Returned: <strong className="text-text-primary">{field.returnedSoFar}</strong>
-                      </p>
-                      <p className="font-semibold text-primary">
-                        Remaining to return: {field.remaining}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                      <label className="block text-xs font-medium text-text-primary mb-1">
-                        Return Qty Now (0–{field.remaining})
-                      </label>
-                      <input
-                        type="number"
-                        min={0}
-                        max={field.remaining}
-                        step={1}
-                        className="w-full px-3 py-2 text-sm bg-card border border-border rounded-lg focus:outline-none focus:border-primary"
-                        {...register(`items.${index}.quantity`, {
-                          valueAsNumber: true,
-                          min: { value: 0, message: "Cannot be negative" },
-                          max: {
-                            value: field.remaining,
-                            message: `Max ${field.remaining} remaining`,
-                          },
-                        })}
-                      />
-                      {errors?.items?.[index]?.quantity && (
-                        <p className="text-xs text-danger mt-1">
-                          {errors.items[index].quantity.message}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-medium text-text-primary mb-1">
-                        Return Condition
-                      </label>
-                      <select
-                        className="w-full px-3 py-2 text-sm bg-card border border-border rounded-lg focus:outline-none focus:border-primary"
-                        {...register(`items.${index}.condition`)}
-                      >
-                        {CONDITION_OPTIONS.map((opt) => (
-                          <option key={opt.value} value={opt.value}>
-                            {opt.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-medium text-text-primary mb-1">
-                        Item Condition Notes
-                      </label>
-                      <input
-                        type="text"
-                        placeholder={
-                          isDamagedCondition
-                            ? "Describe damage for maintenance ticket"
-                            : "Optional inspection note"
-                        }
-                        className="w-full px-3 py-2 text-sm bg-card border border-border rounded-lg focus:outline-none focus:border-primary"
-                        {...register(`items.${index}.notes`, {
-                          maxLength: { value: 500, message: "Max 500 chars" },
-                        })}
-                      />
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-border">
-          <Input
-            label="Check-In Date & Time"
-            type="datetime-local"
-            {...register("returnDate")}
-          />
-
-          <Textarea
-            label="General Return Log Notes"
-            rows={2}
-            placeholder="Returned by venue coordinator, cables counted..."
-            {...register("notes", {
-              maxLength: { value: 1000, message: "Notes cannot exceed 1000 characters" },
-            })}
-          />
-        </div>
-
-        <div className="p-3.5 rounded-lg bg-slate-50 border border-border flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              Serviceable: {returnSummary.serviceableCount}
-            </span>
-            <span
-              className={`inline-flex items-center gap-1 font-medium ${
-                returnSummary.damagedCount > 0 ? "text-danger" : "text-text-secondary"
-              }`}
-            >
-              <Wrench className="w-3.5 h-3.5" />
-              Damaged (to Maintenance): {returnSummary.damagedCount}
-            </span>
-          </div>
-
-          <span className="font-semibold text-text-primary">
-            {returnSummary.totalReturning === 0
-              ? "Select quantities to return"
-              : returnSummary.willCompleteBooking
-              ? "Final Return -> Completes Booking"
-              : "Partial Return -> Booking Stays Issued"}
-          </span>
-        </div>
-
-        <div className="flex items-center justify-end gap-3 pt-2 border-t border-border">
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            onClick={onClose}
-            disabled={isSubmitting}
-          >
-            Cancel
-          </Button>
-          <Button
-            type="submit"
-            variant="primary"
-            size="sm"
-            icon={RotateCcw}
-            isLoading={isSubmitting}
-            disabled={fields.length === 0}
-          >
-            Record Return ({returnSummary.totalReturning} units)
-          </Button>
-        </div>
-      </form>
+      {isOpen && (
+        <ReturnEquipmentForm
+          key={`${booking._id}-${returnLogSignature}`}
+          booking={booking}
+          onClose={onClose}
+          onSuccess={onSuccess}
+        />
+      )}
     </Modal>
   );
 };
