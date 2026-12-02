@@ -13,6 +13,7 @@ import CreateBooking from "../pages/admin/CreateBooking.jsx";
 import EditBooking from "../pages/admin/EditBooking.jsx";
 import BookingDetails from "../pages/admin/BookingDetails.jsx";
 import Calendar from "../pages/admin/Calendar.jsx";
+import Inventory from "../pages/admin/Inventory.jsx";
 import Settings from "../pages/admin/Settings.jsx";
 import ProtectedRoute from "./ProtectedRoute.jsx";
 import AdminLayout from "../layouts/AdminLayout.jsx";
@@ -65,6 +66,7 @@ export const AppRoutes = () => {
         <Route path="bookings/:id" element={<BookingDetails />} />
         <Route path="bookings/:id/edit" element={<EditBooking />} />
         <Route path="calendar" element={<Calendar />} />
+        <Route path="inventory" element={<Inventory />} />
         <Route path="settings" element={<Settings />} />
         <Route path="change-password" element={<ChangePassword />} />
       </Route>

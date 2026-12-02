@@ -61,6 +61,16 @@ export const bookingService = {
     });
     return response.data;
   },
+
+  issueBooking: async (id, payload = {}) => {
+    const response = await api.post(`/bookings/${id}/issue`, payload);
+    return response.data;
+  },
+
+  returnBooking: async (id, payload) => {
+    const response = await api.post(`/bookings/${id}/return`, payload);
+    return response.data;
+  },
 };
 
 export default bookingService;

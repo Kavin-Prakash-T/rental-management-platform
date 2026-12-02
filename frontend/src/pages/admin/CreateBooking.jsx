@@ -13,13 +13,14 @@ import productService from "../../services/productService.js";
 import settingsService from "../../services/settingsService.js";
 import { extractErrorMessage } from "../../utils/errorHandler.js";
 
+const generateIdempotencyKey = () =>
+  typeof crypto !== "undefined" && crypto.randomUUID
+    ? crypto.randomUUID()
+    : `bkg-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+
 export const CreateBooking = () => {
   const navigate = useNavigate();
-  const idempotencyKeyRef = useRef(
-    typeof crypto !== "undefined" && crypto.randomUUID
-      ? crypto.randomUUID()
-      : `bkg-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
-  );
+  const idempotencyKeyRef = useRef(null);
 
   const [customers, setCustomers] = useState([]);
   const [products, setProducts] = useState([]);
@@ -75,6 +76,9 @@ export const CreateBooking = () => {
   }, []);
 
   const handleSubmitBooking = async (payload, shouldConfirm) => {
+    if (!idempotencyKeyRef.current) {
+      idempotencyKeyRef.current = generateIdempotencyKey();
+    }
     const res = await bookingService.createBooking(
       payload,
       idempotencyKeyRef.current

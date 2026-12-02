@@ -5,11 +5,12 @@ import {
   Pencil,
   CheckCircle,
   XCircle,
+  Truck,
+  RotateCcw,
   User,
   Phone,
   Mail,
   Calendar,
-  Truck,
   StickyNote,
 } from "lucide-react";
 import toast from "react-hot-toast";
@@ -22,6 +23,8 @@ import Modal from "../../components/common/Modal.jsx";
 import Textarea from "../../components/common/Textarea.jsx";
 import ConfirmDialog from "../../components/common/ConfirmDialog.jsx";
 import BookingTimeline from "../../components/bookings/BookingTimeline.jsx";
+import IssueEquipmentModal from "../../components/inventory/IssueEquipmentModal.jsx";
+import ReturnEquipmentModal from "../../components/inventory/ReturnEquipmentModal.jsx";
 import bookingService from "../../services/bookingService.js";
 import { formatCurrency } from "../../utils/formatCurrency.js";
 import { formatDateTime } from "../../utils/formatDate.js";
@@ -41,6 +44,9 @@ export const BookingDetails = () => {
   const [cancelOpen, setCancelOpen] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
   const [isCancelling, setIsCancelling] = useState(false);
+
+  const [issueOpen, setIssueOpen] = useState(false);
+  const [returnOpen, setReturnOpen] = useState(false);
 
   const fetchBooking = useCallback(async () => {
     setIsLoading(true);
@@ -109,6 +115,8 @@ export const BookingDetails = () => {
 
   const canEdit = booking && ["draft", "confirmed", "issued"].includes(booking.status);
   const canConfirm = booking && booking.status === "draft";
+  const canIssue = booking && booking.status === "confirmed";
+  const canReturn = booking && booking.status === "issued";
   const canCancel = booking && ["draft", "confirmed"].includes(booking.status);
 
   return (
@@ -158,6 +166,28 @@ export const BookingDetails = () => {
                 onClick={() => setConfirmOpen(true)}
               >
                 Confirm Booking
+              </Button>
+            )}
+
+            {canIssue && (
+              <Button
+                variant="primary"
+                size="sm"
+                icon={Truck}
+                onClick={() => setIssueOpen(true)}
+              >
+                Issue Equipment
+              </Button>
+            )}
+
+            {canReturn && (
+              <Button
+                variant="primary"
+                size="sm"
+                icon={RotateCcw}
+                onClick={() => setReturnOpen(true)}
+              >
+                Return Equipment
               </Button>
             )}
 
@@ -270,39 +300,63 @@ export const BookingDetails = () => {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
-                    {(booking.items || []).map((item, idx) => (
-                      <tr key={item._id || idx} className="hover:bg-slate-50/50">
-                        <td className="py-3 px-4">
-                          <Link
-                            to={`/admin/products/${item.product?._id || item.product}`}
-                            className="font-medium text-text-primary hover:text-primary block"
-                          >
-                            {item.name || item.product?.name}
-                          </Link>
-                          <span className="text-xs font-mono text-text-secondary">
-                            {item.sku || item.product?.sku}
-                          </span>
-                        </td>
-                        <td className="py-3 px-4 text-center font-semibold">
-                          {item.quantity}
-                        </td>
-                        <td className="py-3 px-4 text-center text-xs text-text-secondary">
-                          {item.issuedQuantity || 0} / {item.returnedQuantity || 0}
-                          {item.damagedQuantity > 0 && (
-                            <span className="text-danger block">
-                              ({item.damagedQuantity} damaged)
+                    {(booking.items || []).map((item, idx) => {
+                      const issuedQty = item.issuedQuantity || 0;
+                      const returnedQty = item.returnedQuantity || 0;
+                      const damagedQty = item.damagedQuantity || 0;
+                      const serviceableReturned = Math.max(0, returnedQty - damagedQty);
+                      const pendingReturn = Math.max(0, issuedQty - returnedQty);
+
+                      return (
+                        <tr key={item._id || idx} className="hover:bg-slate-50/50">
+                          <td className="py-3 px-4">
+                            <Link
+                              to={`/admin/products/${item.product?._id || item.product}`}
+                              className="font-medium text-text-primary hover:text-primary block"
+                            >
+                              {item.name || item.product?.name}
+                            </Link>
+                            <span className="text-xs font-mono text-text-secondary">
+                              {item.sku || item.product?.sku}
                             </span>
-                          )}
-                        </td>
-                        <td className="py-3 px-4 text-right text-xs text-text-secondary whitespace-nowrap">
-                          {formatCurrency(item.rateSnapshot?.appliedRate || 0)}/
-                          {item.rateSnapshot?.rentalType === "hourly" ? "hr" : "day"}
-                        </td>
-                        <td className="py-3 px-4 text-right font-semibold text-text-primary whitespace-nowrap">
-                          {formatCurrency(item.subtotal || 0)}
-                        </td>
-                      </tr>
-                    ))}
+                          </td>
+                          <td className="py-3 px-4 text-center font-semibold">
+                            {item.quantity}
+                          </td>
+                          <td className="py-3 px-4 text-center text-xs">
+                            <div className="font-medium text-text-primary">
+                              {issuedQty} issued / {returnedQty} returned
+                            </div>
+                            {issuedQty > 0 && (
+                              <div className="flex flex-wrap items-center justify-center gap-1.5 mt-1 text-[11px]">
+                                {serviceableReturned > 0 && (
+                                  <span className="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    {serviceableReturned} serviceable
+                                  </span>
+                                )}
+                                {damagedQty > 0 && (
+                                  <span className="px-1.5 py-0.5 rounded bg-red-50 text-danger border border-red-200">
+                                    {damagedQty} damaged
+                                  </span>
+                                )}
+                                {pendingReturn > 0 && (
+                                  <span className="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">
+                                    {pendingReturn} pending
+                                  </span>
+                                )}
+                              </div>
+                            )}
+                          </td>
+                          <td className="py-3 px-4 text-right text-xs text-text-secondary whitespace-nowrap">
+                            {formatCurrency(item.rateSnapshot?.appliedRate || 0)}/
+                            {item.rateSnapshot?.rentalType === "hourly" ? "hr" : "day"}
+                          </td>
+                          <td className="py-3 px-4 text-right font-semibold text-text-primary whitespace-nowrap">
+                            {formatCurrency(item.subtotal || 0)}
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -419,6 +473,26 @@ export const BookingDetails = () => {
         cancelText="Cancel"
         variant="primary"
         isLoading={isConfirming}
+      />
+
+      <IssueEquipmentModal
+        isOpen={issueOpen}
+        onClose={() => setIssueOpen(false)}
+        booking={booking}
+        onSuccess={async (res) => {
+          toast.success(res.message || "Equipment issued to customer.");
+          await fetchBooking();
+        }}
+      />
+
+      <ReturnEquipmentModal
+        isOpen={returnOpen}
+        onClose={() => setReturnOpen(false)}
+        booking={booking}
+        onSuccess={async (res) => {
+          toast.success(res.message || "Equipment return recorded successfully.");
+          await fetchBooking();
+        }}
       />
 
       <Modal

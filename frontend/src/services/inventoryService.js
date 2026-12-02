@@ -13,9 +13,11 @@ export const inventoryService = {
   getInventoryOverview: async (filters = {}) => {
     const params = {};
     if (filters.category) params.category = filters.category;
-    if (filters.search) params.search = filters.search;
+    if (filters.search && filters.search.trim()) params.search = filters.search.trim();
     if (filters.page) params.page = String(filters.page);
     if (filters.limit) params.limit = String(filters.limit);
+    if (filters.sortBy) params.sortBy = filters.sortBy;
+    if (filters.sortOrder) params.sortOrder = filters.sortOrder;
     const response = await api.get("/inventory", { params });
     return response.data;
   },

@@ -189,8 +189,6 @@ export const BookingForm = ({
 
   useEffect(() => {
     if (!canCheckAvailability) {
-      setAvailabilityResult(null);
-      setAvailabilityError(null);
       return;
     }
 
@@ -211,15 +209,18 @@ export const BookingForm = ({
     };
   }, []);
 
+  const effectiveAvailabilityResult = canCheckAvailability ? availabilityResult : null;
+  const effectiveAvailabilityError = canCheckAvailability ? availabilityError : null;
+
   const availabilityMap = useMemo(() => {
     const map = {};
-    if (availabilityResult?.items) {
-      for (const item of availabilityResult.items) {
+    if (effectiveAvailabilityResult?.items) {
+      for (const item of effectiveAvailabilityResult.items) {
         map[item.product] = item;
       }
     }
     return map;
-  }, [availabilityResult]);
+  }, [effectiveAvailabilityResult]);
 
   const productMap = useMemo(() => {
     const map = new Map();
@@ -489,8 +490,8 @@ export const BookingForm = ({
 
           <AvailabilityIndicator
             isChecking={isCheckingAvailability}
-            availabilityResult={availabilityResult}
-            availabilityError={availabilityError}
+            availabilityResult={effectiveAvailabilityResult}
+            availabilityError={effectiveAvailabilityError}
             onRecheck={runAvailabilityCheck}
             canCheck={canCheckAvailability}
             isConfirmedEdit={initialBooking?.status === "confirmed"}
