@@ -34,6 +34,7 @@ export const StatusBadge = ({ status, className = "" }) => {
     // Inventory & Product statuses
     active: { label: "Active", bg: "bg-emerald-50", text: "text-emerald-700", border: "border-emerald-200" },
     inactive: { label: "Inactive", bg: "bg-slate-100", text: "text-slate-600", border: "border-slate-200" },
+    voided: { label: "Voided", bg: "bg-red-50", text: "text-red-700", border: "border-red-200" },
     available: { label: "Available", bg: "bg-emerald-50", text: "text-emerald-700", border: "border-emerald-200" },
     reserved: { label: "Reserved", bg: "bg-amber-50", text: "text-amber-700", border: "border-amber-200" },
     maintenance: { label: "Maintenance", bg: "bg-red-50", text: "text-red-700", border: "border-red-200" },
