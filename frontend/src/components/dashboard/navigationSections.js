@@ -42,7 +42,7 @@ export const navigationSections = [
       { to: "/admin/invoices", label: "Invoices", icon: Receipt },
       { to: "/admin/payments", label: "Payments", icon: CreditCard },
       { to: "/admin/expenses", label: "Expenses", icon: TrendingDown },
-      { to: "/admin/transportation", label: "Transportation", icon: Truck },
+      { to: "/admin/transport", label: "Transportation", icon: Truck },
     ],
   },
   {

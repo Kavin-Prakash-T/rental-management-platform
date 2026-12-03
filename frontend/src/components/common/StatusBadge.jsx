@@ -22,9 +22,14 @@ export const StatusBadge = ({ status, className = "" }) => {
     refunded: { label: "Refunded", bg: "bg-purple-50", text: "text-purple-700", border: "border-purple-200" },
     reversed: { label: "Reversed", bg: "bg-purple-50", text: "text-purple-700", border: "border-purple-200" },
 
-    // Maintenance statuses
+    // Maintenance & Transport statuses
     scheduled: { label: "Scheduled", bg: "bg-blue-50", text: "text-blue-700", border: "border-blue-200" },
     in_progress: { label: "In Progress", bg: "bg-amber-50", text: "text-amber-700", border: "border-amber-200" },
+    in_transit: { label: "In Transit", bg: "bg-amber-50", text: "text-amber-700", border: "border-amber-200" },
+    collected: { label: "Collected", bg: "bg-emerald-50", text: "text-emerald-700", border: "border-emerald-200" },
+    paid_to_provider: { label: "Paid to Provider", bg: "bg-emerald-50", text: "text-emerald-700", border: "border-emerald-200" },
+    shop_collected: { label: "Shop Collected", bg: "bg-slate-100", text: "text-slate-700", border: "border-slate-200" },
+    customer_direct: { label: "Customer Direct", bg: "bg-blue-50", text: "text-blue-700", border: "border-blue-200" },
 
     // Inventory & Product statuses
     active: { label: "Active", bg: "bg-emerald-50", text: "text-emerald-700", border: "border-emerald-200" },

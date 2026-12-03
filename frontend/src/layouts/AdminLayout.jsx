@@ -16,6 +16,7 @@ const routeTitleMap = {
   "/admin/invoices": "Invoices",
   "/admin/payments": "Payments",
   "/admin/expenses": "Expenses",
+  "/admin/transport": "Transportation",
   "/admin/transportation": "Transportation",
   "/admin/reports": "Reports",
   "/admin/ai-insights": "AI Business Insights",
