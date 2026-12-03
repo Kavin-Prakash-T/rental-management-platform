@@ -11,6 +11,7 @@ import {
   Building2,
   Calendar,
   StickyNote,
+  CreditCard,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import PageHeader from "../../components/common/PageHeader.jsx";
@@ -23,8 +24,14 @@ import Textarea from "../../components/common/Textarea.jsx";
 import InvoiceSummary from "../../components/invoices/InvoiceSummary.jsx";
 import PaymentQRCode from "../../components/invoices/PaymentQRCode.jsx";
 import InvoicePreview from "../../components/invoices/InvoicePreview.jsx";
+import PaymentSummary from "../../components/payments/PaymentSummary.jsx";
+import PaymentHistory from "../../components/payments/PaymentHistory.jsx";
+import PaymentForm from "../../components/payments/PaymentForm.jsx";
+import RefundModal from "../../components/payments/RefundModal.jsx";
 import invoiceService from "../../services/invoiceService.js";
+import paymentService from "../../services/paymentService.js";
 import { downloadBlobFile } from "../../utils/downloadFile.js";
+import { formatCurrency } from "../../utils/formatCurrency.js";
 import { formatDate, formatDateTime } from "../../utils/formatDate.js";
 import { extractErrorMessage } from "../../utils/errorHandler.js";
 
@@ -50,34 +57,58 @@ export const InvoiceDetails = () => {
   const [cancelReason, setCancelReason] = useState("");
   const [isCancelling, setIsCancelling] = useState(false);
 
+  const [payments, setPayments] = useState([]);
+  const [paymentSummaryData, setPaymentSummaryData] = useState(null);
+  const [paymentsLoading, setPaymentsLoading] = useState(true);
+
+  const [paymentFormOpen, setPaymentFormOpen] = useState(false);
+  const [refundTarget, setRefundTarget] = useState(null);
+  const [reverseTarget, setReverseTarget] = useState(null);
+  const [reverseReason, setReverseReason] = useState("");
+  const [isReversing, setIsReversing] = useState(false);
+
   const fetchInvoice = useCallback(async () => {
     setIsLoading(true);
+    setPaymentsLoading(true);
     setError(null);
     try {
-      const res = await invoiceService.getInvoiceById(id);
-      setInvoice(res.data || null);
+      const [invRes, payRes] = await Promise.all([
+        invoiceService.getInvoiceById(id),
+        paymentService.getPaymentsByInvoice(id).catch(() => null),
+      ]);
+      setInvoice(invRes.data || null);
+      setPayments(payRes?.data?.payments || []);
+      setPaymentSummaryData(payRes?.data?.summary || null);
     } catch (err) {
       setError(extractErrorMessage(err, "Failed to load invoice details."));
     } finally {
       setIsLoading(false);
+      setPaymentsLoading(false);
     }
   }, [id]);
 
   useEffect(() => {
     let isMounted = true;
-    invoiceService
-      .getInvoiceById(id)
-      .then((res) => {
+    Promise.all([
+      invoiceService.getInvoiceById(id),
+      paymentService.getPaymentsByInvoice(id).catch(() => null),
+    ])
+      .then(([invRes, payRes]) => {
         if (!isMounted) return;
         setError(null);
-        setInvoice(res.data || null);
+        setInvoice(invRes.data || null);
+        setPayments(payRes?.data?.payments || []);
+        setPaymentSummaryData(payRes?.data?.summary || null);
       })
       .catch((err) => {
         if (!isMounted) return;
         setError(extractErrorMessage(err, "Failed to load invoice details."));
       })
       .finally(() => {
-        if (isMounted) setIsLoading(false);
+        if (isMounted) {
+          setIsLoading(false);
+          setPaymentsLoading(false);
+        }
       });
 
     return () => {
@@ -115,6 +146,29 @@ export const InvoiceDetails = () => {
     }
   };
 
+  const handleReverseSubmit = async (e) => {
+    e.preventDefault();
+    if (!reverseTarget || isReversing) return;
+    setIsReversing(true);
+    try {
+      const res = await paymentService.reversePayment(reverseTarget._id, {
+        ...(reverseReason.trim() ? { reason: reverseReason.trim() } : {}),
+      });
+      toast.success(res.message || "Payment reversed and balance updated.");
+      setReverseTarget(null);
+      setReverseReason("");
+      await fetchInvoice();
+    } catch (err) {
+      toast.error(extractErrorMessage(err, "Failed to reverse payment."));
+    } finally {
+      setIsReversing(false);
+    }
+  };
+
+  const canRecordPayment =
+    invoice &&
+    invoice.status !== "cancelled" &&
+    (invoice.pricing?.outstandingBalance || 0) > 0;
   const canCancel = invoice && invoice.status !== "cancelled";
 
   return (
@@ -151,6 +205,17 @@ export const InvoiceDetails = () => {
 
             {invoice && (
               <>
+                {canRecordPayment && (
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    icon={CreditCard}
+                    onClick={() => setPaymentFormOpen(true)}
+                  >
+                    Record Payment
+                  </Button>
+                )}
+
                 <Button
                   variant="outline"
                   size="sm"
@@ -161,7 +226,7 @@ export const InvoiceDetails = () => {
                 </Button>
 
                 <Button
-                  variant="primary"
+                  variant={canRecordPayment ? "outline" : "primary"}
                   size="sm"
                   icon={Download}
                   isLoading={isDownloading}
@@ -294,6 +359,47 @@ export const InvoiceDetails = () => {
             )}
 
             <InvoiceSummary invoice={invoice} />
+
+            <div className="space-y-4">
+              <PaymentSummary
+                totalPayable={
+                  paymentSummaryData?.totalInvoiceAmount ??
+                  invoice.pricing?.totalInvoiceAmount ??
+                  0
+                }
+                amountCollected={
+                  paymentSummaryData?.totalPaid ??
+                  invoice.pricing?.totalPaid ??
+                  0
+                }
+                outstandingBalance={
+                  paymentSummaryData?.outstandingBalance ??
+                  invoice.pricing?.outstandingBalance ??
+                  0
+                }
+                refundableDeposit={
+                  paymentSummaryData?.refundableDeposit ??
+                  invoice.pricing?.refundableDeposit ??
+                  0
+                }
+                paymentCount={paymentSummaryData?.paymentCount ?? payments.length}
+                isLoading={paymentsLoading}
+              />
+
+              <PaymentHistory
+                payments={payments}
+                isLoading={paymentsLoading}
+                onRetry={fetchInvoice}
+                onRefundDeposit={(p) => setRefundTarget(p)}
+                onReversePayment={(p) => {
+                  setReverseReason("");
+                  setReverseTarget(p);
+                }}
+                onRecordNew={
+                  canRecordPayment ? () => setPaymentFormOpen(true) : undefined
+                }
+              />
+            </div>
           </div>
 
           <div className="lg:col-span-1 space-y-6">
@@ -334,6 +440,74 @@ export const InvoiceDetails = () => {
         invoiceId={invoice?._id}
         invoiceNumber={invoice?.invoiceNumber || ""}
       />
+
+      <PaymentForm
+        isOpen={paymentFormOpen}
+        onClose={() => setPaymentFormOpen(false)}
+        invoice={invoice}
+        booking={invoice?.booking}
+        onSuccess={async (res) => {
+          toast.success(
+            res.message || `Payment ${res.data?.paymentNumber || ""} recorded.`
+          );
+          await fetchInvoice();
+        }}
+      />
+
+      <RefundModal
+        isOpen={Boolean(refundTarget)}
+        onClose={() => setRefundTarget(null)}
+        payment={refundTarget}
+        onSuccess={async (res) => {
+          toast.success(res.message || "Deposit refunded successfully.");
+          await fetchInvoice();
+        }}
+      />
+
+      <Modal
+        isOpen={Boolean(reverseTarget)}
+        onClose={() => setReverseTarget(null)}
+        title="Confirm Payment Reversal"
+        description="Reversing restores this payment amount back onto the invoice outstanding balance."
+        maxWidth="max-w-md"
+      >
+        <form onSubmit={handleReverseSubmit} className="space-y-4">
+          <div className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-900">
+            Reverse payment{" "}
+            <strong className="font-mono">{reverseTarget?.paymentNumber}</strong>{" "}
+            for <strong>{formatCurrency(reverseTarget?.amount || 0)}</strong>?
+          </div>
+
+          <Textarea
+            label="Reversal Reason"
+            rows={3}
+            value={reverseReason}
+            onChange={(e) => setReverseReason(e.target.value)}
+            placeholder="Incorrect amount, failed bank settlement..."
+          />
+
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-border">
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => setReverseTarget(null)}
+              disabled={isReversing}
+            >
+              Keep Payment
+            </Button>
+            <Button
+              type="submit"
+              variant="danger"
+              size="sm"
+              isLoading={isReversing}
+              disabled={isReversing}
+            >
+              Confirm Reversal
+            </Button>
+          </div>
+        </form>
+      </Modal>
 
       <Modal
         isOpen={cancelOpen}

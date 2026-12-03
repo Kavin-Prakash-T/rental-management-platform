@@ -18,6 +18,7 @@ import Maintenance from "../pages/admin/Maintenance.jsx";
 import Transport from "../pages/admin/Transport.jsx";
 import Invoices from "../pages/admin/Invoices.jsx";
 import InvoiceDetails from "../pages/admin/InvoiceDetails.jsx";
+import Payments from "../pages/admin/Payments.jsx";
 import Settings from "../pages/admin/Settings.jsx";
 import ProtectedRoute from "./ProtectedRoute.jsx";
 import AdminLayout from "../layouts/AdminLayout.jsx";
@@ -76,6 +77,7 @@ export const AppRoutes = () => {
         <Route path="transportation" element={<Navigate to="/admin/transport" replace />} />
         <Route path="invoices" element={<Invoices />} />
         <Route path="invoices/:id" element={<InvoiceDetails />} />
+        <Route path="payments" element={<Payments />} />
         <Route path="settings" element={<Settings />} />
         <Route path="change-password" element={<ChangePassword />} />
       </Route>
