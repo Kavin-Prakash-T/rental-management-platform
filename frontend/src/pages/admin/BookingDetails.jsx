@@ -12,6 +12,8 @@ import {
   Mail,
   Calendar,
   StickyNote,
+  Receipt,
+  Download,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import PageHeader from "../../components/common/PageHeader.jsx";
@@ -26,6 +28,8 @@ import BookingTimeline from "../../components/bookings/BookingTimeline.jsx";
 import IssueEquipmentModal from "../../components/inventory/IssueEquipmentModal.jsx";
 import ReturnEquipmentModal from "../../components/inventory/ReturnEquipmentModal.jsx";
 import bookingService from "../../services/bookingService.js";
+import invoiceService from "../../services/invoiceService.js";
+import { downloadBlobFile } from "../../utils/downloadFile.js";
 import { formatCurrency } from "../../utils/formatCurrency.js";
 import { formatDateTime } from "../../utils/formatDate.js";
 import { extractErrorMessage } from "../../utils/errorHandler.js";
@@ -48,12 +52,23 @@ export const BookingDetails = () => {
   const [issueOpen, setIssueOpen] = useState(false);
   const [returnOpen, setReturnOpen] = useState(false);
 
+  const [activeInvoice, setActiveInvoice] = useState(null);
+  const [isGeneratingInvoice, setIsGeneratingInvoice] = useState(false);
+  const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
+
   const fetchBooking = useCallback(async () => {
     setIsLoading(true);
     setError(null);
     try {
-      const res = await bookingService.getBookingById(id);
-      setBooking(res.data || null);
+      const [bookRes, invRes] = await Promise.all([
+        bookingService.getBookingById(id),
+        invoiceService.getInvoices({ booking: id, limit: 10 }).catch(() => null),
+      ]);
+      setBooking(bookRes.data || null);
+      const nonCancelled = (invRes?.data?.invoices || []).find(
+        (inv) => inv.status !== "cancelled"
+      );
+      setActiveInvoice(nonCancelled || null);
     } catch (err) {
       setError(extractErrorMessage(err, "Failed to load booking details."));
     } finally {
@@ -63,12 +78,18 @@ export const BookingDetails = () => {
 
   useEffect(() => {
     let isMounted = true;
-    bookingService
-      .getBookingById(id)
-      .then((res) => {
+    Promise.all([
+      bookingService.getBookingById(id),
+      invoiceService.getInvoices({ booking: id, limit: 10 }).catch(() => null),
+    ])
+      .then(([bookRes, invRes]) => {
         if (!isMounted) return;
         setError(null);
-        setBooking(res.data || null);
+        setBooking(bookRes.data || null);
+        const nonCancelled = (invRes?.data?.invoices || []).find(
+          (inv) => inv.status !== "cancelled"
+        );
+        setActiveInvoice(nonCancelled || null);
       })
       .catch((err) => {
         if (!isMounted) return;
@@ -113,10 +134,47 @@ export const BookingDetails = () => {
     }
   };
 
+  const handleGenerateInvoice = async () => {
+    setIsGeneratingInvoice(true);
+    try {
+      const res = await invoiceService.generateInvoice(id);
+      toast.success(
+        res.message || `Invoice ${res.data?.invoiceNumber || ""} generated.`
+      );
+      if (res.data) {
+        setActiveInvoice(res.data);
+      } else {
+        await fetchBooking();
+      }
+    } catch (err) {
+      toast.error(extractErrorMessage(err, "Failed to generate invoice."));
+    } finally {
+      setIsGeneratingInvoice(false);
+    }
+  };
+
+  const handleDownloadInvoicePdf = async () => {
+    if (!activeInvoice) return;
+    setIsDownloadingPdf(true);
+    try {
+      const blob = await invoiceService.getInvoicePdfBlob(activeInvoice._id);
+      downloadBlobFile(blob, `Invoice-${activeInvoice.invoiceNumber}.pdf`);
+      toast.success(`Downloaded Invoice-${activeInvoice.invoiceNumber}.pdf`);
+    } catch (err) {
+      toast.error(extractErrorMessage(err, "Failed to download PDF invoice."));
+    } finally {
+      setIsDownloadingPdf(false);
+    }
+  };
+
   const canEdit = booking && ["draft", "confirmed", "issued"].includes(booking.status);
   const canConfirm = booking && booking.status === "draft";
   const canIssue = booking && booking.status === "confirmed";
   const canReturn = booking && booking.status === "issued";
+  const canGenerateInvoice =
+    booking &&
+    ["confirmed", "issued", "completed"].includes(booking.status) &&
+    !activeInvoice;
   const canCancel = booking && ["draft", "confirmed"].includes(booking.status);
 
   return (
@@ -189,6 +247,41 @@ export const BookingDetails = () => {
               >
                 Return Equipment
               </Button>
+            )}
+
+            {activeInvoice ? (
+              <>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  icon={Receipt}
+                  onClick={() => navigate(`/admin/invoices/${activeInvoice._id}`)}
+                >
+                  View Invoice ({activeInvoice.invoiceNumber})
+                </Button>
+
+                <Button
+                  variant="outline"
+                  size="sm"
+                  icon={Download}
+                  isLoading={isDownloadingPdf}
+                  onClick={handleDownloadInvoicePdf}
+                >
+                  PDF
+                </Button>
+              </>
+            ) : (
+              canGenerateInvoice && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  icon={Receipt}
+                  isLoading={isGeneratingInvoice}
+                  onClick={handleGenerateInvoice}
+                >
+                  Generate Invoice
+                </Button>
+              )
             )}
 
             {canCancel && (

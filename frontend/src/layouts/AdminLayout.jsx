@@ -42,6 +42,8 @@ export const AdminLayout = () => {
     ? [{ label: "Bookings", to: "/admin/bookings" }, { label: "Edit Booking" }]
     : location.pathname.startsWith("/admin/bookings/")
     ? [{ label: "Bookings", to: "/admin/bookings" }, { label: "Booking Details" }]
+    : location.pathname.startsWith("/admin/invoices/")
+    ? [{ label: "Invoices", to: "/admin/invoices" }, { label: "Invoice Details" }]
     : [{ label: "Admin" }];
 
   return (
