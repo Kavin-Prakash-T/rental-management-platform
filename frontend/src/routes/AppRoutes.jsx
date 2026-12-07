@@ -22,6 +22,7 @@ import Payments from "../pages/admin/Payments.jsx";
 import Expenses from "../pages/admin/Expenses.jsx";
 import Reports from "../pages/admin/Reports.jsx";
 import FAQManagement from "../pages/admin/FAQManagement.jsx";
+import BusinessInsights from "../pages/admin/BusinessInsights.jsx";
 import Settings from "../pages/admin/Settings.jsx";
 import ProtectedRoute from "./ProtectedRoute.jsx";
 import AdminLayout from "../layouts/AdminLayout.jsx";
@@ -84,6 +85,8 @@ export const AppRoutes = () => {
         <Route path="expenses" element={<Expenses />} />
         <Route path="reports" element={<Reports />} />
         <Route path="faqs" element={<FAQManagement />} />
+        <Route path="insights" element={<BusinessInsights />} />
+        <Route path="ai-insights" element={<Navigate to="/admin/insights" replace />} />
         <Route path="settings" element={<Settings />} />
         <Route path="change-password" element={<ChangePassword />} />
       </Route>

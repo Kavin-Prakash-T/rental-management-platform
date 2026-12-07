@@ -49,7 +49,7 @@ export const navigationSections = [
     title: "Business Intelligence",
     items: [
       { to: "/admin/reports", label: "Reports", icon: BarChart3 },
-      { to: "/admin/ai-insights", label: "AI Insights", icon: Bot },
+      { to: "/admin/insights", label: "AI Insights", icon: Bot },
     ],
   },
   {

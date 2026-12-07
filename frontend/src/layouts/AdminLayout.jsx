@@ -19,6 +19,7 @@ const routeTitleMap = {
   "/admin/transport": "Transportation",
   "/admin/transportation": "Transportation",
   "/admin/reports": "Reports",
+  "/admin/insights": "AI Business Insights",
   "/admin/ai-insights": "AI Business Insights",
   "/admin/faqs": "FAQ Management",
   "/admin/settings": "Settings",
