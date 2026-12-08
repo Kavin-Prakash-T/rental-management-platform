@@ -2,13 +2,17 @@ import { useState } from "react";
 import { Send } from "lucide-react";
 import Button from "../common/Button.jsx";
 
-const MAX_LENGTH = 1000;
-
-export const ChatInput = ({ onSend, disabled = false }) => {
+export const ChatInput = ({
+  onSend,
+  disabled = false,
+  maxLength = 1000,
+  placeholder = "Ask about profit margins, top equipment, expenses, or overdue balances...",
+  compact = false,
+}) => {
   const [text, setText] = useState("");
 
   const trimmed = text.trim();
-  const isOverLimit = trimmed.length > MAX_LENGTH;
+  const isOverLimit = trimmed.length > maxLength;
   const canSend = trimmed.length > 0 && !isOverLimit && !disabled;
 
   const submitCurrent = () => {
@@ -32,18 +36,20 @@ export const ChatInput = ({ onSend, disabled = false }) => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="border-t border-border bg-card p-4 space-y-2"
+      className={`border-t border-border bg-card space-y-2 ${
+        compact ? "p-3" : "p-4"
+      }`}
     >
-      <div className="flex items-end gap-3">
+      <div className="flex items-end gap-2.5">
         <div className="flex-1 relative">
           <textarea
-            rows={2}
+            rows={compact ? 1 : 2}
             value={text}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={handleKeyDown}
             disabled={disabled}
-            placeholder="Ask about profit margins, top equipment, expenses, or overdue balances..."
-            aria-label="Ask business insights question"
+            placeholder={placeholder}
+            aria-label="Chat message input"
             className={`w-full resize-none rounded-xl border bg-surface px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-secondary focus:bg-card focus:outline-none focus:ring-2 transition-colors disabled:opacity-60 ${
               isOverLimit
                 ? "border-danger focus:border-danger focus:ring-danger/20"
@@ -55,23 +61,29 @@ export const ChatInput = ({ onSend, disabled = false }) => {
         <Button
           type="submit"
           variant="primary"
-          size="md"
+          size={compact ? "sm" : "md"}
           icon={Send}
           disabled={!canSend}
           isLoading={disabled}
-          className="shrink-0 h-11 px-4"
+          className={compact ? "shrink-0 h-10 px-3" : "shrink-0 h-11 px-4"}
         >
-          Send
+          {compact ? "" : "Send"}
         </Button>
       </div>
 
       <div className="flex items-center justify-between text-[11px] text-text-secondary px-1">
         <span>
-          Press <kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-border font-mono text-[10px]">Enter</kbd> to send ·{" "}
-          <kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-border font-mono text-[10px]">Shift + Enter</kbd> for new line
+          <kbd className="px-1 py-0.5 rounded bg-slate-100 border border-border font-mono text-[10px]">
+            Enter
+          </kbd>{" "}
+          to send ·{" "}
+          <kbd className="px-1 py-0.5 rounded bg-slate-100 border border-border font-mono text-[10px]">
+            Shift+Enter
+          </kbd>{" "}
+          new line
         </span>
         <span className={isOverLimit ? "text-danger font-semibold" : ""}>
-          {text.length}/{MAX_LENGTH}
+          {text.length}/{maxLength}
         </span>
       </div>
     </form>

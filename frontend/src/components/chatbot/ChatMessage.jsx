@@ -1,5 +1,5 @@
 import ReactMarkdown from "react-markdown";
-import { Bot, User, Database, AlertTriangle } from "lucide-react";
+import { Bot, User, Database, AlertTriangle, HelpCircle } from "lucide-react";
 import { formatDateTime } from "../../utils/formatDate.js";
 
 const TOOL_LABELS = {
@@ -18,6 +18,8 @@ const safeHref = (href) => {
   if (
     trimmed.startsWith("https://") ||
     trimmed.startsWith("http://") ||
+    trimmed.startsWith("tel:") ||
+    trimmed.startsWith("mailto:") ||
     trimmed.startsWith("/")
   ) {
     return trimmed;
@@ -152,6 +154,13 @@ export const ChatMessage = ({ message }) => {
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface border border-border text-[10px] font-medium text-text-primary">
               <Database className="w-3 h-3 text-primary" />
               {TOOL_LABELS[message.toolUsed] || message.toolUsed}
+            </span>
+          )}
+
+          {!isUser && message.matchedFaq?.category && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-medium text-emerald-800">
+              <HelpCircle className="w-3 h-3 text-primary" />
+              FAQ: {message.matchedFaq.category}
             </span>
           )}
         </div>

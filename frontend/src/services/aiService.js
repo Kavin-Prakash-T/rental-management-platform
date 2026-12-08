@@ -1,9 +1,13 @@
 import api from "./api.js";
 
 const MAX_HISTORY_MESSAGES = 6;
-const MAX_MESSAGE_LENGTH = 1000;
+const MAX_ADMIN_MESSAGE_LENGTH = 1000;
+const MAX_PUBLIC_MESSAGE_LENGTH = 500;
 
-export const sanitizeChatHistory = (messages = []) => {
+export const sanitizeChatHistory = (
+  messages = [],
+  maxLength = MAX_ADMIN_MESSAGE_LENGTH
+) => {
   if (!Array.isArray(messages)) return [];
 
   return messages
@@ -19,7 +23,7 @@ export const sanitizeChatHistory = (messages = []) => {
     .slice(-MAX_HISTORY_MESSAGES)
     .map((m) => ({
       role: m.role,
-      content: m.content.trim().slice(0, MAX_MESSAGE_LENGTH),
+      content: m.content.trim().slice(0, maxLength),
     }));
 };
 
@@ -27,9 +31,12 @@ export const aiService = {
   sendAdminChatMessage: async ({ message, history = [] }) => {
     const trimmedMessage = String(message || "")
       .trim()
-      .slice(0, MAX_MESSAGE_LENGTH);
+      .slice(0, MAX_ADMIN_MESSAGE_LENGTH);
 
-    const sanitizedHistory = sanitizeChatHistory(history);
+    const sanitizedHistory = sanitizeChatHistory(
+      history,
+      MAX_ADMIN_MESSAGE_LENGTH
+    );
 
     const response = await api.post(
       "/admin/ai/chat",
@@ -38,6 +45,27 @@ export const aiService = {
         history: sanitizedHistory,
       },
       { timeout: 35000 }
+    );
+    return response.data;
+  },
+
+  sendPublicChatMessage: async ({ message, history = [] }) => {
+    const trimmedMessage = String(message || "")
+      .trim()
+      .slice(0, MAX_PUBLIC_MESSAGE_LENGTH);
+
+    const sanitizedHistory = sanitizeChatHistory(
+      history,
+      MAX_PUBLIC_MESSAGE_LENGTH
+    );
+
+    const response = await api.post(
+      "/public/chat",
+      {
+        message: trimmedMessage,
+        history: sanitizedHistory,
+      },
+      { timeout: 30000 }
     );
     return response.data;
   },

@@ -1,6 +1,8 @@
 import { Bot } from "lucide-react";
 
-export const TypingIndicator = () => {
+export const TypingIndicator = ({
+  label = "Querying verified business analytics...",
+}) => {
   return (
     <div className="flex items-start gap-3">
       <div className="w-8 h-8 rounded-lg bg-icon-bg text-primary border border-emerald-200 flex items-center justify-center shrink-0">
@@ -14,7 +16,7 @@ export const TypingIndicator = () => {
           <span className="w-2 h-2 rounded-full bg-primary animate-bounce" />
         </div>
         <span className="text-xs text-text-secondary font-medium">
-          Querying verified business analytics...
+          {label}
         </span>
       </div>
     </div>

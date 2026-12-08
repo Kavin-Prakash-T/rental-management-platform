@@ -2,33 +2,53 @@ import { useState, useCallback, useRef } from "react";
 import aiService, { sanitizeChatHistory } from "../services/aiService.js";
 import { extractErrorMessage } from "../utils/errorHandler.js";
 
-const WELCOME_MESSAGE = {
-  id: "welcome-msg",
-  role: "assistant",
-  isWelcome: true,
-  timestamp: new Date().toISOString(),
-  content: [
-    "### Welcome to RentSphere Executive Business Insights",
-    "",
-    "I am your read-only business analytics advisor powered by live RentSphere database metrics. Ask about:",
-    "- **Monthly profit & margin comparisons** (Accrual vs. Cash basis)",
-    "- **Top revenue equipment** & **underutilized fleet capacity**",
-    "- **Operating expenses** by category & **outstanding customer receivables**",
-  ].join("\n"),
+const buildWelcomeMessage = (mode = "admin", businessName = "RentSphere Event Rentals") => {
+  if (mode === "public") {
+    return {
+      id: "welcome-public",
+      role: "assistant",
+      isWelcome: true,
+      timestamp: new Date().toISOString(),
+      content: [
+        `Hello! Welcome to **${businessName}**.`,
+        "",
+        "I can help answer questions about our rental equipment, daily and hourly rates, transportation options, booking steps, and store policies.",
+      ].join("\n"),
+    };
+  }
+
+  return {
+    id: "welcome-msg",
+    role: "assistant",
+    isWelcome: true,
+    timestamp: new Date().toISOString(),
+    content: [
+      "### Welcome to RentSphere Executive Business Insights",
+      "",
+      "I am your read-only business analytics advisor powered by live RentSphere database metrics. Ask about:",
+      "- **Monthly profit & margin comparisons** (Accrual vs. Cash basis)",
+      "- **Top revenue equipment** & **underutilized fleet capacity**",
+      "- **Operating expenses** by category & **outstanding customer receivables**",
+    ].join("\n"),
+  };
 };
 
-const classifyChatError = (err, fallbackData = null) => {
-  if (fallbackData?.source === "fallback" && fallbackData?.error) {
-    const lower = String(fallbackData.error).toLowerCase();
+const classifyChatError = (err, fallbackData = null, maxLength = 1000) => {
+  if (fallbackData?.source === "fallback") {
+    const lower = String(fallbackData.error || "").toLowerCase();
     if (lower.includes("quota") || lower.includes("rate") || lower.includes("429")) {
       return {
         type: "quota",
-        message: "AI assistant quota or rate limit was reached upstream. Please wait a moment and retry.",
+        message:
+          fallbackData.message ||
+          "Assistant quota or rate limit was reached upstream. Please wait a moment and retry.",
       };
     }
     return {
       type: "upstream",
-      message: fallbackData.message || "AI service could not complete this request. Please retry.",
+      message:
+        fallbackData.message ||
+        "AI assistant could not complete this request right now. Please try again or contact our shop directly.",
     };
   }
 
@@ -38,25 +58,32 @@ const classifyChatError = (err, fallbackData = null) => {
   if (status === 401 || status === 403) {
     return {
       type: "auth",
-      message: serverMsg || "Your admin session expired or is unauthorized. Please log in again.",
+      message:
+        serverMsg ||
+        "Your session expired or is unauthorized. Please log in again.",
     };
   }
   if (status === 429) {
     return {
       type: "rate_limit",
-      message: serverMsg || "Too many chat requests. Please wait a minute before trying again.",
+      message:
+        serverMsg ||
+        "Too many chat requests. Please wait a moment before sending another message.",
     };
   }
   if (status === 400) {
     return {
       type: "validation",
-      message: serverMsg || "Your message could not be validated. Keep messages under 1000 characters.",
+      message:
+        serverMsg ||
+        `Your message could not be validated. Keep messages under ${maxLength} characters.`,
     };
   }
   if (!err?.response) {
     return {
       type: "network",
-      message: "Network or timeout error reaching the RentSphere AI backend. Verify your connection and retry.",
+      message:
+        "Network or timeout error reaching the RentSphere assistant. Verify your connection and retry.",
     };
   }
 
@@ -70,12 +97,16 @@ const classifyChatError = (err, fallbackData = null) => {
 
   return {
     type: "server",
-    message: serverMsg || "Failed to generate business insights. Please try again.",
+    message: serverMsg || "Unable to get a response right now. Please try again.",
   };
 };
 
-export const useChat = () => {
-  const [messages, setMessages] = useState([WELCOME_MESSAGE]);
+export const useChat = ({ mode = "admin", businessName = "RentSphere Event Rentals" } = {}) => {
+  const maxLength = mode === "public" ? 500 : 1000;
+
+  const [messages, setMessages] = useState(() => [
+    buildWelcomeMessage(mode, businessName),
+  ]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const inFlightRef = useRef(false);
@@ -84,10 +115,10 @@ export const useChat = () => {
     async (rawText, { skipUserAppend = false } = {}) => {
       const trimmed = String(rawText || "").trim();
       if (!trimmed || inFlightRef.current) return;
-      if (trimmed.length > 1000) {
+      if (trimmed.length > maxLength) {
         setError({
           type: "validation",
-          message: "Message cannot exceed 1000 characters.",
+          message: `Message cannot exceed ${maxLength} characters.`,
           failedPrompt: trimmed,
         });
         return;
@@ -97,7 +128,7 @@ export const useChat = () => {
       inFlightRef.current = true;
       setIsLoading(true);
 
-      const historySnapshot = sanitizeChatHistory(messages);
+      const historySnapshot = sanitizeChatHistory(messages, maxLength);
 
       if (!skipUserAppend) {
         const userMsg = {
@@ -110,15 +141,21 @@ export const useChat = () => {
       }
 
       try {
-        const res = await aiService.sendAdminChatMessage({
-          message: trimmed,
-          history: historySnapshot,
-        });
+        const res =
+          mode === "public"
+            ? await aiService.sendPublicChatMessage({
+                message: trimmed,
+                history: historySnapshot,
+              })
+            : await aiService.sendAdminChatMessage({
+                message: trimmed,
+                history: historySnapshot,
+              });
 
         const payload = res.data || {};
 
         if (payload.source === "fallback") {
-          const classified = classifyChatError(null, payload);
+          const classified = classifyChatError(null, payload, maxLength);
           setError({
             ...classified,
             failedPrompt: trimmed,
@@ -131,8 +168,9 @@ export const useChat = () => {
           role: "assistant",
           content:
             payload.message ||
-            "No insights content was returned for this query.",
+            "No response content was returned for this query.",
           toolUsed: payload.toolUsed || null,
+          matchedFaq: payload.matchedFaq || null,
           source: payload.source || "groq_llm",
           tokensUsed: payload.tokensUsed || 0,
           upstreamNotice:
@@ -142,7 +180,7 @@ export const useChat = () => {
 
         setMessages((prev) => [...prev, assistantMsg]);
       } catch (err) {
-        const classified = classifyChatError(err);
+        const classified = classifyChatError(err, null, maxLength);
         setError({
           ...classified,
           failedPrompt: trimmed,
@@ -152,7 +190,7 @@ export const useChat = () => {
         setIsLoading(false);
       }
     },
-    [messages]
+    [messages, mode, maxLength]
   );
 
   const retryLast = useCallback(() => {
@@ -165,12 +203,11 @@ export const useChat = () => {
     setError(null);
     setMessages([
       {
-        ...WELCOME_MESSAGE,
+        ...buildWelcomeMessage(mode, businessName),
         id: `welcome-${Date.now()}`,
-        timestamp: new Date().toISOString(),
       },
     ]);
-  }, []);
+  }, [mode, businessName]);
 
   return {
     messages,
