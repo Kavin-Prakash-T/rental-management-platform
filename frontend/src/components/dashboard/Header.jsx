@@ -1,9 +1,11 @@
+import { useNavigate } from "react-router-dom";
 import { Menu, Bell } from "lucide-react";
 import useAuth from "../../hooks/useAuth.js";
 import Breadcrumb from "../common/Breadcrumb.jsx";
 
 export const Header = ({ onMenuClick, breadcrumbs = [] }) => {
   const { admin } = useAuth();
+  const navigate = useNavigate();
 
   return (
     <header className="h-16 bg-card border-b border-border px-4 sm:px-6 flex items-center justify-between shrink-0 sticky top-0 z-20 shadow-2xs">
@@ -30,7 +32,9 @@ export const Header = ({ onMenuClick, breadcrumbs = [] }) => {
 
         <button
           type="button"
-          className="p-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-slate-100 transition-colors relative"
+          onClick={() => navigate("/admin/settings?tab=notifications")}
+          title="Email notification logs & reminders"
+          className="p-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-slate-100 transition-colors relative cursor-pointer"
           aria-label="Notifications"
         >
           <Bell className="w-5 h-5" />

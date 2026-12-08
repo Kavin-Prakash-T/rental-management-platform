@@ -50,6 +50,14 @@ api.interceptors.response.use(
   },
   (error) => {
     error.extractedMessage = extractErrorMessage(error);
+    const reqUrl = String(error.config?.url || "");
+    if (
+      error.response?.status === 401 &&
+      !reqUrl.includes("/auth/") &&
+      typeof window !== "undefined"
+    ) {
+      window.dispatchEvent(new CustomEvent("rentsphere:unauthorized"));
+    }
     return Promise.reject(error);
   }
 );

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   Building2,
   CreditCard,
@@ -50,7 +50,10 @@ const TABS = [
 ];
 
 export const Settings = () => {
-  const [activeTab, setActiveTab] = useState("business");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tabParam = searchParams.get("tab");
+  const activeTab = TABS.some((t) => t.id === tabParam) ? tabParam : "business";
+
   const [pendingTab, setPendingTab] = useState(null);
   const [settings, setSettings] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -120,13 +123,13 @@ export const Settings = () => {
       setPendingTab(tabId);
       return;
     }
-    setActiveTab(tabId);
+    setSearchParams(tabId === "business" ? {} : { tab: tabId }, { replace: true });
   };
 
   const confirmTabSwitch = () => {
     if (pendingTab) {
       setHasUnsavedChanges(false);
-      setActiveTab(pendingTab);
+      setSearchParams(pendingTab === "business" ? {} : { tab: pendingTab }, { replace: true });
       setPendingTab(null);
     }
   };

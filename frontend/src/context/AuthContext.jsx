@@ -36,6 +36,16 @@ export const AuthProvider = ({ children }) => {
     };
   }, []);
 
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      setAdmin(null);
+    };
+    window.addEventListener("rentsphere:unauthorized", handleUnauthorized);
+    return () => {
+      window.removeEventListener("rentsphere:unauthorized", handleUnauthorized);
+    };
+  }, []);
+
   const login = async (email, password) => {
     const result = await authService.login({ email, password });
     if (result.success && result.data?.admin) {
