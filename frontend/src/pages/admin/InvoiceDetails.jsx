@@ -28,6 +28,7 @@ import PaymentSummary from "../../components/payments/PaymentSummary.jsx";
 import PaymentHistory from "../../components/payments/PaymentHistory.jsx";
 import PaymentForm from "../../components/payments/PaymentForm.jsx";
 import RefundModal from "../../components/payments/RefundModal.jsx";
+import NotificationHistory from "../../components/notifications/NotificationHistory.jsx";
 import invoiceService from "../../services/invoiceService.js";
 import paymentService from "../../services/paymentService.js";
 import { downloadBlobFile } from "../../utils/downloadFile.js";
@@ -66,6 +67,7 @@ export const InvoiceDetails = () => {
   const [reverseTarget, setReverseTarget] = useState(null);
   const [reverseReason, setReverseReason] = useState("");
   const [isReversing, setIsReversing] = useState(false);
+  const [notificationRefreshKey, setNotificationRefreshKey] = useState(0);
 
   const fetchInvoice = useCallback(async () => {
     setIsLoading(true);
@@ -79,6 +81,7 @@ export const InvoiceDetails = () => {
       setInvoice(invRes.data || null);
       setPayments(payRes?.data?.payments || []);
       setPaymentSummaryData(payRes?.data?.summary || null);
+      setNotificationRefreshKey((k) => k + 1);
     } catch (err) {
       setError(extractErrorMessage(err, "Failed to load invoice details."));
     } finally {
@@ -398,6 +401,16 @@ export const InvoiceDetails = () => {
                 onRecordNew={
                   canRecordPayment ? () => setPaymentFormOpen(true) : undefined
                 }
+              />
+
+              <NotificationHistory
+                mode="scoped"
+                entityIds={[invoice._id, ...payments.map((p) => p._id)]}
+                recipientEmail={invoice.customer?.email || ""}
+                expectedTypes={["invoice_generated", "payment_receipt"]}
+                refreshKey={notificationRefreshKey}
+                title="Invoice & Receipt Email Notifications"
+                subtitle="Delivery status for generated PDF invoice and payment receipt emails"
               />
             </div>
           </div>

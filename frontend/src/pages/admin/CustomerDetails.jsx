@@ -22,6 +22,7 @@ import Modal from "../../components/common/Modal.jsx";
 import ConfirmDialog from "../../components/common/ConfirmDialog.jsx";
 import CustomerForm from "../../components/customers/CustomerForm.jsx";
 import CustomerHistory from "../../components/customers/CustomerHistory.jsx";
+import NotificationHistory from "../../components/notifications/NotificationHistory.jsx";
 import customerService from "../../services/customerService.js";
 import { extractErrorMessage } from "../../utils/errorHandler.js";
 import { formatDate } from "../../utils/formatDate.js";
@@ -360,6 +361,25 @@ export const CustomerDetails = () => {
             error={historyError}
             onRetry={fetchCustomerAndHistory}
           />
+
+          {!historyLoading && (
+            <NotificationHistory
+              mode="scoped"
+              entityIds={[
+                ...bookings.map((b) => b._id),
+                ...payments.map((p) => p._id),
+              ]}
+              recipientEmail={customer.email || ""}
+              showEntityLinks
+              title="Customer Email Notification History"
+              subtitle="Status of automated booking, invoice, payment receipt, and reminder emails"
+              emptyMessage={
+                customer.email
+                  ? "No email notifications have been logged for this customer yet."
+                  : "This customer does not have an email address on file."
+              }
+            />
+          )}
         </>
       )}
 

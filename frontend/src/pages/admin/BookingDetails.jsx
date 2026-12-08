@@ -32,6 +32,7 @@ import PaymentSummary from "../../components/payments/PaymentSummary.jsx";
 import PaymentHistory from "../../components/payments/PaymentHistory.jsx";
 import PaymentForm from "../../components/payments/PaymentForm.jsx";
 import RefundModal from "../../components/payments/RefundModal.jsx";
+import NotificationHistory from "../../components/notifications/NotificationHistory.jsx";
 import bookingService from "../../services/bookingService.js";
 import invoiceService from "../../services/invoiceService.js";
 import paymentService from "../../services/paymentService.js";
@@ -68,6 +69,7 @@ export const BookingDetails = () => {
   const [reverseTarget, setReverseTarget] = useState(null);
   const [reverseReason, setReverseReason] = useState("");
   const [isReversing, setIsReversing] = useState(false);
+  const [notificationRefreshKey, setNotificationRefreshKey] = useState(0);
 
   const fetchBooking = useCallback(async () => {
     setIsLoading(true);
@@ -84,6 +86,7 @@ export const BookingDetails = () => {
       );
       setActiveInvoice(nonCancelled || null);
       setBookingPayments(payRes?.data?.payments || []);
+      setNotificationRefreshKey((k) => k + 1);
     } catch (err) {
       setError(extractErrorMessage(err, "Failed to load booking details."));
     } finally {
@@ -634,6 +637,29 @@ export const BookingDetails = () => {
                         ? () => setPaymentFormOpen(true)
                         : undefined
                     }
+                  />
+
+                  <NotificationHistory
+                    mode="scoped"
+                    entityIds={[
+                      booking._id,
+                      ...(activeInvoice?._id ? [activeInvoice._id] : []),
+                      ...bookingPayments.map((p) => p._id),
+                    ]}
+                    recipientEmail={booking.customer?.email || ""}
+                    expectedTypes={[
+                      "booking_confirmation",
+                      "equipment_issued",
+                      "invoice_generated",
+                      "payment_receipt",
+                      "upcoming_return_reminder",
+                      "rental_completed",
+                    ]}
+                    refreshKey={notificationRefreshKey}
+                    bookingId={booking._id}
+                    canSendReturnReminder={booking.status === "issued"}
+                    title="Customer Email Notifications"
+                    subtitle="Delivery status for booking confirmations, issuance, invoices, receipts, and reminders"
                   />
                 </div>
               );

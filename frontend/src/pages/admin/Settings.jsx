@@ -18,6 +18,7 @@ import BusinessInformationForm from "../../components/settings/BusinessInformati
 import PaymentSettingsForm from "../../components/settings/PaymentSettingsForm.jsx";
 import RentalPolicyForm from "../../components/settings/RentalPolicyForm.jsx";
 import NotificationSettingsForm from "../../components/settings/NotificationSettingsForm.jsx";
+import NotificationHistory from "../../components/notifications/NotificationHistory.jsx";
 import settingsService from "../../services/settingsService.js";
 import { extractErrorMessage } from "../../utils/errorHandler.js";
 
@@ -42,8 +43,8 @@ const TABS = [
   },
   {
     id: "notifications",
-    label: "Reminders",
-    description: "Return reminder schedule",
+    label: "Notifications",
+    description: "Reminders & email logs",
     icon: Bell,
   },
 ];
@@ -217,33 +218,44 @@ export const Settings = () => {
             })}
           </nav>
 
-          <div className="lg:col-span-3 bg-card rounded-xl border border-border shadow-2xs p-6">
-            {activeTab === "business" && (
-              <BusinessInformationForm
-                settings={settings}
-                onSave={handleSave}
-                onDirtyChange={setHasUnsavedChanges}
-              />
-            )}
-            {activeTab === "payments" && (
-              <PaymentSettingsForm
-                settings={settings}
-                onSave={handleSave}
-                onDirtyChange={setHasUnsavedChanges}
-              />
-            )}
-            {activeTab === "policies" && (
-              <RentalPolicyForm
-                settings={settings}
-                onSave={handleSave}
-                onDirtyChange={setHasUnsavedChanges}
-              />
-            )}
+          <div className="lg:col-span-3 space-y-6">
+            <div className="bg-card rounded-xl border border-border shadow-2xs p-6">
+              {activeTab === "business" && (
+                <BusinessInformationForm
+                  settings={settings}
+                  onSave={handleSave}
+                  onDirtyChange={setHasUnsavedChanges}
+                />
+              )}
+              {activeTab === "payments" && (
+                <PaymentSettingsForm
+                  settings={settings}
+                  onSave={handleSave}
+                  onDirtyChange={setHasUnsavedChanges}
+                />
+              )}
+              {activeTab === "policies" && (
+                <RentalPolicyForm
+                  settings={settings}
+                  onSave={handleSave}
+                  onDirtyChange={setHasUnsavedChanges}
+                />
+              )}
+              {activeTab === "notifications" && (
+                <NotificationSettingsForm
+                  settings={settings}
+                  onSave={handleSave}
+                  onDirtyChange={setHasUnsavedChanges}
+                />
+              )}
+            </div>
+
             {activeTab === "notifications" && (
-              <NotificationSettingsForm
-                settings={settings}
-                onSave={handleSave}
-                onDirtyChange={setHasUnsavedChanges}
+              <NotificationHistory
+                mode="global"
+                showEntityLinks
+                title="Customer Email Notification Logs"
+                subtitle="Monitor automated booking, invoice, payment receipt, and reminder emails and retry failures"
               />
             )}
           </div>
