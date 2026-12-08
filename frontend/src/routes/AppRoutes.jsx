@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom";
+import Home from "../pages/public/Home.jsx";
 import NotFound from "../pages/public/NotFound.jsx";
 import Login from "../pages/admin/Login.jsx";
 import ChangePassword from "../pages/admin/ChangePassword.jsx";
@@ -27,32 +28,10 @@ import Settings from "../pages/admin/Settings.jsx";
 import ProtectedRoute from "./ProtectedRoute.jsx";
 import AdminLayout from "../layouts/AdminLayout.jsx";
 
-const LandingPlaceholder = () => (
-  <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-surface text-center">
-    <div className="w-16 h-16 rounded-2xl bg-icon-bg flex items-center justify-center text-primary font-bold text-2xl mb-4 shadow-sm">
-      RS
-    </div>
-    <h1 className="text-3xl font-bold text-text-primary tracking-tight">
-      RentSphere
-    </h1>
-    <p className="text-sm text-text-secondary mt-2 max-w-md">
-      Event Equipment Rental and Business Management System.
-    </p>
-    <div className="mt-6 flex items-center gap-3">
-      <a
-        href="/admin/login"
-        className="px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white text-sm font-medium transition-colors"
-      >
-        Admin Portal
-      </a>
-    </div>
-  </div>
-);
-
 export const AppRoutes = () => {
   return (
     <Routes>
-      <Route path="/" element={<LandingPlaceholder />} />
+      <Route path="/" element={<Home />} />
       <Route path="/admin/login" element={<Login />} />
 
       <Route
