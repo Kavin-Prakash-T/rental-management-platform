@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Bot, Trash2, ShieldCheck } from "lucide-react";
-import Button from "../common/Button.jsx";
+import { Bot, ShieldCheck } from "lucide-react";
 import ChatMessage from "./ChatMessage.jsx";
 import ChatInput from "./ChatInput.jsx";
 import SuggestedQuestions from "./SuggestedQuestions.jsx";
@@ -15,7 +14,6 @@ export const BusinessChatbot = () => {
     error,
     sendMessage,
     retryLast,
-    clearConversation,
     dismissError,
   } = useChat();
 
@@ -45,17 +43,6 @@ export const BusinessChatbot = () => {
             </p>
           </div>
         </div>
-
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          icon={Trash2}
-          disabled={isLoading || isFreshConversation}
-          onClick={clearConversation}
-        >
-          Clear Conversation
-        </Button>
       </div>
 
       {/* Scrollable Message Thread */}

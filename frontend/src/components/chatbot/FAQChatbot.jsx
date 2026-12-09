@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Bot, Minus, Trash2, X } from "lucide-react";
+import { Bot, Minus, X } from "lucide-react";
 import { useChat } from "../../hooks/useChat.js";
 import ChatMessage from "./ChatMessage.jsx";
 import ChatInput from "./ChatInput.jsx";
@@ -27,7 +27,6 @@ export const FAQChatbot = ({
     error,
     sendMessage,
     retryLast,
-    clearConversation,
     dismissError,
   } = useChat({ mode: "public", businessName });
 
@@ -62,18 +61,6 @@ export const FAQChatbot = ({
         </div>
 
         <div className="flex items-center gap-1 shrink-0">
-          {hasUserMessages && (
-            <button
-              type="button"
-              onClick={clearConversation}
-              disabled={isLoading}
-              title="Clear conversation"
-              aria-label="Clear conversation"
-              className="p-1.5 rounded-lg text-emerald-100 hover:text-white hover:bg-white/15 transition-colors disabled:opacity-50"
-            >
-              <Trash2 className="w-4 h-4" />
-            </button>
-          )}
           {onMinimize && (
             <button
               type="button"

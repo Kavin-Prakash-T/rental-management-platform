@@ -1,9 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
-  Building2,
   CreditCard,
-  FileText,
   Bell,
   RefreshCw,
 } from "lucide-react";
@@ -13,9 +11,7 @@ import Button from "../../components/common/Button.jsx";
 import Skeleton from "../../components/common/Skeleton.jsx";
 import ErrorState from "../../components/common/ErrorState.jsx";
 import ConfirmDialog from "../../components/common/ConfirmDialog.jsx";
-import BusinessInformationForm from "../../components/settings/BusinessInformationForm.jsx";
 import PaymentSettingsForm from "../../components/settings/PaymentSettingsForm.jsx";
-import RentalPolicyForm from "../../components/settings/RentalPolicyForm.jsx";
 import NotificationSettingsForm from "../../components/settings/NotificationSettingsForm.jsx";
 import NotificationHistory from "../../components/notifications/NotificationHistory.jsx";
 import settingsService from "../../services/settingsService.js";
@@ -23,22 +19,10 @@ import { extractErrorMessage } from "../../utils/errorHandler.js";
 
 const TABS = [
   {
-    id: "business",
-    label: "Business Info",
-    description: "Name, contact & address",
-    icon: Building2,
-  },
-  {
     id: "payments",
     label: "Payments, Tax & Fees",
     description: "UPI, GST, deposits & transport",
     icon: CreditCard,
-  },
-  {
-    id: "policies",
-    label: "Rental Policies",
-    description: "Terms, cancellation & damage",
-    icon: FileText,
   },
   {
     id: "notifications",
@@ -51,7 +35,7 @@ const TABS = [
 export const Settings = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const tabParam = searchParams.get("tab");
-  const activeTab = TABS.some((t) => t.id === tabParam) ? tabParam : "business";
+  const activeTab = TABS.some((t) => t.id === tabParam) ? tabParam : "payments";
 
   const [pendingTab, setPendingTab] = useState(null);
   const [settings, setSettings] = useState(null);
@@ -122,13 +106,13 @@ export const Settings = () => {
       setPendingTab(tabId);
       return;
     }
-    setSearchParams(tabId === "business" ? {} : { tab: tabId }, { replace: true });
+    setSearchParams(tabId === "payments" ? {} : { tab: tabId }, { replace: true });
   };
 
   const confirmTabSwitch = () => {
     if (pendingTab) {
       setHasUnsavedChanges(false);
-      setSearchParams(pendingTab === "business" ? {} : { tab: pendingTab }, { replace: true });
+      setSearchParams(pendingTab === "payments" ? {} : { tab: pendingTab }, { replace: true });
       setPendingTab(null);
     }
   };
@@ -137,7 +121,7 @@ export const Settings = () => {
     <div className="space-y-6">
       <PageHeader
         title="Business Settings"
-        subtitle="Manage shop profile, invoicing, tax rates, security deposits, policies, and customer reminders"
+        subtitle="Manage invoicing, UPI, tax rates, security deposits, and customer reminders"
         actions={
           <Button
             variant="outline"
@@ -213,22 +197,8 @@ export const Settings = () => {
 
           <div className="lg:col-span-3 space-y-6">
             <div className="bg-card rounded-xl border border-border shadow-2xs p-6">
-              {activeTab === "business" && (
-                <BusinessInformationForm
-                  settings={settings}
-                  onSave={handleSave}
-                  onDirtyChange={setHasUnsavedChanges}
-                />
-              )}
               {activeTab === "payments" && (
                 <PaymentSettingsForm
-                  settings={settings}
-                  onSave={handleSave}
-                  onDirtyChange={setHasUnsavedChanges}
-                />
-              )}
-              {activeTab === "policies" && (
-                <RentalPolicyForm
                   settings={settings}
                   onSave={handleSave}
                   onDirtyChange={setHasUnsavedChanges}

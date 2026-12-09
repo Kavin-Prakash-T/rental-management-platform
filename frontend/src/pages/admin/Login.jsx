@@ -122,7 +122,7 @@ export const Login = () => {
 
         <div className="mt-8 pt-6 border-t border-border text-center">
           <p className="text-xs text-text-secondary">
-            Single-tenant administrative management portal.
+            Administrative management portal.
           </p>
         </div>
       </div>

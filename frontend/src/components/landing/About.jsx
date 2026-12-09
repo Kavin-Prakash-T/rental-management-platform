@@ -27,41 +27,52 @@ export const About = ({ business = STATIC_BUSINESS_INFO }) => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-          <div className="p-5 sm:p-6 rounded-2xl border border-border bg-surface/60 space-y-2.5">
-            <div className="w-10 h-10 rounded-xl bg-icon-bg text-primary flex items-center justify-center">
-              <FileText className="w-5 h-5" />
-            </div>
-            <h3 className="text-base font-semibold text-text-primary">
-              Clear Rental Terms
+        <div id="policies" className="space-y-4">
+          <div className="space-y-1">
+            <span className="text-xs font-semibold text-primary uppercase tracking-wider">
+              Rental Policies
+            </span>
+            <h3 className="text-lg sm:text-xl font-bold text-text-primary tracking-tight">
+              Terms, Cancellation &amp; Equipment Care
             </h3>
-            <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-              {policies.termsAndConditions}
-            </p>
           </div>
 
-          <div className="p-5 sm:p-6 rounded-2xl border border-border bg-surface/60 space-y-2.5">
-            <div className="w-10 h-10 rounded-xl bg-icon-bg text-primary flex items-center justify-center">
-              <RefreshCw className="w-5 h-5" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            <div className="p-5 sm:p-6 rounded-2xl border border-border bg-surface/60 space-y-2.5">
+              <div className="w-10 h-10 rounded-xl bg-icon-bg text-primary flex items-center justify-center">
+                <FileText className="w-5 h-5" />
+              </div>
+              <h4 className="text-base font-semibold text-text-primary">
+                Clear Rental Terms
+              </h4>
+              <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
+                {policies.termsAndConditions}
+              </p>
             </div>
-            <h3 className="text-base font-semibold text-text-primary">
-              Cancellation Policy
-            </h3>
-            <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-              {policies.cancellationPolicy}
-            </p>
-          </div>
 
-          <div className="p-5 sm:p-6 rounded-2xl border border-border bg-surface/60 space-y-2.5">
-            <div className="w-10 h-10 rounded-xl bg-icon-bg text-primary flex items-center justify-center">
-              <ShieldCheck className="w-5 h-5" />
+            <div className="p-5 sm:p-6 rounded-2xl border border-border bg-surface/60 space-y-2.5">
+              <div className="w-10 h-10 rounded-xl bg-icon-bg text-primary flex items-center justify-center">
+                <RefreshCw className="w-5 h-5" />
+              </div>
+              <h4 className="text-base font-semibold text-text-primary">
+                Cancellation Policy
+              </h4>
+              <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
+                {policies.cancellationPolicy}
+              </p>
             </div>
-            <h3 className="text-base font-semibold text-text-primary">
-              Deposit &amp; Equipment Care
-            </h3>
-            <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-              {policies.damagePolicy}
-            </p>
+
+            <div className="p-5 sm:p-6 rounded-2xl border border-border bg-surface/60 space-y-2.5">
+              <div className="w-10 h-10 rounded-xl bg-icon-bg text-primary flex items-center justify-center">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <h4 className="text-base font-semibold text-text-primary">
+                Deposit &amp; Equipment Care
+              </h4>
+              <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
+                {policies.damagePolicy}
+              </p>
+            </div>
           </div>
         </div>
       </div>

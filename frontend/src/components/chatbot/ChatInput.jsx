@@ -71,17 +71,7 @@ export const ChatInput = ({
         </Button>
       </div>
 
-      <div className="flex items-center justify-between text-[11px] text-text-secondary px-1">
-        <span>
-          <kbd className="px-1 py-0.5 rounded bg-slate-100 border border-border font-mono text-[10px]">
-            Enter
-          </kbd>{" "}
-          to send ·{" "}
-          <kbd className="px-1 py-0.5 rounded bg-slate-100 border border-border font-mono text-[10px]">
-            Shift+Enter
-          </kbd>{" "}
-          new line
-        </span>
+      <div className="flex items-center justify-end text-[11px] text-text-secondary px-1">
         <span className={isOverLimit ? "text-danger font-semibold" : ""}>
           {text.length}/{maxLength}
         </span>
