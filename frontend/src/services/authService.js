@@ -19,12 +19,6 @@ export const authService = {
     const response = await api.get("/auth/me");
     return response.data;
   },
-
-  changePassword: async (passwords) => {
-    const response = await api.patch("/auth/change-password", passwords);
-    setClientCsrfToken(null);
-    return response.data;
-  },
 };
 
 export default authService;

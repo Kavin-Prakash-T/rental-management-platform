@@ -1,69 +1,74 @@
-import Admin from "../models/Admin.js";
+import crypto from "crypto";
 import ApiError from "../utils/ApiError.js";
 import { signToken, generateCsrfToken } from "../utils/jwt.js";
 
-export const login = async (email, password) => {
-  const normalizedEmail = email.toLowerCase().trim();
-  const admin = await Admin.findOne({ email: normalizedEmail }).select("+password");
+const safeEqual = (a, b) => {
+  const hashA = crypto.createHash("sha256").update(String(a ?? "")).digest();
+  const hashB = crypto.createHash("sha256").update(String(b ?? "")).digest();
+  return crypto.timingSafeEqual(hashA, hashB);
+};
 
-  if (!admin) {
-    throw ApiError.unauthorized("Invalid email or password");
+export const getConfiguredAdmin = () => {
+  const name = (process.env.ADMIN_USER || process.env.ADMIN_NAME || "Admin").trim();
+  const email = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD ?? "";
+
+  if (!email || !password) {
+    throw ApiError.internal(
+      "Admin credentials (ADMIN_EMAIL, ADMIN_PASSWORD) are not configured on the server"
+    );
   }
 
-  if (!admin.isActive) {
-    throw ApiError.forbidden("Admin account has been deactivated. Please contact support.");
+  const pwdVersion = crypto
+    .createHash("sha256")
+    .update(`${email}:${password}`)
+    .digest("hex")
+    .slice(0, 16);
+
+  return {
+    name,
+    email,
+    password,
+    role: "admin",
+    isActive: true,
+    pwdVersion,
+  };
+};
+
+export const toPublicAdmin = (envAdmin) => ({
+  name: envAdmin.name,
+  email: envAdmin.email,
+  role: envAdmin.role,
+  isActive: envAdmin.isActive,
+});
+
+export const login = async (identifier, password) => {
+  const envAdmin = getConfiguredAdmin();
+  const normalizedInput = String(identifier || "").trim().toLowerCase();
+
+  const matchesEmail = safeEqual(normalizedInput, envAdmin.email);
+  const matchesUsername = safeEqual(normalizedInput, envAdmin.name.toLowerCase());
+  const matchesPassword = safeEqual(String(password ?? ""), envAdmin.password);
+
+  if ((!matchesEmail && !matchesUsername) || !matchesPassword) {
+    throw ApiError.unauthorized("Invalid credentials");
   }
 
-  const isPasswordValid = await admin.comparePassword(password);
-  if (!isPasswordValid) {
-    throw ApiError.unauthorized("Invalid email or password");
-  }
-
-  admin.lastLogin = new Date();
-  await admin.save({ validateBeforeSave: false });
-
-  const token = signToken({ id: admin._id, role: admin.role });
+  const token = signToken({
+    role: envAdmin.role,
+    email: envAdmin.email,
+    pwdVersion: envAdmin.pwdVersion,
+  });
   const csrfToken = generateCsrfToken();
 
   return {
-    admin: admin.toJSON(),
+    admin: toPublicAdmin(envAdmin),
     token,
     csrfToken,
   };
 };
 
-export const getMe = async (adminId) => {
-  const admin = await Admin.findById(adminId);
-
-  if (!admin) {
-    throw ApiError.notFound("Admin account not found");
-  }
-
-  if (!admin.isActive) {
-    throw ApiError.forbidden("Admin account has been deactivated");
-  }
-
-  return admin.toJSON();
-};
-
-export const changePassword = async (adminId, currentPassword, newPassword) => {
-  const admin = await Admin.findById(adminId).select("+password");
-
-  if (!admin) {
-    throw ApiError.notFound("Admin account not found");
-  }
-
-  const isCurrentPasswordValid = await admin.comparePassword(currentPassword);
-  if (!isCurrentPasswordValid) {
-    throw ApiError.badRequest("Current password is incorrect");
-  }
-
-  if (currentPassword === newPassword) {
-    throw ApiError.badRequest("New password cannot be the same as current password");
-  }
-
-  admin.password = newPassword;
-  await admin.save();
-
-  return { success: true };
+export const getMe = async () => {
+  const envAdmin = getConfiguredAdmin();
+  return toPublicAdmin(envAdmin);
 };

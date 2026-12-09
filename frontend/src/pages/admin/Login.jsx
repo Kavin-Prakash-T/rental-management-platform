@@ -70,19 +70,15 @@ export const Login = () => {
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           <Input
-            label="Email Address"
-            type="email"
-            placeholder="admin@example.com"
+            label="Email or Username"
+            type="text"
+            placeholder="admin@rentsphere.com or Admin"
             icon={Mail}
-            autoComplete="email"
+            autoComplete="username"
             required
             error={errors.email?.message}
             {...register("email", {
-              required: "Email is required",
-              pattern: {
-                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                message: "Please enter a valid email address",
-              },
+              required: "Email or username is required",
             })}
           />
 

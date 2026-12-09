@@ -27,21 +27,7 @@ export const logout = asyncHandler(async (_req, res) => {
   return ApiResponse.success(res, null, "Logout successful");
 });
 
-export const getMe = asyncHandler(async (req, res) => {
-  const admin = await authService.getMe(req.adminId);
+export const getMe = asyncHandler(async (_req, res) => {
+  const admin = await authService.getMe();
   return ApiResponse.success(res, { admin }, "Profile retrieved successfully");
-});
-
-export const changePassword = asyncHandler(async (req, res) => {
-  const { currentPassword, newPassword } = req.body;
-  await authService.changePassword(req.adminId, currentPassword, newPassword);
-
-  res.clearCookie("token", getAuthCookieOptions());
-  res.clearCookie("csrfToken", getCsrfCookieOptions());
-
-  return ApiResponse.success(
-    res,
-    null,
-    "Password changed successfully. Please log in again with your new password."
-  );
 });

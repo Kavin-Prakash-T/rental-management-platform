@@ -62,12 +62,6 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const changePassword = async (currentPassword, newPassword) => {
-    const result = await authService.changePassword({ currentPassword, newPassword });
-    setAdmin(null);
-    return result;
-  };
-
   const refreshAdmin = async () => {
     try {
       const result = await authService.getMe();
@@ -85,7 +79,6 @@ export const AuthProvider = ({ children }) => {
     isLoading,
     login,
     logout,
-    changePassword,
     refreshAdmin,
   };
 

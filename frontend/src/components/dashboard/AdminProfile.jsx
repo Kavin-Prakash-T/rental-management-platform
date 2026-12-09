@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { LogOut, KeyRound, ChevronUp } from "lucide-react";
+import { LogOut, ChevronUp } from "lucide-react";
 import useAuth from "../../hooks/useAuth.js";
 
 export const AdminProfile = () => {
@@ -36,15 +35,6 @@ export const AdminProfile = () => {
     <div className="relative border-t border-slate-800 p-3" ref={menuRef}>
       {menuOpen && (
         <div className="absolute bottom-full left-3 right-3 mb-2 bg-slate-900 border border-slate-700 rounded-xl shadow-xl overflow-hidden py-1 z-30">
-          <Link
-            to="/admin/change-password"
-            onClick={() => setMenuOpen(false)}
-            className="flex items-center gap-2.5 px-4 py-2.5 text-xs text-slate-200 hover:bg-slate-800 transition-colors"
-          >
-            <KeyRound className="w-4 h-4 text-slate-400" />
-            <span>Change Password</span>
-          </Link>
-
           <button
             type="button"
             onClick={() => {
@@ -70,11 +60,13 @@ export const AdminProfile = () => {
           </div>
           <div className="truncate">
             <p className="text-xs font-semibold text-white truncate">
-              {admin?.name || "Administrator"}
+              {admin?.name || "Admin"}
             </p>
-            <p className="text-[11px] text-slate-400 truncate">
-              {admin?.email || "admin@rentsphere.com"}
-            </p>
+            {admin?.email && (
+              <p className="text-[11px] text-slate-400 truncate">
+                {admin.email}
+              </p>
+            )}
           </div>
         </div>
 

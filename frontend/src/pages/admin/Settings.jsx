@@ -1,11 +1,10 @@
 import { useState, useEffect, useCallback } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import {
   Building2,
   CreditCard,
   FileText,
   Bell,
-  KeyRound,
   RefreshCw,
 } from "lucide-react";
 import toast from "react-hot-toast";
@@ -140,24 +139,15 @@ export const Settings = () => {
         title="Business Settings"
         subtitle="Manage shop profile, invoicing, tax rates, security deposits, policies, and customer reminders"
         actions={
-          <>
-            <Button
-              variant="outline"
-              size="sm"
-              icon={RefreshCw}
-              onClick={loadSettings}
-              disabled={isLoading}
-            >
-              Reload
-            </Button>
-            <Link
-              to="/admin/change-password"
-              className="inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg border border-border bg-card hover:bg-slate-50 text-xs font-medium text-text-primary transition-colors"
-            >
-              <KeyRound className="w-4 h-4 text-text-secondary" />
-              Change Password
-            </Link>
-          </>
+          <Button
+            variant="outline"
+            size="sm"
+            icon={RefreshCw}
+            onClick={loadSettings}
+            disabled={isLoading}
+          >
+            Reload
+          </Button>
         }
       />
 
