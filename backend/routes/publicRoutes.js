@@ -1,6 +1,5 @@
 import { Router } from "express";
-import { publicLimiter } from "../middlewares/rateLimitMiddleware.js";
-import { chatLimiter, sanitizeChatInput } from "../middlewares/aiMiddleware.js";
+import { sanitizeChatInput } from "../middlewares/aiMiddleware.js";
 import validate from "../middlewares/validateMiddleware.js";
 import {
   getPublicBusiness,
@@ -18,8 +17,6 @@ import {
 import { chatMessageSchema } from "../validators/aiValidator.js";
 
 const router = Router();
-
-router.use(publicLimiter);
 
 router.get("/business", getPublicBusiness);
 
@@ -45,7 +42,6 @@ router.get(
 
 router.post(
   "/chat",
-  chatLimiter,
   sanitizeChatInput,
   validate({ body: chatMessageSchema }),
   handleChat

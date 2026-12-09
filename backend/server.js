@@ -8,7 +8,6 @@ import mongoose from "mongoose";
 
 import connectDB from "./config/db.js";
 import { notFoundHandler, errorHandler } from "./middlewares/errorMiddleware.js";
-import { apiLimiter } from "./middlewares/rateLimitMiddleware.js";
 import authRoutes from "./routes/authRoutes.js";
 import settingsRoutes from "./routes/settingsRoutes.js";
 import categoryRoutes from "./routes/categoryRoutes.js";
@@ -43,8 +42,6 @@ app.use(
     credentials: true,
   })
 );
-
-app.use("/api", apiLimiter);
 
 app.get("/api/health", (_req, res) => {
   const dbState = mongoose.connection.readyState;
