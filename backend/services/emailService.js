@@ -77,7 +77,7 @@ const executeSend = async ({
 
   const settings = await Settings.getSettings();
   const fromName = settings.businessName || "RentSphere Event Rentals";
-  const fromAddress = process.env.EMAIL_USER || "noreply@rentsphere.com";
+  const fromAddress = process.env.EMAIL_USER || "admin@rentsphere.com";
 
   try {
     const info = await transporter.sendMail({

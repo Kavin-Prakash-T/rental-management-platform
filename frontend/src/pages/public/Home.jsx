@@ -8,29 +8,23 @@ import HowItWorks from "../../components/landing/HowItWorks.jsx";
 import FAQ from "../../components/landing/FAQ.jsx";
 import Contact from "../../components/landing/Contact.jsx";
 import publicService from "../../services/publicService.js";
+import STATIC_BUSINESS_INFO from "../../config/businessInfo.js";
 
 export const Home = () => {
-  const [business, setBusiness] = useState(null);
   const [categories, setCategories] = useState([]);
-  const [faqs, setFaqs] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let isMounted = true;
 
-    Promise.all([
-      publicService.getPublicBusiness().catch(() => null),
-      publicService.getPublicCategories().catch(() => null),
-      publicService.getPublicFaqs().catch(() => null),
-    ])
-      .then(([bizRes, catRes, faqRes]) => {
+    publicService
+      .getPublicCategories()
+      .then((catRes) => {
         if (!isMounted) return;
-        setBusiness(bizRes?.data || null);
         setCategories(catRes?.data || []);
-        setFaqs(faqRes?.data || []);
       })
-      .finally(() => {
-        if (isMounted) setIsLoading(false);
+      .catch(() => {
+        if (!isMounted) return;
+        setCategories([]);
       });
 
     return () => {
@@ -39,17 +33,17 @@ export const Home = () => {
   }, []);
 
   return (
-    <PublicLayout business={business}>
-      <Hero business={business} isLoading={isLoading} />
-      <About business={business} />
+    <PublicLayout business={STATIC_BUSINESS_INFO}>
+      <Hero business={STATIC_BUSINESS_INFO} />
+      <About business={STATIC_BUSINESS_INFO} />
       <Services categories={categories} />
       <Products
         categories={categories}
-        businessPhone={business?.phone || ""}
+        businessPhone={STATIC_BUSINESS_INFO.phone}
       />
       <HowItWorks />
-      <FAQ faqs={faqs} isLoading={isLoading} />
-      <Contact business={business} />
+      <FAQ />
+      <Contact business={STATIC_BUSINESS_INFO} />
     </PublicLayout>
   );
 };

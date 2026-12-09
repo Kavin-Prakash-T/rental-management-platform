@@ -21,12 +21,12 @@ const formatDate = (date) => {
 const renderBaseLayout = ({ title, preheader, content, business }) => {
   const businessName = business?.businessName || "RentSphere Event Rentals";
   const phone = business?.phone || "+91 98765 43210";
-  const email = business?.email || "support@rentsphere.com";
+  const email = business?.email || "admin@rentsphere.com";
   const address = business?.address
     ? [business.address.street, business.address.city, business.address.state]
         .filter(Boolean)
         .join(", ")
-    : "Bengaluru, Karnataka";
+    : "Coimbatore, Tamil Nadu";
 
   return `<!DOCTYPE html>
 <html lang="en">

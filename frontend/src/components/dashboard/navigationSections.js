@@ -13,7 +13,6 @@ import {
   Truck,
   BarChart3,
   Bot,
-  HelpCircle,
   Settings,
 } from "lucide-react";
 
@@ -55,7 +54,6 @@ export const navigationSections = [
   {
     title: "Administration",
     items: [
-      { to: "/admin/faqs", label: "FAQ Management", icon: HelpCircle },
       { to: "/admin/settings", label: "Settings", icon: Settings },
     ],
   },

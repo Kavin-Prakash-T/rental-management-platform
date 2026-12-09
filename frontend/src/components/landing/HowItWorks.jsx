@@ -35,9 +35,9 @@ export const HowItWorks = () => {
   return (
     <section
       id="how-it-works"
-      className="py-16 bg-surface border-b border-border"
+      className="py-12 sm:py-16 bg-surface border-b border-border"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
         <div className="max-w-2xl space-y-2">
           <span className="text-xs font-semibold text-primary uppercase tracking-wider">
             Simple Process
@@ -50,13 +50,13 @@ export const HowItWorks = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {STEPS.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.step}
-                className="bg-white rounded-2xl border border-border p-6 shadow-2xs space-y-3"
+                className="bg-white rounded-2xl border border-border p-5 sm:p-6 shadow-2xs space-y-3"
               >
                 <div className="flex items-center justify-between">
                   <div className="w-10 h-10 rounded-xl bg-icon-bg text-primary flex items-center justify-center">

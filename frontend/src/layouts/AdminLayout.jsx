@@ -21,7 +21,6 @@ const routeTitleMap = {
   "/admin/reports": "Reports",
   "/admin/insights": "AI Business Insights",
   "/admin/ai-insights": "AI Business Insights",
-  "/admin/faqs": "FAQ Management",
   "/admin/settings": "Settings",
   "/admin/change-password": "Change Password",
 };

@@ -1,6 +1,7 @@
 import navigationSections from "./navigationSections.js";
 import SidebarItem from "./SidebarItem.jsx";
 import AdminProfile from "./AdminProfile.jsx";
+import BrandLogoIcon from "../common/BrandLogoIcon.jsx";
 
 export const Sidebar = ({ onItemClick, className = "" }) => {
   return (
@@ -9,8 +10,8 @@ export const Sidebar = ({ onItemClick, className = "" }) => {
     >
       <div className="h-16 flex items-center px-6 border-b border-slate-800 shrink-0">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center font-bold text-base shadow-xs">
-            RS
+          <div className="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center shrink-0 shadow-xs">
+            <BrandLogoIcon className="w-4 h-4" />
           </div>
           <div>
             <h1 className="text-base font-bold text-white tracking-tight leading-none">

@@ -23,8 +23,8 @@ const SERVICE_PILLARS = [
 
 export const Services = ({ categories = [] }) => {
   return (
-    <section id="services" className="py-16 bg-surface border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <section id="services" className="py-12 sm:py-16 bg-surface border-b border-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
         <div className="max-w-2xl space-y-2">
           <span className="text-xs font-semibold text-primary uppercase tracking-wider">
             Our Services
@@ -37,13 +37,13 @@ export const Services = ({ categories = [] }) => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {SERVICE_PILLARS.map((service) => {
             const Icon = service.icon;
             return (
               <div
                 key={service.title}
-                className="bg-white p-6 rounded-2xl border border-border shadow-2xs space-y-3"
+                className="bg-white p-5 sm:p-6 rounded-2xl border border-border shadow-2xs space-y-3"
               >
                 <div className="w-10 h-10 rounded-xl bg-icon-bg text-primary flex items-center justify-center">
                   <Icon className="w-5 h-5" />

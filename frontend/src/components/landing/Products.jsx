@@ -107,8 +107,8 @@ export const Products = ({ categories = [], businessPhone = "" }) => {
   };
 
   return (
-    <section id="products" className="py-16 bg-white border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <section id="products" className="py-12 sm:py-16 bg-white border-b border-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7 sm:space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2">
             <span className="text-xs font-semibold text-primary uppercase tracking-wider">
@@ -140,9 +140,9 @@ export const Products = ({ categories = [], businessPhone = "" }) => {
               containerClassName="w-full sm:max-w-sm"
             />
 
-            <div className="flex items-center gap-3 flex-wrap">
-              <div className="flex items-center gap-2 bg-white border border-border rounded-lg px-3 py-2 text-xs">
-                <span className="font-semibold text-text-secondary">Sort:</span>
+            <div className="flex items-center gap-3 flex-wrap w-full sm:w-auto">
+              <div className="flex items-center gap-2 bg-white border border-border rounded-lg px-3 py-2 text-xs w-full sm:w-auto justify-between sm:justify-start">
+                <span className="font-semibold text-text-secondary shrink-0">Sort:</span>
                 <select
                   value={sortValue}
                   onChange={(e) => {
@@ -150,7 +150,7 @@ export const Products = ({ categories = [], businessPhone = "" }) => {
                     setPage(1);
                   }}
                   aria-label="Sort public equipment catalog"
-                  className="bg-transparent text-text-primary font-medium focus:outline-none cursor-pointer"
+                  className="bg-transparent text-text-primary font-medium focus:outline-none cursor-pointer w-full sm:w-auto"
                 >
                   <option value="createdAt:desc">Featured / Newest</option>
                   <option value="name:asc">Name (A–Z)</option>
@@ -245,7 +245,7 @@ export const Products = ({ categories = [], businessPhone = "" }) => {
           />
         ) : (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {products.map((prod) => (
                 <ProductCard
                   key={prod._id}
@@ -256,7 +256,7 @@ export const Products = ({ categories = [], businessPhone = "" }) => {
             </div>
 
             {pagination.totalPages > 1 && (
-              <div className="flex items-center justify-between pt-4 border-t border-border text-xs text-text-secondary">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-border text-xs text-text-secondary">
                 <span>
                   Page <strong className="text-text-primary">{pagination.page}</strong> of{" "}
                   <strong className="text-text-primary">{pagination.totalPages}</strong>

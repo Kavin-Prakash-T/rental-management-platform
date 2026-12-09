@@ -1,19 +1,20 @@
 import { ShieldCheck, FileText, RefreshCw } from "lucide-react";
+import STATIC_BUSINESS_INFO from "../../config/businessInfo.js";
 
-export const About = ({ business = null }) => {
-  const brandName = business?.businessName || "RentSphere Event Rentals";
-  const policies = business?.rentalPolicies || {};
+export const About = ({ business = STATIC_BUSINESS_INFO }) => {
+  const brandName = business.businessName;
+  const policies = business.rentalPolicies || {};
   const addressParts = [
-    business?.address?.street,
-    business?.address?.city,
-    business?.address?.state,
-    business?.address?.pincode,
+    business.address?.street,
+    business.address?.city,
+    business.address?.state,
+    business.address?.pincode,
   ].filter(Boolean);
 
   return (
-    <section id="about" className="py-16 bg-white border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="max-w-3xl space-y-3">
+    <section id="about" className="py-12 sm:py-16 bg-white border-b border-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+        <div className="max-w-3xl space-y-2.5 sm:space-y-3">
           <span className="text-xs font-semibold text-primary uppercase tracking-wider">
             About Us
           </span>
@@ -21,13 +22,13 @@ export const About = ({ business = null }) => {
             About {brandName}
           </h2>
           <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
-            {brandName} provides event and production equipment rentals with clear daily and hourly pricing, transparent deposit terms, and dedicated booking support
-            {addressParts.length > 0 ? ` from ${addressParts.join(", ")}.` : "."}
+            {brandName} provides event and production equipment rentals with clear daily and hourly pricing, transparent deposit terms, and dedicated booking support from{" "}
+            {addressParts.join(", ")}.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 rounded-2xl border border-border bg-surface/60 space-y-2.5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          <div className="p-5 sm:p-6 rounded-2xl border border-border bg-surface/60 space-y-2.5">
             <div className="w-10 h-10 rounded-xl bg-icon-bg text-primary flex items-center justify-center">
               <FileText className="w-5 h-5" />
             </div>
@@ -35,12 +36,11 @@ export const About = ({ business = null }) => {
               Clear Rental Terms
             </h3>
             <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-              {policies.termsAndConditions ||
-                "Equipment is inspected before dispatch and must be returned in good working condition."}
+              {policies.termsAndConditions}
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl border border-border bg-surface/60 space-y-2.5">
+          <div className="p-5 sm:p-6 rounded-2xl border border-border bg-surface/60 space-y-2.5">
             <div className="w-10 h-10 rounded-xl bg-icon-bg text-primary flex items-center justify-center">
               <RefreshCw className="w-5 h-5" />
             </div>
@@ -48,21 +48,19 @@ export const About = ({ business = null }) => {
               Cancellation Policy
             </h3>
             <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-              {policies.cancellationPolicy ||
-                "Contact our desk ahead of your scheduled rental window for booking adjustments or cancellations."}
+              {policies.cancellationPolicy}
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl border border-border bg-surface/60 space-y-2.5">
+          <div className="p-5 sm:p-6 rounded-2xl border border-border bg-surface/60 space-y-2.5">
             <div className="w-10 h-10 rounded-xl bg-icon-bg text-primary flex items-center justify-center">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <h3 className="text-base font-semibold text-text-primary">
-              Deposit & Equipment Care
+              Deposit &amp; Equipment Care
             </h3>
             <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-              {policies.damagePolicy ||
-                "Refundable security deposits are verified and returned upon physical return check-in."}
+              {policies.damagePolicy}
             </p>
           </div>
         </div>

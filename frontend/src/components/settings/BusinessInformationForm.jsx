@@ -130,7 +130,7 @@ export const BusinessInformationForm = ({
         <Input
           label="Business Email"
           type="email"
-          placeholder="contact@rentsphere.com"
+          placeholder="admin@rentsphere.com"
           icon={Mail}
           error={errors.email?.message}
           helperText="Used as reply-to contact in customer notifications and public page"
@@ -171,7 +171,7 @@ export const BusinessInformationForm = ({
 
           <Input
             label="City"
-            placeholder="Chennai"
+            placeholder="Coimbatore"
             error={errors.address?.city?.message}
             {...register("address.city")}
           />
@@ -185,7 +185,7 @@ export const BusinessInformationForm = ({
 
           <Input
             label="Pincode"
-            placeholder="600001"
+            placeholder="641001"
             error={errors.address?.pincode?.message}
             {...register("address.pincode", {
               pattern: {

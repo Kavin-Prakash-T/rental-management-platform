@@ -39,11 +39,6 @@ export const ProductCard = ({ product, businessPhone = "" }) => {
           <h3 className="text-base font-bold text-text-primary leading-snug">
             {product.name}
           </h3>
-          {product.sku && (
-            <p className="text-xs font-mono text-text-secondary mt-0.5">
-              SKU: {product.sku}
-            </p>
-          )}
         </div>
 
         <p className="text-xs sm:text-sm text-text-secondary leading-relaxed line-clamp-3">
@@ -54,7 +49,7 @@ export const ProductCard = ({ product, businessPhone = "" }) => {
       </div>
 
       <div className="pt-3 border-t border-border space-y-3">
-        <div className="flex items-baseline justify-between gap-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
             <p className="text-[11px] font-medium text-text-secondary uppercase tracking-wider">
               Daily Rate
