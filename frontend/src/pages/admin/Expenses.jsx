@@ -228,7 +228,6 @@ export const Expenses = () => {
     <div className="space-y-6">
       <PageHeader
         title="Business Expenses"
-        subtitle="Track shop rent, salaries, utilities, fuel, and equipment purchases with backend-verified monthly totals"
         actions={
           <>
             <Button
@@ -351,7 +350,6 @@ export const Expenses = () => {
         isOpen={Boolean(voidTarget)}
         onClose={() => setVoidTarget(null)}
         title="Void Operating Expense"
-        description="Voiding preserves audit history while excluding the expense from monthly operating totals."
         maxWidth="max-w-md"
       >
         <form onSubmit={handleVoidSubmit} className="space-y-4">
@@ -373,7 +371,6 @@ export const Expenses = () => {
             }}
             error={voidError}
             placeholder="Duplicate bill entry, cancelled vendor purchase..."
-            helperText="Required (minimum 3 characters)"
           />
 
           <div className="flex items-center justify-end gap-3 pt-3 border-t border-border">

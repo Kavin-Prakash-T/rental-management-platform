@@ -92,9 +92,6 @@ export const ExpenseChart = ({
           <h3 className="text-base font-semibold text-text-primary">
             Monthly Expense Trend
           </h3>
-          <p className="text-xs text-text-secondary mt-0.5">
-            Active business operating expenses by month
-          </p>
         </div>
 
         {isLoading ? (
@@ -151,9 +148,6 @@ export const ExpenseChart = ({
           <h3 className="text-base font-semibold text-text-primary">
             Expenses by Category
           </h3>
-          <p className="text-xs text-text-secondary mt-0.5">
-            Spend distribution across active operating expense categories
-          </p>
         </div>
 
         {isLoading ? (

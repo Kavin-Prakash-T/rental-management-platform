@@ -55,7 +55,7 @@ export const InvoiceTable = ({
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm border-collapse">
           <thead>
-            <tr className="bg-slate-50/75 border-b border-border text-xs font-semibold text-text-secondary uppercase tracking-wider">
+            <tr className="bg-slate-50/75 border-b border-border text-xs font-semibold text-text-secondary capitalize">
               <th className="py-3.5 px-4">Invoice Number</th>
               <th className="py-3.5 px-4">Customer</th>
               <th className="py-3.5 px-4">Booking</th>

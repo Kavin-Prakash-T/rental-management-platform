@@ -87,7 +87,7 @@ const IssueEquipmentForm = ({ booking, onClose, onSuccess }) => {
       </div>
 
       <div className="border border-border rounded-lg overflow-hidden">
-        <div className="px-3.5 py-2 bg-slate-50 border-b border-border text-xs font-semibold text-text-secondary uppercase tracking-wider">
+        <div className="px-3.5 py-2 bg-slate-50 border-b border-border text-xs font-semibold text-text-secondary capitalize">
           Equipment to Dispatch
         </div>
         <div className="divide-y divide-border max-h-48 overflow-y-auto">
@@ -117,7 +117,6 @@ const IssueEquipmentForm = ({ booking, onClose, onSuccess }) => {
         type="datetime-local"
         value={actualStartDate}
         onChange={(e) => setActualStartDate(e.target.value)}
-        helperText="Defaults to current timestamp if left blank"
       />
 
       <Textarea
@@ -126,13 +125,7 @@ const IssueEquipmentForm = ({ booking, onClose, onSuccess }) => {
         value={notes}
         onChange={(e) => setNotes(e.target.value)}
         placeholder="Vehicle number, technician name, accessories checked..."
-        helperText="Optional (appended to booking notes)"
       />
-
-      <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800">
-        Issuing moves reserved quantities to active On-Rent stock and updates the booking status to{" "}
-        <strong>Issued</strong>.
-      </div>
 
       <div className="flex items-center justify-end gap-3 pt-3 border-t border-border">
         <Button
@@ -171,7 +164,6 @@ export const IssueEquipmentModal = ({
       isOpen={isOpen}
       onClose={onClose}
       title={`Issue Equipment — ${booking.bookingNumber}`}
-      description="Confirm physical handover of reserved equipment to customer."
       maxWidth="max-w-xl"
     >
       {isOpen && (

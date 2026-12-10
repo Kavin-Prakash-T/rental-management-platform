@@ -217,7 +217,6 @@ export const BookingDetails = () => {
     <div className="space-y-6">
       <PageHeader
         title={booking ? `Booking ${booking.bookingNumber}` : "Booking Details"}
-        subtitle="Inspect reserved equipment, authoritative pricing, and rental lifecycle"
         badge={booking && <StatusBadge status={booking.status} />}
         breadcrumbs={
           <div className="flex items-center gap-1.5">
@@ -368,7 +367,7 @@ export const BookingDetails = () => {
           <div className="lg:col-span-2 space-y-6">
             <div className="bg-card rounded-xl border border-border shadow-2xs p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <p className="text-xs font-semibold text-text-secondary uppercase tracking-wider">
+                <p className="text-xs font-semibold text-text-secondary capitalize">
                   Customer Details
                 </p>
                 {booking.customer ? (
@@ -397,7 +396,7 @@ export const BookingDetails = () => {
               </div>
 
               <div className="space-y-2">
-                <p className="text-xs font-semibold text-text-secondary uppercase tracking-wider">
+                <p className="text-xs font-semibold text-text-secondary capitalize">
                   Rental Window & Basis
                 </p>
                 <div className="space-y-1 text-xs">
@@ -431,7 +430,7 @@ export const BookingDetails = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm border-collapse">
                   <thead>
-                    <tr className="bg-slate-50/75 border-b border-border text-xs font-semibold text-text-secondary uppercase tracking-wider">
+                    <tr className="bg-slate-50/75 border-b border-border text-xs font-semibold text-text-secondary capitalize">
                       <th className="py-3 px-4">Equipment</th>
                       <th className="py-3 px-4 text-center">Qty</th>
                       <th className="py-3 px-4 text-center">Issued / Returned</th>
@@ -659,7 +658,6 @@ export const BookingDetails = () => {
                     bookingId={booking._id}
                     canSendReturnReminder={booking.status === "issued"}
                     title="Customer Email Notifications"
-                    subtitle="Delivery status for booking confirmations, issuance, invoices, receipts, and reminders"
                   />
                 </div>
               );
@@ -735,7 +733,6 @@ export const BookingDetails = () => {
         isOpen={Boolean(reverseTarget)}
         onClose={() => setReverseTarget(null)}
         title="Confirm Payment Reversal"
-        description="Reversing voids the payment receipt and updates any linked invoice outstanding balance."
         maxWidth="max-w-md"
       >
         <form onSubmit={handleReversePayment} className="space-y-4">
@@ -780,7 +777,6 @@ export const BookingDetails = () => {
         isOpen={cancelOpen}
         onClose={() => setCancelOpen(false)}
         title="Cancel Rental Booking"
-        description="Cancelling releases any reserved stock back to available inventory."
         maxWidth="max-w-md"
       >
         <form onSubmit={handleCancel} className="space-y-4">

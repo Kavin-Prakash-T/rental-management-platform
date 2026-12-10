@@ -74,7 +74,6 @@ export const RevenueReport = ({
         <StatCard
           title="Operating Revenue"
           value={formatCurrency(data?.totalOperatingRevenue || 0)}
-          subtitle="Rental revenue + arrangement fees"
           icon={IndianRupee}
           iconBgClass="bg-icon-bg text-primary"
           isLoading={isLoading}
@@ -90,7 +89,6 @@ export const RevenueReport = ({
         <StatCard
           title="Transport Arrangement Fees"
           value={formatCurrency(data?.totalArrangementFees || 0)}
-          subtitle="Excludes carrier pass-through costs"
           icon={Truck}
           iconBgClass="bg-blue-50 text-blue-600"
           isLoading={isLoading}
@@ -107,14 +105,9 @@ export const RevenueReport = ({
 
       <div className="bg-card rounded-xl border border-border shadow-2xs p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <div>
-            <h3 className="text-base font-semibold text-text-primary">
-              Monthly Operating Revenue & Collections
-            </h3>
-            <p className="text-xs text-text-secondary mt-0.5">
-              Equipment rental billing, shop transport arrangement fees, and verified cash collections
-            </p>
-          </div>
+          <h3 className="text-base font-semibold text-text-primary">
+            Monthly Operating Revenue & Collections
+          </h3>
 
           {onExportCsv && (
             <Button
@@ -206,7 +199,7 @@ export const RevenueReport = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm border-collapse">
               <thead>
-                <tr className="bg-slate-50/75 border-b border-border text-xs font-semibold text-text-secondary uppercase tracking-wider">
+                <tr className="bg-slate-50/75 border-b border-border text-xs font-semibold text-text-secondary capitalize">
                   <th className="py-3 px-4">Period</th>
                   <th className="py-3 px-4 text-center">Invoices</th>
                   <th className="py-3 px-4 text-right">Rental Revenue</th>

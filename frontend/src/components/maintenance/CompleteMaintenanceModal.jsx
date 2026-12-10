@@ -170,7 +170,6 @@ export const CompleteMaintenanceModal = ({
       isOpen={isOpen}
       onClose={onClose}
       title="Complete Maintenance & Release Equipment"
-      description="Confirm completion details and return serviced units to available stock."
       maxWidth="max-w-lg"
     >
       {isOpen && (

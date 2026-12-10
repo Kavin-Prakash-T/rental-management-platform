@@ -111,7 +111,6 @@ export const ProductDetails = () => {
     <div className="space-y-6">
       <PageHeader
         title={product ? product.name : "Equipment Details"}
-        subtitle="Inspect rental rates, asset valuation, and real-time fleet stock breakdown"
         breadcrumbs={
           <div className="flex items-center gap-1.5">
             <Link to="/admin/products" className="hover:text-text-primary transition-colors">
@@ -196,7 +195,6 @@ export const ProductDetails = () => {
         isOpen={editModalOpen}
         onClose={() => setEditModalOpen(false)}
         title="Edit Equipment Product"
-        description="Update specifications, pricing rates, or total stock capacity."
         maxWidth="max-w-2xl"
       >
         <ProductForm

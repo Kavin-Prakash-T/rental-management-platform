@@ -11,7 +11,6 @@ export const InventoryOverview = ({
 }) => {
   const totalEquipment = equipment?.totalEquipment || 0;
   const activeProducts = equipment?.activeProducts || 0;
-  const totalProducts = equipment?.totalProducts || 0;
 
   const available = quantities?.available || 0;
   const reserved = quantities?.reserved || 0;
@@ -60,14 +59,9 @@ export const InventoryOverview = ({
   return (
     <div className="bg-card rounded-xl border border-border shadow-2xs p-6 flex flex-col h-full">
       <div className="flex items-start justify-between gap-4 mb-5">
-        <div>
-          <h3 className="text-base font-semibold text-text-primary">
-            Inventory Pool & Maintenance
-          </h3>
-          <p className="text-xs text-text-secondary mt-0.5">
-            Real-time fleet allocation across {totalProducts} product catalog items
-          </p>
-        </div>
+        <h3 className="text-base font-semibold text-text-primary">
+          Inventory Pool & Maintenance
+        </h3>
 
         <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-icon-bg text-primary shrink-0">
           {activeProducts} Active SKUs

@@ -215,7 +215,6 @@ export const Categories = () => {
     <div className="space-y-6">
       <PageHeader
         title="Equipment Categories"
-        subtitle="Organize rental products into searchable categories and manage catalog visibility"
         badge={
           !isLoading && (
             <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-icon-bg text-primary">
@@ -286,11 +285,6 @@ export const Categories = () => {
           setEditingCategory(null);
         }}
         title={editingCategory ? "Edit Category" : "Add Equipment Category"}
-        description={
-          editingCategory
-            ? "Update category details or visibility status."
-            : "Create a new category to group rental equipment items."
-        }
         maxWidth="max-w-lg"
       >
         {loadingDetail ? (

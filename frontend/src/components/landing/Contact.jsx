@@ -24,7 +24,7 @@ export const Contact = ({ business = STATIC_BUSINESS_INFO }) => {
     <section id="contact" className="py-12 sm:py-16 bg-surface border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
         <div className="max-w-2xl space-y-2">
-          <span className="text-xs font-semibold text-primary uppercase tracking-wider">
+          <span className="text-xs font-semibold text-primary capitalize">
             Contact &amp; Visit Us
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight">
@@ -40,7 +40,7 @@ export const Contact = ({ business = STATIC_BUSINESS_INFO }) => {
             <div className="w-10 h-10 rounded-xl bg-icon-bg text-primary flex items-center justify-center">
               <Phone className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-semibold text-text-primary uppercase tracking-wider">
+            <h3 className="text-sm font-semibold text-text-primary capitalize">
               Phone
             </h3>
             <div className="space-y-2">
@@ -64,7 +64,7 @@ export const Contact = ({ business = STATIC_BUSINESS_INFO }) => {
             <div className="w-10 h-10 rounded-xl bg-icon-bg text-primary flex items-center justify-center">
               <Mail className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-semibold text-text-primary uppercase tracking-wider">
+            <h3 className="text-sm font-semibold text-text-primary capitalize">
               Email
             </h3>
             <a
@@ -79,7 +79,7 @@ export const Contact = ({ business = STATIC_BUSINESS_INFO }) => {
             <div className="w-10 h-10 rounded-xl bg-icon-bg text-primary flex items-center justify-center">
               <Clock className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-semibold text-text-primary uppercase tracking-wider">
+            <h3 className="text-sm font-semibold text-text-primary capitalize">
               Opening Hours
             </h3>
             <p className="text-sm text-text-primary leading-relaxed break-words">
@@ -91,7 +91,7 @@ export const Contact = ({ business = STATIC_BUSINESS_INFO }) => {
             <div className="w-10 h-10 rounded-xl bg-icon-bg text-primary flex items-center justify-center">
               <MapPin className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-semibold text-text-primary uppercase tracking-wider">
+            <h3 className="text-sm font-semibold text-text-primary capitalize">
               Shop Address
             </h3>
             <p className="text-sm text-text-primary leading-relaxed break-words">

@@ -15,7 +15,7 @@ export const About = ({ business = STATIC_BUSINESS_INFO }) => {
     <section id="about" className="py-12 sm:py-16 bg-white border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
         <div className="max-w-3xl space-y-2.5 sm:space-y-3">
-          <span className="text-xs font-semibold text-primary uppercase tracking-wider">
+          <span className="text-xs font-semibold text-primary capitalize">
             About Us
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight">
@@ -29,7 +29,7 @@ export const About = ({ business = STATIC_BUSINESS_INFO }) => {
 
         <div id="policies" className="space-y-4">
           <div className="space-y-1">
-            <span className="text-xs font-semibold text-primary uppercase tracking-wider">
+            <span className="text-xs font-semibold text-primary capitalize">
               Rental Policies
             </span>
             <h3 className="text-lg sm:text-xl font-bold text-text-primary tracking-tight">

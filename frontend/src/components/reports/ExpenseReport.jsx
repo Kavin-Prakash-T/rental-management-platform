@@ -27,7 +27,7 @@ export const ExpenseReport = ({ data = null, isLoading = false }) => {
           subtitle={
             topCat
               ? `${formatCurrency(topCat.totalAmount)} (${topCat.percentage}%)`
-              : "No active expenses in range"
+              : undefined
           }
           icon={PieChart}
           iconBgClass="bg-amber-50 text-amber-600"
@@ -37,7 +37,6 @@ export const ExpenseReport = ({ data = null, isLoading = false }) => {
         <StatCard
           title="Active Categories"
           value={byCategory.length}
-          subtitle="Categories with recorded spend"
           icon={Layers}
           iconBgClass="bg-slate-100 text-slate-700"
           isLoading={isLoading}
@@ -60,7 +59,7 @@ export const ExpenseReport = ({ data = null, isLoading = false }) => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm border-collapse">
               <thead>
-                <tr className="bg-slate-50/75 border-b border-border text-xs font-semibold text-text-secondary uppercase tracking-wider">
+                <tr className="bg-slate-50/75 border-b border-border text-xs font-semibold text-text-secondary capitalize">
                   <th className="py-3 px-4">Expense Category</th>
                   <th className="py-3 px-4 text-center">Entries</th>
                   <th className="py-3 px-4 text-right">Total Spend</th>

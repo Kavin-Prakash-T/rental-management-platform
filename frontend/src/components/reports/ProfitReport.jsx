@@ -1,4 +1,4 @@
-import { TrendingUp, IndianRupee, Wallet, Info } from "lucide-react";
+import { TrendingUp, IndianRupee, Wallet } from "lucide-react";
 import StatCard from "../dashboard/StatCard.jsx";
 import RevenueChart from "../charts/RevenueChart.jsx";
 import ProfitChart from "../charts/ProfitChart.jsx";
@@ -15,7 +15,6 @@ export const ProfitReport = ({ data = null, isLoading = false }) => {
         <StatCard
           title="Invoiced Operating Revenue"
           value={formatCurrency(data?.totalInvoicedRevenue || 0)}
-          subtitle="Rental revenue + arrangement fees"
           icon={IndianRupee}
           iconBgClass="bg-icon-bg text-primary"
           isLoading={isLoading}
@@ -24,7 +23,6 @@ export const ProfitReport = ({ data = null, isLoading = false }) => {
         <StatCard
           title="Active Expenses"
           value={formatCurrency(data?.totalExpenses || 0)}
-          subtitle="Excludes voided & pass-throughs"
           icon={Wallet}
           iconBgClass="bg-slate-100 text-slate-700"
           isLoading={isLoading}
@@ -55,23 +53,6 @@ export const ProfitReport = ({ data = null, isLoading = false }) => {
         />
       </div>
 
-      {data?.accountingBasis && (
-        <div className="p-4 rounded-xl bg-slate-50 border border-border flex items-start gap-2.5 text-xs text-text-secondary">
-          <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-          <div className="space-y-1">
-            <p>
-              <strong className="text-text-primary">Accrual Basis:</strong>{" "}
-              {data.accountingBasis.accrual}
-            </p>
-            <p>
-              <strong className="text-text-primary">Cash Basis:</strong>{" "}
-              {data.accountingBasis.cash}
-            </p>
-            <p className="text-[11px]">{data.accountingBasis.exclusions}</p>
-          </div>
-        </div>
-      )}
-
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         <RevenueChart
           data={trends.map((t) => ({
@@ -94,7 +75,7 @@ export const ProfitReport = ({ data = null, isLoading = false }) => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm border-collapse">
               <thead>
-                <tr className="bg-slate-50/75 border-b border-border text-xs font-semibold text-text-secondary uppercase tracking-wider">
+                <tr className="bg-slate-50/75 border-b border-border text-xs font-semibold text-text-secondary capitalize">
                   <th className="py-3 px-4">Period</th>
                   <th className="py-3 px-4 text-right">Invoiced Rev</th>
                   <th className="py-3 px-4 text-right">Cash Collected</th>

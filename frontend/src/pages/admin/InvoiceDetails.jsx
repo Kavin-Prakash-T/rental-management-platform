@@ -178,11 +178,7 @@ export const InvoiceDetails = () => {
     <div className="space-y-6">
       <PageHeader
         title={invoice ? `Invoice ${invoice.invoiceNumber}` : "Invoice Details"}
-        subtitle={
-          invoice
-            ? `Issued on ${formatDate(invoice.createdAt)} · Tax invoice compiled from rental booking`
-            : "Inspect itemized charges, deposit, payment balance, UPI QR code, and PDF bill"
-        }
+        subtitle={invoice ? `Issued on ${formatDate(invoice.createdAt)}` : undefined}
         badge={invoice && <StatusBadge status={invoice.status} />}
         breadcrumbs={
           <div className="flex items-center gap-1.5">
@@ -278,7 +274,7 @@ export const InvoiceDetails = () => {
             {/* Parties & Rental Period */}
             <div className="bg-card rounded-xl border border-border shadow-2xs p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="space-y-1.5 text-xs">
-                <p className="font-semibold text-text-secondary uppercase tracking-wider flex items-center gap-1.5">
+                <p className="font-semibold text-text-secondary capitalize flex items-center gap-1.5">
                   <User className="w-3.5 h-3.5 text-primary" />
                   Billed To
                 </p>
@@ -305,7 +301,7 @@ export const InvoiceDetails = () => {
               </div>
 
               <div className="space-y-1.5 text-xs">
-                <p className="font-semibold text-text-secondary uppercase tracking-wider flex items-center gap-1.5">
+                <p className="font-semibold text-text-secondary capitalize flex items-center gap-1.5">
                   <Building2 className="w-3.5 h-3.5 text-primary" />
                   Issuer Details
                 </p>
@@ -325,7 +321,7 @@ export const InvoiceDetails = () => {
               </div>
 
               <div className="space-y-1.5 text-xs">
-                <p className="font-semibold text-text-secondary uppercase tracking-wider flex items-center gap-1.5">
+                <p className="font-semibold text-text-secondary capitalize flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5 text-primary" />
                   Booking & Period
                 </p>
@@ -410,7 +406,6 @@ export const InvoiceDetails = () => {
                 expectedTypes={["invoice_generated", "payment_receipt"]}
                 refreshKey={notificationRefreshKey}
                 title="Invoice & Receipt Email Notifications"
-                subtitle="Delivery status for generated PDF invoice and payment receipt emails"
               />
             </div>
           </div>
@@ -437,10 +432,6 @@ export const InvoiceDetails = () => {
                     View Linked Booking
                   </Link>
                 )}
-
-                <p className="text-[11px] text-text-secondary text-center">
-                  Invoice email notifications are dispatched automatically upon generation when email SMTP is configured.
-                </p>
               </div>
             </div>
           </div>
@@ -481,7 +472,6 @@ export const InvoiceDetails = () => {
         isOpen={Boolean(reverseTarget)}
         onClose={() => setReverseTarget(null)}
         title="Confirm Payment Reversal"
-        description="Reversing restores this payment amount back onto the invoice outstanding balance."
         maxWidth="max-w-md"
       >
         <form onSubmit={handleReverseSubmit} className="space-y-4">
@@ -526,7 +516,6 @@ export const InvoiceDetails = () => {
         isOpen={cancelOpen}
         onClose={() => setCancelOpen(false)}
         title="Cancel Tax Invoice"
-        description="Cancelling voids this invoice so a revised invoice can be generated for the booking if needed."
         maxWidth="max-w-md"
       >
         <form onSubmit={handleCancelSubmit} className="space-y-4">

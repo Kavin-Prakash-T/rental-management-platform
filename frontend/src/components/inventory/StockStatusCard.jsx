@@ -44,7 +44,7 @@ export const StockStatusCard = ({
       <div className="flex items-start justify-between gap-3 w-full">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <p className="text-xs font-semibold text-text-secondary uppercase tracking-wider truncate">
+            <p className="text-xs font-semibold text-text-secondary capitalize truncate">
               {title}
             </p>
             {badge}

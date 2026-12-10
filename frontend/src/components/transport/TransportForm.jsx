@@ -126,7 +126,7 @@ const TransportFormInner = ({
       .filter((b) => b.status !== "cancelled")
       .map((b) => ({
         value: b._id,
-        label: `${b.bookingNumber} — ${b.customer?.name || "Customer"} (${b.status.toUpperCase()}) · ${formatDateTime(
+        label: `${b.bookingNumber} — ${b.customer?.name || "Customer"} (${b.status.charAt(0).toUpperCase() + b.status.slice(1)}) · ${formatDateTime(
           b.startDate
         )}`,
       }));
@@ -275,7 +275,7 @@ const TransportFormInner = ({
             helperText={
               selectedBooking
                 ? `Customer: ${selectedBooking.customer?.name || "N/A"} · Booking Status: ${selectedBooking.status}`
-                : "Select the rental booking linked to this transport arrangement"
+                : undefined
             }
             {...register("booking", {
               required: "Please select a rental booking",
@@ -298,7 +298,7 @@ const TransportFormInner = ({
 
       {/* External Provider Details */}
       <div className="p-4 rounded-xl bg-surface/60 border border-border space-y-4">
-        <p className="text-xs font-semibold text-text-primary uppercase tracking-wider flex items-center gap-1.5">
+        <p className="text-xs font-semibold text-text-primary capitalize flex items-center gap-1.5">
           <Building2 className="w-3.5 h-3.5 text-primary" />
           External Logistics Provider & Vehicle
         </p>
@@ -348,7 +348,6 @@ const TransportFormInner = ({
             label="Vehicle Number"
             placeholder="TN-09-AB-1234"
             error={errors.vehicleNumber?.message}
-            helperText="Optional carrier registration"
             {...register("vehicleNumber", {
               maxLength: {
                 value: 30,
@@ -403,7 +402,7 @@ const TransportFormInner = ({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="p-4 rounded-xl bg-surface/60 border border-border space-y-3">
-          <p className="text-xs font-semibold text-text-primary uppercase tracking-wider flex items-center gap-1.5">
+          <p className="text-xs font-semibold text-text-primary capitalize flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-slate-600" />
             Pickup Address
           </p>
@@ -432,7 +431,7 @@ const TransportFormInner = ({
         </div>
 
         <div className="p-4 rounded-xl bg-surface/60 border border-border space-y-3">
-          <p className="text-xs font-semibold text-text-primary uppercase tracking-wider flex items-center gap-1.5">
+          <p className="text-xs font-semibold text-text-primary capitalize flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-primary" />
             Delivery Address
           </p>
@@ -463,7 +462,7 @@ const TransportFormInner = ({
 
       {/* Financial Responsibility & Clear Fee Separation */}
       <div className="p-4 rounded-xl border border-border bg-card space-y-4">
-        <p className="text-xs font-semibold text-text-primary uppercase tracking-wider flex items-center gap-1.5">
+        <p className="text-xs font-semibold text-text-primary capitalize flex items-center gap-1.5">
           <IndianRupee className="w-3.5 h-3.5 text-primary" />
           External Carrier Cost vs. Shop Arrangement Revenue
         </p>
@@ -492,11 +491,6 @@ const TransportFormInner = ({
             step="0.01"
             min="0"
             error={errors.transportationCostRupees?.message}
-            helperText={
-              isCustomerDirect
-                ? "Paid directly by customer to provider (non-revenue)"
-                : "Pass-through charge payable to carrier"
-            }
             {...register("transportationCostRupees", {
               valueAsNumber: true,
               min: { value: 0, message: "Charge cannot be negative" },
@@ -509,7 +503,6 @@ const TransportFormInner = ({
             step="0.01"
             min="0"
             error={errors.arrangementFeeRupees?.message}
-            helperText="RentSphere coordination revenue"
             {...register("arrangementFeeRupees", {
               valueAsNumber: true,
               min: { value: 0, message: "Arrangement fee cannot be negative" },
@@ -595,11 +588,6 @@ export const TransportForm = ({
         isEditing
           ? "Update External Transportation"
           : "Arrange External Transportation"
-      }
-      description={
-        isEditing
-          ? "Edit external carrier details, addresses, charges, or status."
-          : "Link an external transport provider to a rental booking and specify fee responsibility."
       }
       maxWidth="max-w-3xl"
     >

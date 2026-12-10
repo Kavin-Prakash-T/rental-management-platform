@@ -221,7 +221,6 @@ export const CustomerDetails = () => {
     <div className="space-y-6">
       <PageHeader
         title={customer ? customer.name : "Customer Profile"}
-        subtitle="View contact details, rental history, and verified balance overview"
         breadcrumbs={
           <div className="flex items-center gap-1.5">
             <Link to="/admin/customers" className="hover:text-text-primary transition-colors">
@@ -332,7 +331,7 @@ export const CustomerDetails = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5">
               <div className="space-y-1.5">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-text-secondary uppercase tracking-wider">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-text-secondary capitalize">
                   <MapPin className="w-3.5 h-3.5 text-primary" />
                   <span>Billing & Event Address</span>
                 </div>
@@ -342,7 +341,7 @@ export const CustomerDetails = () => {
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-text-secondary uppercase tracking-wider">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-text-secondary capitalize">
                   <StickyNote className="w-3.5 h-3.5 text-primary" />
                   <span>Internal Notes</span>
                 </div>
@@ -372,7 +371,6 @@ export const CustomerDetails = () => {
               recipientEmail={customer.email || ""}
               showEntityLinks
               title="Customer Email Notification History"
-              subtitle="Status of automated booking, invoice, payment receipt, and reminder emails"
               emptyMessage={
                 customer.email
                   ? "No email notifications have been logged for this customer yet."
@@ -387,7 +385,6 @@ export const CustomerDetails = () => {
         isOpen={editModalOpen}
         onClose={() => setEditModalOpen(false)}
         title="Edit Customer Profile"
-        description="Update contact information, address, or account status."
         maxWidth="max-w-2xl"
       >
         <CustomerForm

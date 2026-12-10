@@ -207,7 +207,6 @@ export const RefundModal = ({ isOpen, onClose, payment, onSuccess }) => {
       isOpen={isOpen}
       onClose={onClose}
       title={`Refund Security Deposit — ${payment.paymentNumber}`}
-      description="Only verified deposit payments can be refunded."
       maxWidth="max-w-lg"
     >
       {isOpen && (

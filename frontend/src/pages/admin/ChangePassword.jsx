@@ -10,7 +10,6 @@ export const ChangePassword = () => {
     <div className="max-w-2xl mx-auto p-6 sm:p-8 space-y-6">
       <PageHeader
         title="Admin Credentials"
-        subtitle="Single-admin environment configuration"
         breadcrumbs={<span>Admin &gt; Settings &gt; Security</span>}
       />
 

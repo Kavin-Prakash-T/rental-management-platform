@@ -89,7 +89,6 @@ export const EditBooking = () => {
     <div className="space-y-6">
       <PageHeader
         title={booking ? `Edit Booking ${booking.bookingNumber}` : "Edit Booking"}
-        subtitle="Modify rental dates, equipment items, discounts, deposit, or transport"
         actions={
           <Button
             variant="outline"

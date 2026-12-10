@@ -184,7 +184,6 @@ export const Bookings = () => {
     <div className="space-y-6">
       <PageHeader
         title="Rental Bookings"
-        subtitle="Create, schedule, confirm, and manage customer equipment rentals"
         badge={
           !isLoading && (
             <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-icon-bg text-primary">
@@ -301,11 +300,6 @@ export const Bookings = () => {
           setCancelReason("");
         }}
         title="Cancel Rental Booking"
-        description={
-          cancelTarget
-            ? `Cancel booking ${cancelTarget.bookingNumber}. Any reserved equipment stock will be released immediately.`
-            : ""
-        }
         maxWidth="max-w-md"
       >
         <form onSubmit={handleCancelBooking} className="space-y-4">

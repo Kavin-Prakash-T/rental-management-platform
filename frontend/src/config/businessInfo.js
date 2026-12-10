@@ -1,5 +1,3 @@
-// Static business profile displayed on the public landing page.
-// Edit these values directly in code instead of configuring via admin Settings.
 export const STATIC_BUSINESS_INFO = {
   businessName: "RentSphere Event Rentals",
   phone: "+91 98765 43210",

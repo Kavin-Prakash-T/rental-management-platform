@@ -30,7 +30,7 @@ export const PaymentSummary = ({
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <div className="bg-card p-4 rounded-xl border border-border shadow-2xs flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold text-text-secondary uppercase tracking-wider">
+          <p className="text-xs font-semibold text-text-secondary capitalize">
             Total Payable
           </p>
           <p className="text-xl font-bold text-text-primary mt-1.5">
@@ -47,14 +47,11 @@ export const PaymentSummary = ({
 
       <div className="bg-card p-4 rounded-xl border border-border shadow-2xs flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold text-text-secondary uppercase tracking-wider">
+          <p className="text-xs font-semibold text-text-secondary capitalize">
             Amount Collected
           </p>
           <p className="text-xl font-bold text-emerald-700 mt-1.5">
             {formatCurrency(amountCollected)}
-          </p>
-          <p className="text-[11px] text-emerald-700 mt-1">
-            Verified cash, UPI & bank receipts
           </p>
         </div>
         <div className="w-9 h-9 rounded-lg bg-icon-bg text-primary flex items-center justify-center shrink-0">
@@ -64,7 +61,7 @@ export const PaymentSummary = ({
 
       <div className="bg-card p-4 rounded-xl border border-border shadow-2xs flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold text-text-secondary uppercase tracking-wider">
+          <p className="text-xs font-semibold text-text-secondary capitalize">
             Outstanding Balance
           </p>
           <p
@@ -73,9 +70,6 @@ export const PaymentSummary = ({
             }`}
           >
             {formatCurrency(outstandingBalance)}
-          </p>
-          <p className="text-[11px] text-text-secondary mt-1">
-            {outstandingBalance > 0 ? "Remaining due" : "Settled in full"}
           </p>
         </div>
         <div
@@ -91,14 +85,11 @@ export const PaymentSummary = ({
 
       <div className="bg-card p-4 rounded-xl border border-border shadow-2xs flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold text-text-secondary uppercase tracking-wider">
+          <p className="text-xs font-semibold text-text-secondary capitalize">
             Refundable Deposit
           </p>
           <p className="text-xl font-bold text-text-primary mt-1.5">
             {formatCurrency(refundableDeposit)}
-          </p>
-          <p className="text-[11px] text-text-secondary mt-1">
-            Security deposit component
           </p>
         </div>
         <div className="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">

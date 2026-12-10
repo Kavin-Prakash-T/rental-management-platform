@@ -163,7 +163,6 @@ export const Reports = () => {
     <div className="space-y-6">
       <PageHeader
         title="Business Analytics & Reports"
-        subtitle="Inspect revenue, operating expenses, profit trends, fleet utilization, receivables, and export CSV ledgers"
       />
 
       <ReportFilters

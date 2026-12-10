@@ -62,9 +62,6 @@ export const CategoryChart = ({ data = [], isLoading = false }) => {
         <h3 className="text-base font-semibold text-text-primary">
           Category-Wise Equipment Performance
         </h3>
-        <p className="text-xs text-text-secondary mt-0.5">
-          Billed equipment revenue grouped by rental category
-        </p>
       </div>
 
       {isLoading ? (

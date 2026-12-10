@@ -1,4 +1,4 @@
-import { CheckCircle2, AlertTriangle, Loader2, RefreshCw, Info } from "lucide-react";
+import { CheckCircle2, AlertTriangle, Loader2, RefreshCw } from "lucide-react";
 import Button from "../common/Button.jsx";
 
 export const AvailabilityIndicator = ({
@@ -7,12 +7,11 @@ export const AvailabilityIndicator = ({
   availabilityError = null,
   onRecheck,
   canCheck = false,
-  isConfirmedEdit = false,
 }) => {
   return (
     <div className="rounded-xl border border-border bg-card p-4 space-y-3 shadow-2xs">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-xs font-semibold text-text-primary uppercase tracking-wider">
+        <span className="text-xs font-semibold text-text-primary capitalize">
           Live Stock Availability Check
         </span>
 
@@ -30,15 +29,6 @@ export const AvailabilityIndicator = ({
           </Button>
         )}
       </div>
-
-      {isConfirmedEdit && (
-        <div className="flex items-start gap-2 text-xs text-slate-600 bg-slate-50 border border-border rounded-lg p-2.5">
-          <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-          <span>
-            This booking is already <strong className="text-text-primary">confirmed</strong> and holds reserved units. Live availability displays unreserved surplus; updating items or dates will atomically release and re-check total capacity on save.
-          </span>
-        </div>
-      )}
 
       {!canCheck ? (
         <p className="text-xs text-text-secondary">

@@ -284,7 +284,6 @@ export const Transport = () => {
     <div className="space-y-6">
       <PageHeader
         title="External Transportation"
-        subtitle="Coordinate external delivery & pickup carriers and separate carrier charges from shop arrangement revenue"
         actions={
           <>
             <Button
@@ -327,17 +326,14 @@ export const Transport = () => {
         <StatCard
           title="Shop Arrangement Fee"
           value={formatCurrency(financialSummary.totalArrangementRevenue)}
-          subtitle="RentSphere service revenue (visible non-cancelled)"
           icon={IndianRupee}
           iconBgClass="bg-icon-bg text-primary"
-          subtitleClass="text-emerald-700"
           isLoading={isLoading}
         />
 
         <StatCard
           title="Carrier Pass-Through"
           value={formatCurrency(financialSummary.shopPassThroughTotal)}
-          subtitle="Shop-collected & paid to external carriers"
           icon={Building2}
           iconBgClass="bg-slate-100 text-slate-700"
           isLoading={isLoading}
@@ -346,7 +342,6 @@ export const Transport = () => {
         <StatCard
           title="Customer Direct to Provider"
           value={formatCurrency(financialSummary.directToProviderTotal)}
-          subtitle="Paid directly by customers (non-revenue)"
           icon={Building2}
           iconBgClass="bg-amber-50 text-amber-600"
           isLoading={isLoading}
@@ -547,7 +542,6 @@ export const Transport = () => {
         isOpen={Boolean(cancelTarget)}
         onClose={() => setCancelTarget(null)}
         title="Cancel External Transportation"
-        description="Cancelling sets transport and payment status to cancelled."
         maxWidth="max-w-md"
       >
         <form onSubmit={handleCancelSubmit} className="space-y-4">

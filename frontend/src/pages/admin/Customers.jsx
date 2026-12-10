@@ -196,7 +196,6 @@ export const Customers = () => {
     <div className="space-y-6">
       <PageHeader
         title="Customers"
-        subtitle="Manage client contact directory, billing addresses, and rental histories"
         badge={
           !isLoading && (
             <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-icon-bg text-primary">
@@ -331,11 +330,6 @@ export const Customers = () => {
           setEditingCustomer(null);
         }}
         title={editingCustomer ? "Edit Customer" : "Add Customer"}
-        description={
-          editingCustomer
-            ? "Update customer contact details, billing address, or status."
-            : "Create a new customer profile for rental bookings and invoicing."
-        }
         maxWidth="max-w-2xl"
       >
         {loadingDetail ? (

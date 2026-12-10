@@ -28,14 +28,9 @@ export const RentalDateSelector = ({
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <span className="block text-xs font-semibold text-text-primary">
-            Billing Basis <span className="text-danger">*</span>
-          </span>
-          <p className="text-[11px] text-text-secondary">
-            Choose daily or hourly rental rate calculation
-          </p>
-        </div>
+        <span className="block text-xs font-semibold text-text-primary">
+          Billing Basis <span className="text-danger">*</span>
+        </span>
 
         <div className="inline-flex rounded-lg bg-slate-100 p-1 border border-border self-start sm:self-auto">
           {[

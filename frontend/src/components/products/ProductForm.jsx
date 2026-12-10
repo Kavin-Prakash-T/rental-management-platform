@@ -151,7 +151,6 @@ export const ProductForm = ({
           label="SKU Code"
           placeholder={isEditing ? "SKU-001" : "Leave blank to auto-generate"}
           error={errors.sku?.message}
-          helperText="Unique uppercase identifier (2–50 chars if specified)"
           {...register("sku", {
             validate: (val) => {
               const trimmed = val.trim();
@@ -191,7 +190,7 @@ export const ProductForm = ({
           helperText={
             isEditing && committedQuantity > 0
               ? `Min ${committedQuantity} (committed units)`
-              : "Total owned units"
+              : undefined
           }
           {...register("totalQuantity", {
             required: "Total quantity is required",
@@ -308,14 +307,9 @@ export const ProductForm = ({
         />
 
         <div className="p-3.5 rounded-lg border border-border bg-surface/60 flex items-center justify-between gap-4 mt-5">
-          <div>
-            <p className="text-xs font-semibold text-text-primary">
-              Active in Catalog
-            </p>
-            <p className="text-[11px] text-text-secondary">
-              Available for bookings and public listing
-            </p>
-          </div>
+          <p className="text-xs font-semibold text-text-primary">
+            Active in Catalog
+          </p>
           <input
             type="checkbox"
             aria-label="Active in Catalog"

@@ -124,7 +124,7 @@ export const BookingTimeline = ({ booking }) => {
 
       {Array.isArray(booking.returnLogs) && booking.returnLogs.length > 0 && (
         <div className="pt-4 border-t border-border space-y-2">
-          <p className="text-xs font-semibold text-text-secondary uppercase tracking-wider">
+          <p className="text-xs font-semibold text-text-secondary capitalize">
             Return Check-In Logs ({booking.returnLogs.length})
           </p>
           {booking.returnLogs.map((log, idx) => (

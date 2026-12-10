@@ -6,7 +6,6 @@ export const BusinessInsights = () => {
     <div className="space-y-5">
       <PageHeader
         title="AI Business Insights"
-        subtitle="Query financial performance, equipment profitability, utilization, and receivables in natural language"
       />
 
       <BusinessChatbot />

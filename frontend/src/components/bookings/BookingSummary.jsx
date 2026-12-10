@@ -1,4 +1,4 @@
-import { Info, Calculator } from "lucide-react";
+import { Calculator } from "lucide-react";
 import { formatCurrency } from "../../utils/formatCurrency.js";
 
 export const BookingSummary = ({
@@ -42,7 +42,7 @@ export const BookingSummary = ({
 
       {itemLines.length > 0 && (
         <div className="space-y-2 pb-4 border-b border-border text-xs">
-          <p className="font-semibold text-text-secondary uppercase tracking-wider text-[11px]">
+          <p className="font-semibold text-text-secondary capitalize text-[11px]">
             Line Items
           </p>
           {itemLines.map((line, idx) => (
@@ -124,13 +124,6 @@ export const BookingSummary = ({
           </span>
         </div>
       )}
-
-      <div className="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200 flex items-start gap-2 text-[11px] text-emerald-900">
-        <Info className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-        <span>
-          Preview only — final pricing, GST breakdown, and stock reservation are calculated authoritatively by the backend on submission.
-        </span>
-      </div>
     </div>
   );
 };

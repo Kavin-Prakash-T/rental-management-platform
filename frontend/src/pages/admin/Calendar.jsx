@@ -88,7 +88,6 @@ export const Calendar = () => {
     <div className="space-y-6">
       <PageHeader
         title="Booking Calendar"
-        subtitle="Visual schedule of active, confirmed, and draft equipment rentals"
         actions={
           <>
             <Link

@@ -200,7 +200,7 @@ export const Invoices = () => {
     () =>
       eligibleBookings.map((b) => ({
         value: b._id,
-        label: `${b.bookingNumber} — ${b.customer?.name || "Customer"} (${b.status.toUpperCase()}) · ${formatCurrency(
+        label: `${b.bookingNumber} — ${b.customer?.name || "Customer"} (${b.status.charAt(0).toUpperCase() + b.status.slice(1)}) · ${formatCurrency(
           b.totalAmount || 0
         )}`,
       })),
@@ -216,7 +216,6 @@ export const Invoices = () => {
     <div className="space-y-6">
       <PageHeader
         title="Invoices & Billing"
-        subtitle="Generate tax invoices from bookings, view itemized charges, preview PDF bills, and display UPI QR codes"
         actions={
           <>
             <Button
@@ -340,7 +339,6 @@ export const Invoices = () => {
         isOpen={generateOpen}
         onClose={() => setGenerateOpen(false)}
         title="Generate Invoice from Booking"
-        description="Only confirmed, issued, or completed bookings without an active invoice can generate a new tax invoice."
         maxWidth="max-w-lg"
       >
         <form onSubmit={handleGenerateInvoice} className="space-y-4">
@@ -366,7 +364,6 @@ export const Invoices = () => {
               setSelectedBookingId(e.target.value);
               setGenerateError("");
             }}
-            helperText="Authoritative pricing, GST, transport fees, deposits & verified payments are compiled automatically by the backend."
           />
 
           <div className="flex items-center justify-end gap-3 pt-3 border-t border-border">

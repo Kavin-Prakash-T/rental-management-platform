@@ -29,7 +29,6 @@ export const OutstandingPayments = ({ data = null, isLoading = false }) => {
         <StatCard
           title="0–30 Days"
           value={formatCurrency(aging.current0To30 || 0)}
-          subtitle="Current receivables"
           icon={Clock}
           iconBgClass="bg-slate-100 text-slate-700"
           isLoading={isLoading}
@@ -37,7 +36,6 @@ export const OutstandingPayments = ({ data = null, isLoading = false }) => {
         <StatCard
           title="31–60 Days"
           value={formatCurrency(aging.aging31To60 || 0)}
-          subtitle="Follow-up recommended"
           icon={Clock}
           iconBgClass="bg-amber-50 text-amber-600"
           isLoading={isLoading}
@@ -45,7 +43,6 @@ export const OutstandingPayments = ({ data = null, isLoading = false }) => {
         <StatCard
           title="61–90 Days"
           value={formatCurrency(aging.aging61To90 || 0)}
-          subtitle="Overdue receivables"
           icon={Clock}
           iconBgClass="bg-red-50 text-danger"
           isLoading={isLoading}
@@ -53,7 +50,6 @@ export const OutstandingPayments = ({ data = null, isLoading = false }) => {
         <StatCard
           title="90+ Days"
           value={formatCurrency(aging.agingOver90 || 0)}
-          subtitle="High aging risk"
           icon={AlertCircle}
           iconBgClass="bg-red-100 text-danger"
           isLoading={isLoading}
@@ -83,7 +79,7 @@ export const OutstandingPayments = ({ data = null, isLoading = false }) => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm border-collapse">
               <thead>
-                <tr className="bg-slate-50/75 border-b border-border text-xs font-semibold text-text-secondary uppercase tracking-wider">
+                <tr className="bg-slate-50/75 border-b border-border text-xs font-semibold text-text-secondary capitalize">
                   <th className="py-3 px-4">Invoice & Booking</th>
                   <th className="py-3 px-4">Customer</th>
                   <th className="py-3 px-4">Issued Date</th>

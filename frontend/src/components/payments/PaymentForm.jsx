@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import { CreditCard, AlertCircle, Info } from "lucide-react";
+import { CreditCard, AlertCircle } from "lucide-react";
 import Modal from "../common/Modal.jsx";
 import Input from "../common/Input.jsx";
 import Select from "../common/Select.jsx";
@@ -87,7 +87,7 @@ const PaymentFormInner = ({
         .filter((b) => b.status !== "cancelled")
         .map((b) => ({
           value: b._id,
-          label: `${b.bookingNumber} — ${b.customer?.name || "Customer"} (${b.status.toUpperCase()}) · ${formatCurrency(
+          label: `${b.bookingNumber} — ${b.customer?.name || "Customer"} (${b.status.charAt(0).toUpperCase() + b.status.slice(1)}) · ${formatCurrency(
             b.totalAmount || 0
           )}`,
         })),
@@ -209,7 +209,7 @@ const PaymentFormInner = ({
               ? `Customer: ${selectedBooking.customer?.name || "N/A"} · Booking Total: ${formatCurrency(
                   selectedBooking.totalAmount || 0
                 )}`
-              : "Active non-cancelled invoice on this booking will be linked automatically if generated"
+              : undefined
           }
           {...register("booking", {
             required: "Please select a rental booking",
@@ -307,7 +307,6 @@ const PaymentFormInner = ({
               : "UTR / UPI Ref / Bank TXN ID"
           }
           error={errors.transactionReference?.message}
-          helperText="Unique manual reference per booking (prevents duplicates)"
           {...register("transactionReference", {
             maxLength: { value: 100, message: "Max 100 characters" },
           })}
@@ -329,13 +328,6 @@ const PaymentFormInner = ({
           maxLength: { value: 1000, message: "Cannot exceed 1000 characters" },
         })}
       />
-
-      <div className="p-3 rounded-lg bg-slate-50 border border-border flex items-start gap-2 text-[11px] text-text-secondary">
-        <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-        <span>
-          All payments are recorded manually by staff after confirming cash, UPI, or bank receipt. Scanning a UPI QR code alone never marks an invoice paid.
-        </span>
-      </div>
 
       <div className="flex items-center justify-end gap-3 pt-3 border-t border-border">
         <Button
@@ -375,7 +367,6 @@ export const PaymentForm = ({
       isOpen={isOpen}
       onClose={onClose}
       title="Record Manual Payment"
-      description="Record advance, partial, full, or security deposit payment received from customer."
       maxWidth="max-w-xl"
     >
       {isOpen && (

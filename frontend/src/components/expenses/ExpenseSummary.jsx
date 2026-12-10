@@ -52,7 +52,7 @@ export const ExpenseSummary = ({
               ? `${formatCurrency(topCategory.totalAmount)} (${
                   topCategory.percentageOfTotal
                 }%)`
-              : "No active expenses in scope"
+              : undefined
           }
           icon={PieChart}
           iconBgClass="bg-amber-50 text-amber-600"
@@ -62,7 +62,6 @@ export const ExpenseSummary = ({
         <StatCard
           title="Active Expense Categories"
           value={categories.length}
-          subtitle="Categories with recorded spend"
           icon={Layers}
           iconBgClass="bg-icon-bg text-primary"
           isLoading={isLoading}

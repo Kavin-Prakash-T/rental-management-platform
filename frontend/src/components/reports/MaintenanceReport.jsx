@@ -23,7 +23,6 @@ export const MaintenanceReport = ({ data = null, isLoading = false }) => {
         <StatCard
           title="Maintenance Events"
           value={data?.totalEvents || 0}
-          subtitle="Non-cancelled records"
           icon={Wrench}
           iconBgClass="bg-amber-50 text-amber-600"
           isLoading={isLoading}
@@ -32,7 +31,6 @@ export const MaintenanceReport = ({ data = null, isLoading = false }) => {
         <StatCard
           title="Fleet Purchase Value"
           value={formatCurrency(data?.totalFleetPurchaseValue || 0)}
-          subtitle="Total catalog asset cost"
           icon={Activity}
           iconBgClass="bg-icon-bg text-primary"
           isLoading={isLoading}
@@ -41,7 +39,6 @@ export const MaintenanceReport = ({ data = null, isLoading = false }) => {
         <StatCard
           title="Maintenance Cost Ratio"
           value={`${data?.maintenanceCostRatioPercentage ?? 0}%`}
-          subtitle="Repair cost vs fleet purchase value"
           icon={ShieldAlert}
           iconBgClass="bg-blue-50 text-blue-600"
           isLoading={isLoading}
@@ -71,7 +68,7 @@ export const MaintenanceReport = ({ data = null, isLoading = false }) => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm border-collapse">
               <thead>
-                <tr className="bg-slate-50/75 border-b border-border text-xs font-semibold text-text-secondary uppercase tracking-wider">
+                <tr className="bg-slate-50/75 border-b border-border text-xs font-semibold text-text-secondary capitalize">
                   <th className="py-3 px-4">Equipment</th>
                   <th className="py-3 px-4 text-center">Total Events</th>
                   <th className="py-3 px-4 text-center">Scheduled</th>

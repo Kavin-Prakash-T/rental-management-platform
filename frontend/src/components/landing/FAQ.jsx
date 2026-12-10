@@ -36,7 +36,7 @@ export const FAQ = ({ faqs = STATIC_FAQS }) => {
     <section id="faq" className="py-12 sm:py-16 bg-white border-b border-border">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7 sm:space-y-8">
         <div className="text-center space-y-2">
-          <span className="text-xs font-semibold text-primary uppercase tracking-wider">
+          <span className="text-xs font-semibold text-primary capitalize">
             Help &amp; Answers
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight">
@@ -114,7 +114,7 @@ export const FAQ = ({ faqs = STATIC_FAQS }) => {
                   >
                     <div className="space-y-1 min-w-0">
                       {faq.category && (
-                        <span className="inline-block text-[11px] font-semibold text-primary uppercase tracking-wider">
+                        <span className="inline-block text-[11px] font-semibold text-primary capitalize">
                           {faq.category}
                         </span>
                       )}

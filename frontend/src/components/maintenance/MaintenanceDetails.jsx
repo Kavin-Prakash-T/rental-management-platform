@@ -41,7 +41,6 @@ export const MaintenanceDetails = ({
           ? `Maintenance — ${record.product.name}`
           : "Maintenance Record Details"
       }
-      description="Inspect scheduled maintenance dates, stock impact, cost, and repair notes."
       maxWidth="max-w-2xl"
     >
       {isLoading ? (
@@ -87,7 +86,7 @@ export const MaintenanceDetails = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div className="p-3.5 rounded-lg border border-border space-y-1.5">
-              <p className="font-semibold text-text-secondary uppercase tracking-wider flex items-center gap-1.5">
+              <p className="font-semibold text-text-secondary capitalize flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-primary" />
                 Timeline
               </p>
@@ -106,7 +105,7 @@ export const MaintenanceDetails = ({
             </div>
 
             <div className="p-3.5 rounded-lg border border-border space-y-1.5">
-              <p className="font-semibold text-text-secondary uppercase tracking-wider flex items-center gap-1.5">
+              <p className="font-semibold text-text-secondary capitalize flex items-center gap-1.5">
                 <Wrench className="w-3.5 h-3.5 text-primary" />
                 Units & Expense
               </p>

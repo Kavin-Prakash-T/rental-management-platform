@@ -97,7 +97,6 @@ export const CreateBooking = () => {
     <div className="space-y-6">
       <PageHeader
         title="New Rental Booking"
-        subtitle="Select customer, rental dates, equipment quantities, and delivery options"
         actions={
           <Button
             variant="outline"

@@ -12,14 +12,9 @@ export const TopProducts = ({ products = [], isLoading = false }) => {
   return (
     <div className="bg-card rounded-xl border border-border shadow-2xs p-6 flex flex-col h-full">
       <div className="flex items-start justify-between gap-4 mb-5">
-        <div>
-          <h3 className="text-base font-semibold text-text-primary">
-            Most Rented Equipment
-          </h3>
-          <p className="text-xs text-text-secondary mt-0.5">
-            Top performing inventory items by rented unit volume
-          </p>
-        </div>
+        <h3 className="text-base font-semibold text-text-primary">
+          Most Rented Equipment
+        </h3>
 
         <div className="w-9 h-9 rounded-lg bg-icon-bg text-primary flex items-center justify-center shrink-0">
           <Award className="w-5 h-5" />

@@ -125,7 +125,7 @@ const TransportDetailsInner = ({
       {/* External Provider & Vehicle */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
         <div className="p-4 rounded-xl border border-border space-y-2">
-          <p className="font-semibold text-text-secondary uppercase tracking-wider flex items-center gap-1.5">
+          <p className="font-semibold text-text-secondary capitalize flex items-center gap-1.5">
             <Building2 className="w-3.5 h-3.5 text-primary" />
             External Carrier Details
           </p>
@@ -146,7 +146,7 @@ const TransportDetailsInner = ({
 
         {/* Financial Distinction Card */}
         <div className="p-4 rounded-xl border border-border space-y-2 bg-slate-50/60">
-          <p className="font-semibold text-text-secondary uppercase tracking-wider flex items-center gap-1.5">
+          <p className="font-semibold text-text-secondary capitalize flex items-center gap-1.5">
             <IndianRupee className="w-3.5 h-3.5 text-primary" />
             Financial Responsibility Split
           </p>
@@ -178,7 +178,7 @@ const TransportDetailsInner = ({
       {/* Addresses */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
         <div className="p-3.5 rounded-xl border border-border space-y-1">
-          <p className="font-semibold text-text-secondary uppercase tracking-wider flex items-center gap-1.5">
+          <p className="font-semibold text-text-secondary capitalize flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-slate-600" />
             Pickup Location
           </p>
@@ -188,7 +188,7 @@ const TransportDetailsInner = ({
         </div>
 
         <div className="p-3.5 rounded-xl border border-border space-y-1">
-          <p className="font-semibold text-text-secondary uppercase tracking-wider flex items-center gap-1.5">
+          <p className="font-semibold text-text-secondary capitalize flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-primary" />
             Delivery Location
           </p>
@@ -216,7 +216,7 @@ const TransportDetailsInner = ({
           onSubmit={handleStatusSubmit}
           className="p-4 rounded-xl border border-border bg-card space-y-3"
         >
-          <p className="text-xs font-semibold text-text-primary uppercase tracking-wider flex items-center gap-1.5">
+          <p className="text-xs font-semibold text-text-primary capitalize flex items-center gap-1.5">
             <Truck className="w-3.5 h-3.5 text-primary" />
             Update Logistics & Payment Settlement Status
           </p>
@@ -326,7 +326,6 @@ export const TransportDetails = ({
           ? `Transport — ${record.providerName}`
           : "Transportation Details"
       }
-      description="Inspect carrier details, addresses, fee split, and settlement status."
       maxWidth="max-w-3xl"
     >
       {isLoading ? (

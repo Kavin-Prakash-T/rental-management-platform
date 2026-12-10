@@ -250,7 +250,6 @@ export const Products = () => {
     <div className="space-y-6">
       <PageHeader
         title="Equipment Products"
-        subtitle="Manage your rental inventory catalog, pricing rates, stock quantities, and condition status"
         badge={
           !isLoading && (
             <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-icon-bg text-primary">
@@ -341,11 +340,6 @@ export const Products = () => {
           setEditingProduct(null);
         }}
         title={editingProduct ? "Edit Equipment Product" : "Add Equipment Product"}
-        description={
-          editingProduct
-            ? "Update pricing, total stock quantity, condition, or catalog status."
-            : "Register a new equipment item with rental rates and starting stock."
-        }
         maxWidth="max-w-2xl"
       >
         {loadingDetail ? (

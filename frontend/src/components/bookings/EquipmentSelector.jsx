@@ -28,14 +28,9 @@ export const EquipmentSelector = ({
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h4 className="text-xs font-semibold text-text-primary uppercase tracking-wider">
-            Equipment Items <span className="text-danger">*</span>
-          </h4>
-          <p className="text-[11px] text-text-secondary">
-            Add one or more equipment items and specify quantities
-          </p>
-        </div>
+        <h4 className="text-xs font-semibold text-text-primary capitalize">
+          Equipment Items <span className="text-danger">*</span>
+        </h4>
 
         <Button
           type="button"

@@ -51,7 +51,7 @@ export const ProductCard = ({ product, businessPhone = "" }) => {
       <div className="pt-3 border-t border-border space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <p className="text-[11px] font-medium text-text-secondary uppercase tracking-wider">
+            <p className="text-[11px] font-medium text-text-secondary capitalize">
               Daily Rate
             </p>
             <p className="text-lg font-bold text-primary">
@@ -65,7 +65,7 @@ export const ProductCard = ({ product, businessPhone = "" }) => {
 
           {product.hourlyRate > 0 && (
             <div className="text-right">
-              <p className="text-[11px] font-medium text-text-secondary uppercase tracking-wider">
+              <p className="text-[11px] font-medium text-text-secondary capitalize">
                 Hourly Rate
               </p>
               <p className="text-sm font-semibold text-text-primary">

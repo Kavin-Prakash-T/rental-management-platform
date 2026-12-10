@@ -1,5 +1,3 @@
-// Static FAQs displayed on the public landing page.
-// Edit or add entries directly here in code instead of managing them in the admin panel.
 export const STATIC_FAQS = [
   {
     id: "faq-equipment-catalog",

@@ -299,7 +299,6 @@ export const Maintenance = () => {
     <div className="space-y-6">
       <PageHeader
         title="Equipment Maintenance"
-        subtitle="Schedule preventive servicing, manage active repairs, and release equipment back to rental inventory"
         actions={
           <>
             <Button
@@ -330,7 +329,6 @@ export const Maintenance = () => {
         <StatCard
           title="Units in Maintenance"
           value={overview.unitsInMaintenance}
-          subtitle="Held out of available stock"
           icon={Wrench}
           iconBgClass="bg-slate-100 text-slate-700"
           isLoading={overviewLoading}
@@ -339,7 +337,6 @@ export const Maintenance = () => {
         <StatCard
           title="Scheduled Tasks"
           value={overview.scheduledCount}
-          subtitle="Upcoming maintenance windows"
           icon={Clock}
           iconBgClass="bg-blue-50 text-blue-600"
           isLoading={overviewLoading}
@@ -348,7 +345,6 @@ export const Maintenance = () => {
         <StatCard
           title="Active In Progress"
           value={overview.inProgressCount}
-          subtitle="Ongoing repairs & inspections"
           icon={Activity}
           iconBgClass="bg-amber-50 text-amber-600"
           isLoading={overviewLoading}

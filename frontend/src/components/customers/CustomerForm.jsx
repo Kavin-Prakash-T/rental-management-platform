@@ -116,7 +116,6 @@ export const CustomerForm = ({
           icon={Phone}
           required
           error={errors.phone?.message}
-          helperText="Minimum 10 digits (used as primary unique identifier)"
           {...register("phone", {
             required: "Phone number is required",
             validate: (val) => {
@@ -137,7 +136,6 @@ export const CustomerForm = ({
           placeholder="client@example.com"
           icon={Mail}
           error={errors.email?.message}
-          helperText="Optional; required to receive automated email invoices & reminders"
           {...register("email", {
             pattern: {
               value: /^$|^[^\s@]+@[^\s@]+\.[^\s@]+$/,
@@ -148,7 +146,7 @@ export const CustomerForm = ({
       </div>
 
       <div className="pt-3 border-t border-border space-y-3">
-        <div className="flex items-center gap-2 text-xs font-semibold text-text-primary uppercase tracking-wider">
+        <div className="flex items-center gap-2 text-xs font-semibold text-text-primary capitalize">
           <MapPin className="w-3.5 h-3.5 text-primary" />
           <span>Billing & Event Address</span>
         </div>
@@ -196,7 +194,6 @@ export const CustomerForm = ({
         rows={3}
         placeholder="Preferred delivery instructions, VIP status, or event organizer details..."
         error={errors.notes?.message}
-        helperText="Visible to admin staff only (max 1000 characters)"
         {...register("notes", {
           validate: (val) =>
             val.trim().length <= 1000 || "Notes cannot exceed 1000 characters",
@@ -204,14 +201,9 @@ export const CustomerForm = ({
       />
 
       <div className="p-3.5 rounded-lg border border-border bg-surface/60 flex items-center justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold text-text-primary">
-            Active Customer Account
-          </p>
-          <p className="text-[11px] text-text-secondary mt-0.5">
-            Inactive customers cannot be assigned to new rental bookings
-          </p>
-        </div>
+        <p className="text-xs font-semibold text-text-primary">
+          Active Customer Account
+        </p>
 
         <input
           type="checkbox"

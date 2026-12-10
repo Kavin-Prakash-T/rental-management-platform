@@ -364,7 +364,6 @@ export const ReturnEquipmentModal = ({
       isOpen={isOpen}
       onClose={onClose}
       title={`Check In Returned Equipment — ${booking.bookingNumber}`}
-      description="Record full or partial physical returns and inspect equipment condition."
       maxWidth="max-w-3xl"
     >
       {isOpen && (

@@ -51,7 +51,7 @@ export const NotificationHistory = ({
   bookingId = null,
   canSendReturnReminder = false,
   title = "Customer Email Notifications",
-  subtitle = "Delivery status for automated customer emails",
+  subtitle,
   showEntityLinks = false,
   emptyMessage = "No customer email notifications recorded yet.",
 }) => {
@@ -254,7 +254,9 @@ export const NotificationHistory = ({
             <h3 className="text-base font-semibold text-text-primary truncate">
               {title}
             </h3>
-            <p className="text-xs text-text-secondary truncate">{subtitle}</p>
+            {subtitle && (
+              <p className="text-xs text-text-secondary truncate">{subtitle}</p>
+            )}
           </div>
         </div>
 
@@ -430,7 +432,7 @@ export const NotificationHistory = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-border bg-surface/50 text-text-secondary uppercase tracking-wider text-[11px]">
+              <tr className="border-b border-border bg-surface/50 text-text-secondary capitalize text-[11px]">
                 <th className="py-2.5 px-4 font-semibold">Notification</th>
                 <th className="py-2.5 px-4 font-semibold">Recipient</th>
                 <th className="py-2.5 px-4 font-semibold">Subject</th>

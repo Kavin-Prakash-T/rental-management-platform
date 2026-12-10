@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import { Bell, Info, Save, RotateCcw } from "lucide-react";
+import { Bell, Save, RotateCcw } from "lucide-react";
 import Input from "../common/Input.jsx";
 import Button from "../common/Button.jsx";
 import { extractErrorMessage } from "../../utils/errorHandler.js";
@@ -80,9 +80,6 @@ export const NotificationSettingsForm = ({
             <h3 className="text-base font-semibold text-text-primary">
               Customer Return Reminder Preferences
             </h3>
-            <p className="text-xs text-text-secondary mt-0.5">
-              Control automated upcoming and overdue equipment return reminder emails
-            </p>
           </div>
         </div>
 
@@ -100,14 +97,9 @@ export const NotificationSettingsForm = ({
       )}
 
       <div className="p-4 rounded-xl border border-border bg-surface/60 flex items-center justify-between gap-4">
-        <div>
-          <p className="text-sm font-semibold text-text-primary">
-            Enable Automated Return Reminders
-          </p>
-          <p className="text-xs text-text-secondary mt-0.5">
-            Send email reminders to customers with valid email addresses before and after rental deadlines
-          </p>
-        </div>
+        <p className="text-sm font-semibold text-text-primary">
+          Enable Automated Return Reminders
+        </p>
 
         <input
           type="checkbox"
@@ -126,7 +118,6 @@ export const NotificationSettingsForm = ({
           disabled={!remindersEnabled}
           required
           error={errors.returnReminderPreferences?.remindDaysBefore?.message}
-          helperText="Whole days prior to scheduled return date (e.g. 1 = 24 hours before)"
           {...register("returnReminderPreferences.remindDaysBefore", {
             required: "Days before return is required",
             valueAsNumber: true,
@@ -145,7 +136,6 @@ export const NotificationSettingsForm = ({
           disabled={!remindersEnabled}
           required
           error={errors.returnReminderPreferences?.reminderHourIST?.message}
-          helperText="Preferred hour in Asia/Kolkata (0 = midnight, 9 = 9:00 AM, 18 = 6:00 PM)"
           {...register("returnReminderPreferences.reminderHourIST", {
             required: "Reminder hour is required",
             valueAsNumber: true,
@@ -155,13 +145,6 @@ export const NotificationSettingsForm = ({
               Number.isInteger(val) || "Must be a whole hour (0-23)",
           })}
         />
-      </div>
-
-      <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/60 flex items-start gap-3 text-xs text-emerald-900">
-        <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-        <p className="leading-relaxed">
-          All scheduled reminders evaluate business dates in <span className="font-semibold">Asia/Kolkata (IST)</span> and use daily per-booking idempotency keys to ensure customers receive at most one reminder per day.
-        </p>
       </div>
 
       <div className="flex items-center justify-end gap-3 pt-4 border-t border-border">

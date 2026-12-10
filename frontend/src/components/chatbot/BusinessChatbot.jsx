@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Bot, ShieldCheck } from "lucide-react";
+import { Bot } from "lucide-react";
 import ChatMessage from "./ChatMessage.jsx";
 import ChatInput from "./ChatInput.jsx";
 import SuggestedQuestions from "./SuggestedQuestions.jsx";
@@ -37,10 +37,6 @@ export const BusinessChatbot = () => {
             <h2 className="text-sm font-semibold text-text-primary">
               RentSphere Executive AI Advisor
             </h2>
-            <p className="text-[11px] text-text-secondary inline-flex items-center gap-1">
-              <ShieldCheck className="w-3 h-3 text-primary" />
-              Read-only database analytics · Last 6 messages retained in context
-            </p>
           </div>
         </div>
       </div>

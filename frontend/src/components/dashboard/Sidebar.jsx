@@ -17,7 +17,7 @@ export const Sidebar = ({ onItemClick, className = "" }) => {
             <h1 className="text-base font-bold text-white tracking-tight leading-none">
               RentSphere
             </h1>
-            <span className="text-[10px] text-emerald-400 font-medium tracking-wider uppercase">
+            <span className="text-[10px] text-emerald-400 font-medium capitalize">
               Management CRM
             </span>
           </div>
@@ -27,7 +27,7 @@ export const Sidebar = ({ onItemClick, className = "" }) => {
       <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6 scrollbar-thin scrollbar-thumb-slate-800">
         {navigationSections.map((section, sIdx) => (
           <div key={sIdx} className="space-y-1">
-            <p className="px-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2 select-none">
+            <p className="px-3 text-[11px] font-semibold text-slate-400 capitalize mb-2 select-none">
               {section.title}
             </p>
             {section.items.map((item, iIdx) => (

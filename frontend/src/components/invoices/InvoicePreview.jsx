@@ -125,7 +125,6 @@ export const InvoicePreview = ({
       isOpen={isOpen}
       onClose={onClose}
       title={`PDF Invoice Preview — ${invoiceNumber}`}
-      description="Server-generated PDF document with itemized charges and UPI QR payment slip."
       maxWidth="max-w-4xl"
     >
       {isOpen && invoiceId && (

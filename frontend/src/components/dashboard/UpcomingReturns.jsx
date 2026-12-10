@@ -19,14 +19,9 @@ export const UpcomingReturns = ({
   return (
     <div className="bg-card rounded-xl border border-border shadow-2xs p-6 flex flex-col h-full">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-        <div>
-          <h3 className="text-base font-semibold text-text-primary">
-            Returns & Overdue Watch
-          </h3>
-          <p className="text-xs text-text-secondary mt-0.5">
-            Issued rentals awaiting equipment check-in
-          </p>
-        </div>
+        <h3 className="text-base font-semibold text-text-primary">
+          Returns & Overdue Watch
+        </h3>
 
         <div className="inline-flex rounded-lg bg-slate-100 p-1 border border-border self-start sm:self-auto">
           <button

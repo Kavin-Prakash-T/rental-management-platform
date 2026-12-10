@@ -426,7 +426,7 @@ export const BookingForm = ({
         )}
 
         <section className="bg-card rounded-xl border border-border shadow-2xs p-6 space-y-4">
-          <h3 className="text-sm font-semibold text-text-primary uppercase tracking-wider border-b border-border pb-3">
+          <h3 className="text-sm font-semibold text-text-primary capitalize border-b border-border pb-3">
             1. Customer Selection
           </h3>
 
@@ -441,15 +441,10 @@ export const BookingForm = ({
               clearErrors("customer");
             }}
           />
-          {isEditing && (
-            <p className="text-[11px] text-text-secondary">
-              Customer assignment cannot be changed on an existing booking.
-            </p>
-          )}
         </section>
 
         <section className="bg-card rounded-xl border border-border shadow-2xs p-6 space-y-4">
-          <h3 className="text-sm font-semibold text-text-primary uppercase tracking-wider border-b border-border pb-3">
+          <h3 className="text-sm font-semibold text-text-primary capitalize border-b border-border pb-3">
             2. Rental Period & Billing Type
           </h3>
 
@@ -472,7 +467,7 @@ export const BookingForm = ({
         </section>
 
         <section className="bg-card rounded-xl border border-border shadow-2xs p-6 space-y-5">
-          <h3 className="text-sm font-semibold text-text-primary uppercase tracking-wider border-b border-border pb-3">
+          <h3 className="text-sm font-semibold text-text-primary capitalize border-b border-border pb-3">
             3. Equipment Items & Availability Verification
           </h3>
 
@@ -499,7 +494,7 @@ export const BookingForm = ({
         </section>
 
         <section className="bg-card rounded-xl border border-border shadow-2xs p-6 space-y-5">
-          <h3 className="text-sm font-semibold text-text-primary uppercase tracking-wider border-b border-border pb-3">
+          <h3 className="text-sm font-semibold text-text-primary capitalize border-b border-border pb-3">
             4. Deposit, Discount, Transportation & Notes
           </h3>
 
@@ -510,7 +505,6 @@ export const BookingForm = ({
               step="0.01"
               min="0"
               error={errors.discountRupees?.message}
-              helperText="Optional discount applied before GST"
               {...register("discountRupees", {
                 valueAsNumber: true,
                 min: { value: 0, message: "Discount cannot be negative" },
@@ -541,11 +535,6 @@ export const BookingForm = ({
                 disabled={!overrideDeposit}
                 placeholder="Shop default used automatically"
                 error={errors.refundableDepositRupees?.message}
-                helperText={
-                  overrideDeposit
-                    ? "Overrides default shop deposit configuration"
-                    : "Shop default deposit rule applied automatically by backend"
-                }
                 {...register("refundableDepositRupees", {
                   valueAsNumber: true,
                   min: { value: 0, message: "Deposit cannot be negative" },
@@ -556,7 +545,7 @@ export const BookingForm = ({
 
           <div className="pt-4 border-t border-border space-y-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs font-semibold text-text-primary uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-xs font-semibold text-text-primary capitalize">
                 <Truck className="w-4 h-4 text-primary" />
                 <span>Transportation & Delivery</span>
               </div>
@@ -633,7 +622,6 @@ export const BookingForm = ({
               label="Booking Notes"
               rows={3}
               placeholder="Event setup schedule, venue contact person, cable requirements..."
-              helperText="Optional internal booking notes (max 1000 characters)"
               error={errors.notes?.message}
               {...register("notes", {
                 validate: (val) =>

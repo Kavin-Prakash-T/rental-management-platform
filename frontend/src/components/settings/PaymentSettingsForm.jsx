@@ -123,9 +123,6 @@ export const PaymentSettingsForm = ({
             <h3 className="text-base font-semibold text-text-primary">
               Payments, Tax, Deposit & Transport Fees
             </h3>
-            <p className="text-xs text-text-secondary mt-0.5">
-              Configure UPI payment details, GST rates, invoice numbering, security deposits, and delivery rates
-            </p>
           </div>
         </div>
 
@@ -143,7 +140,7 @@ export const PaymentSettingsForm = ({
       )}
 
       <div className="space-y-4">
-        <div className="flex items-center gap-2 text-xs font-semibold text-text-primary uppercase tracking-wider">
+        <div className="flex items-center gap-2 text-xs font-semibold text-text-primary capitalize">
           <Receipt className="w-4 h-4 text-primary" />
           <span>UPI & Invoicing</span>
         </div>
@@ -153,7 +150,6 @@ export const PaymentSettingsForm = ({
             label="UPI ID (VPA)"
             placeholder="rentsphere@upi"
             error={errors.upiId?.message}
-            helperText="Used to generate dynamic UPI QR codes on PDF invoices"
             {...register("upiId", {
               pattern: {
                 value: /^$|^[a-zA-Z0-9._-]+@[a-zA-Z0-9]+$/,
@@ -174,7 +170,6 @@ export const PaymentSettingsForm = ({
             placeholder="INV"
             required
             error={errors.invoicePrefix?.message}
-            helperText="1 to 10 characters (automatically uppercased)"
             {...register("invoicePrefix", {
               required: "Invoice prefix is required",
               minLength: { value: 1, message: "At least 1 character required" },
@@ -187,7 +182,6 @@ export const PaymentSettingsForm = ({
             placeholder="INR"
             required
             error={errors.currency?.message}
-            helperText="ISO currency code (e.g. INR)"
             {...register("currency", {
               required: "Currency is required",
               minLength: { value: 1, message: "Currency cannot be empty" },
@@ -199,7 +193,7 @@ export const PaymentSettingsForm = ({
 
       <div className="pt-5 border-t border-border space-y-4">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-xs font-semibold text-text-primary uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-xs font-semibold text-text-primary capitalize">
             <Receipt className="w-4 h-4 text-primary" />
             <span>GST & Tax Configuration</span>
           </div>
@@ -277,7 +271,7 @@ export const PaymentSettingsForm = ({
       </div>
 
       <div className="pt-5 border-t border-border space-y-4">
-        <div className="flex items-center gap-2 text-xs font-semibold text-text-primary uppercase tracking-wider">
+        <div className="flex items-center gap-2 text-xs font-semibold text-text-primary capitalize">
           <ShieldCheck className="w-4 h-4 text-primary" />
           <span>Default Security Deposit Configuration</span>
         </div>
@@ -307,11 +301,6 @@ export const PaymentSettingsForm = ({
             step={depositType === "fixed" ? "0.01" : "1"}
             required
             error={errors.depositConfig?.value?.message}
-            helperText={
-              depositType === "fixed"
-                ? "Entered in INR (₹); stored in backend as integer paise"
-                : "Percentage applied to booking taxable subtotal (0–100%)"
-            }
             {...register("depositConfig.value", {
               required: "Deposit value is required",
               valueAsNumber: true,
@@ -329,7 +318,7 @@ export const PaymentSettingsForm = ({
       </div>
 
       <div className="pt-5 border-t border-border space-y-4">
-        <div className="flex items-center gap-2 text-xs font-semibold text-text-primary uppercase tracking-wider">
+        <div className="flex items-center gap-2 text-xs font-semibold text-text-primary capitalize">
           <Truck className="w-4 h-4 text-primary" />
           <span>Default Transportation Arrangement Fees</span>
         </div>
@@ -341,7 +330,6 @@ export const PaymentSettingsForm = ({
             step="0.01"
             required
             error={errors.transportationFee?.baseFee?.message}
-            helperText="Amount in INR (₹), converted to paise on save"
             {...register("transportationFee.baseFee", {
               required: "Base fee is required",
               valueAsNumber: true,
@@ -355,7 +343,6 @@ export const PaymentSettingsForm = ({
             step="0.01"
             required
             error={errors.transportationFee?.perKmFee?.message}
-            helperText="Amount in INR (₹), converted to paise on save"
             {...register("transportationFee.perKmFee", {
               required: "Per-km fee is required",
               valueAsNumber: true,

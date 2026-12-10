@@ -80,14 +80,9 @@ export const RecentBookings = ({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <div>
-          <h3 className="text-base font-semibold text-text-primary">
-            Recent Bookings
-          </h3>
-          <p className="text-xs text-text-secondary mt-0.5">
-            Latest rental bookings ordered by creation date
-          </p>
-        </div>
+        <h3 className="text-base font-semibold text-text-primary">
+          Recent Bookings
+        </h3>
       </div>
 
       <DataTable

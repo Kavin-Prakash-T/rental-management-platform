@@ -223,7 +223,7 @@ const MaintenanceFormInner = ({
                 ? `Warehouse Pool: ${selectedProduct.availableQuantity ?? 0} available of ${
                     selectedProduct.totalQuantity ?? 0
                   } total (${selectedProduct.maintenanceQuantity ?? 0} in maintenance)`
-                : "Choose the equipment SKU requiring service"
+                : undefined
             }
             {...register("product", {
               required: "Please select an equipment item",
@@ -241,11 +241,9 @@ const MaintenanceFormInner = ({
           disabled={isAlreadyInProgress}
           error={errors.quantity?.message}
           helperText={
-            isAlreadyInProgress
-              ? "Locked while in progress"
-              : selectedProduct
+            selectedProduct
               ? `Max stock: ${selectedProduct.totalQuantity}`
-              : "Units under service"
+              : undefined
           }
           {...register("quantity", {
             required: "Quantity is required",
@@ -287,11 +285,6 @@ const MaintenanceFormInner = ({
                 label: "In Progress (Hold Stock in Maintenance Now)",
               },
             ]}
-            helperText={
-              watchedStatus === "in_progress"
-                ? "Immediately deducts units from warehouse Available pool"
-                : "Reserves window in availability checks without removing current shelf stock"
-            }
             {...register("status")}
           />
         )}
@@ -333,7 +326,6 @@ const MaintenanceFormInner = ({
           step="0.01"
           min="0"
           error={errors.costRupees?.message}
-          helperText="Stored accurately in backend maintenance expense records"
           {...register("costRupees", {
             valueAsNumber: true,
             min: { value: 0, message: "Cost cannot be negative" },
@@ -398,11 +390,6 @@ export const MaintenanceForm = ({
       isOpen={isOpen}
       onClose={onClose}
       title={isEditing ? "Update Maintenance Record" : "Schedule Equipment Maintenance"}
-      description={
-        isEditing
-          ? "Modify scheduled dates, repair cost, technician details, or notes."
-          : "Schedule preventive servicing or log equipment repairs with backend availability checks."
-      }
       maxWidth="max-w-2xl"
     >
       {isOpen && (

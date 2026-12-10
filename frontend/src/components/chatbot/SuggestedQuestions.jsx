@@ -19,7 +19,7 @@ export const SuggestedQuestions = ({
 }) => {
   return (
     <div className="space-y-2.5">
-      <div className="flex items-center gap-1.5 text-xs font-semibold text-text-secondary uppercase tracking-wider">
+      <div className="flex items-center gap-1.5 text-xs font-semibold text-text-secondary capitalize">
         <Sparkles className="w-3.5 h-3.5 text-primary" />
         <span>{title}</span>
       </div>

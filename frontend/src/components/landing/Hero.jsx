@@ -93,7 +93,7 @@ export const Hero = ({ business = STATIC_BUSINESS_INFO }) => {
           <div className="bg-white rounded-2xl border border-emerald-100 shadow-lg shadow-slate-200/60 overflow-hidden">
             <div className="px-5 sm:px-6 py-4 bg-primary text-white flex items-center justify-between gap-3">
               <div>
-                <p className="text-[11px] font-medium text-emerald-100 uppercase tracking-wider">
+                <p className="text-[11px] font-medium text-emerald-100 capitalize">
                   Direct Booking Desk
                 </p>
                 <h2 className="text-sm sm:text-base font-semibold">
@@ -111,7 +111,7 @@ export const Hero = ({ business = STATIC_BUSINESS_INFO }) => {
                   <Clock className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">
+                  <p className="text-[11px] font-semibold text-text-secondary capitalize">
                     Opening Hours
                   </p>
                   <p className="text-xs sm:text-sm text-text-primary font-medium mt-0.5 break-words">
@@ -125,7 +125,7 @@ export const Hero = ({ business = STATIC_BUSINESS_INFO }) => {
                   <Phone className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">
+                  <p className="text-[11px] font-semibold text-text-secondary capitalize">
                     Phone Inquiry
                   </p>
                   <a
@@ -142,7 +142,7 @@ export const Hero = ({ business = STATIC_BUSINESS_INFO }) => {
                   <Mail className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">
+                  <p className="text-[11px] font-semibold text-text-secondary capitalize">
                     Email
                   </p>
                   <a
@@ -159,7 +159,7 @@ export const Hero = ({ business = STATIC_BUSINESS_INFO }) => {
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">
+                  <p className="text-[11px] font-semibold text-text-secondary capitalize">
                     Shop Location
                   </p>
                   <p className="text-xs sm:text-sm text-text-primary font-medium mt-0.5 break-words">

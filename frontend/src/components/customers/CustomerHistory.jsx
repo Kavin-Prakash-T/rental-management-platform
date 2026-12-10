@@ -98,8 +98,8 @@ export const CustomerHistory = ({
       header: "Method",
       accessor: "paymentMethod",
       render: (val) => (
-        <span className="text-xs text-text-secondary uppercase">
-          {val?.replace("_", " ")}
+        <span className="text-xs text-text-secondary capitalize">
+          {val === "upi" ? "UPI" : val?.replace("_", " ")}
         </span>
       ),
     },
@@ -138,7 +138,7 @@ export const CustomerHistory = ({
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-card rounded-xl border border-border p-5 shadow-2xs">
-          <div className="flex items-center gap-2 text-xs font-semibold text-text-secondary uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-xs font-semibold text-text-secondary capitalize">
             <CalendarCheck className="w-4 h-4 text-primary" />
             <span>Total Bookings</span>
           </div>
@@ -154,7 +154,7 @@ export const CustomerHistory = ({
         </div>
 
         <div className="bg-card rounded-xl border border-border p-5 shadow-2xs">
-          <div className="flex items-center gap-2 text-xs font-semibold text-text-secondary uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-xs font-semibold text-text-secondary capitalize">
             <IndianRupee className="w-4 h-4 text-primary" />
             <span>Total Rental Value</span>
           </div>
@@ -170,7 +170,7 @@ export const CustomerHistory = ({
         </div>
 
         <div className="bg-card rounded-xl border border-border p-5 shadow-2xs">
-          <div className="flex items-center gap-2 text-xs font-semibold text-text-secondary uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-xs font-semibold text-text-secondary capitalize">
             <Wallet className="w-4 h-4 text-warning" />
             <span>Outstanding Balance</span>
           </div>

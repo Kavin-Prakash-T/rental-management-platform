@@ -38,14 +38,9 @@ export const OverdueRentals = ({
               <CheckCircle2 className="w-4 h-4" />
             )}
           </div>
-          <div>
-            <h3 className="text-base font-semibold text-text-primary">
-              Overdue Rentals ({overdueRentals.length})
-            </h3>
-            <p className="text-xs text-text-secondary">
-              Issued equipment past scheduled return date requiring check-in
-            </p>
-          </div>
+          <h3 className="text-base font-semibold text-text-primary">
+            Overdue Rentals ({overdueRentals.length})
+          </h3>
         </div>
       </div>
 

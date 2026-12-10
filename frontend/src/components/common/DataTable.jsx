@@ -27,7 +27,7 @@ export const DataTable = ({
               {columns.map((col, idx) => (
                 <th
                   key={col.key || idx}
-                  className={`py-3 px-4 text-xs font-semibold text-text-secondary uppercase tracking-wider select-none ${
+                  className={`py-3 px-4 text-xs font-semibold text-text-secondary capitalize select-none ${
                     col.align === "right"
                       ? "text-right"
                       : col.align === "center"

@@ -26,7 +26,7 @@ export const Services = ({ categories = [] }) => {
     <section id="services" className="py-12 sm:py-16 bg-surface border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
         <div className="max-w-2xl space-y-2">
-          <span className="text-xs font-semibold text-primary uppercase tracking-wider">
+          <span className="text-xs font-semibold text-primary capitalize">
             Our Services
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight">
@@ -63,7 +63,7 @@ export const Services = ({ categories = [] }) => {
           <div className="bg-white p-6 rounded-2xl border border-border shadow-2xs space-y-4">
             <div className="flex items-center gap-2">
               <Layers className="w-4 h-4 text-primary" />
-              <h3 className="text-sm font-semibold text-text-primary uppercase tracking-wider">
+              <h3 className="text-sm font-semibold text-text-primary capitalize">
                 Active Equipment Categories
               </h3>
             </div>

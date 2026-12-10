@@ -95,7 +95,7 @@ export const ProductDetailsCard = ({ product }) => {
         </div>
 
         <div className="pt-5">
-          <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">
+          <h3 className="text-xs font-semibold text-text-secondary capitalize mb-2">
             Description
           </h3>
           <p className="text-sm text-text-primary leading-relaxed">
@@ -108,33 +108,27 @@ export const ProductDetailsCard = ({ product }) => {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div className="bg-card rounded-xl border border-border shadow-2xs p-5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-text-secondary uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-xs font-semibold text-text-secondary capitalize">
             <IndianRupee className="w-4 h-4 text-primary" />
             <span>Daily Rental Rate</span>
           </div>
           <p className="text-2xl font-bold text-text-primary mt-2">
             {formatCurrency(product.dailyRate || 0)}
           </p>
-          <p className="text-xs text-text-secondary mt-1">Standard 24-hour billing rate</p>
         </div>
 
         <div className="bg-card rounded-xl border border-border shadow-2xs p-5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-text-secondary uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-xs font-semibold text-text-secondary capitalize">
             <Clock className="w-4 h-4 text-primary" />
             <span>Hourly Rental Rate</span>
           </div>
           <p className="text-2xl font-bold text-text-primary mt-2">
             {formatCurrency(product.hourlyRate || 0)}
           </p>
-          <p className="text-xs text-text-secondary mt-1">
-            {product.hourlyRate > 0
-              ? "Applied for hourly bookings"
-              : "Pro-rated from daily rate if hourly"}
-          </p>
         </div>
 
         <div className="bg-card rounded-xl border border-border shadow-2xs p-5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-text-secondary uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-xs font-semibold text-text-secondary capitalize">
             <Package className="w-4 h-4 text-slate-600" />
             <span>Unit Purchase Cost</span>
           </div>
@@ -149,14 +143,9 @@ export const ProductDetailsCard = ({ product }) => {
 
       <div className="bg-card rounded-xl border border-border shadow-2xs p-6">
         <div className="flex items-center justify-between mb-4">
-          <div>
-            <h3 className="text-base font-semibold text-text-primary">
-              Inventory Allocation
-            </h3>
-            <p className="text-xs text-text-secondary mt-0.5">
-              Derived stock states across {totalQty} total owned units
-            </p>
-          </div>
+          <h3 className="text-base font-semibold text-text-primary">
+            Inventory Allocation
+          </h3>
           <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-text-primary">
             Total Fleet: {totalQty}
           </span>

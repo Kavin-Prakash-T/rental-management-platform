@@ -271,7 +271,6 @@ export const Inventory = () => {
     <div className="space-y-6">
       <PageHeader
         title="Inventory & Stock Pool"
-        subtitle="Monitor real-time equipment allocation, reservations, active rentals, maintenance, and overdue returns"
         actions={
           <>
             <Button
@@ -358,7 +357,6 @@ export const Inventory = () => {
             ? `${productDetail.product.name} (${productDetail.product.sku})`
             : "Equipment Inventory Pool"
         }
-        description="Live quantity breakdown, active bookings holding stock, and ongoing maintenance"
         maxWidth="max-w-3xl"
       >
         {detailLoading && !productDetail ? (
@@ -491,7 +489,7 @@ export const Inventory = () => {
 
             {/* Active Reservations */}
             <div className="space-y-2">
-              <h4 className="text-xs font-semibold text-text-secondary uppercase tracking-wider flex items-center gap-1.5">
+              <h4 className="text-xs font-semibold text-text-secondary capitalize flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5 text-amber-600" />
                 Confirmed Reservations ({productDetail.activeReservations?.length || 0})
               </h4>
@@ -532,7 +530,7 @@ export const Inventory = () => {
 
             {/* Active Issuances */}
             <div className="space-y-2">
-              <h4 className="text-xs font-semibold text-text-secondary uppercase tracking-wider flex items-center gap-1.5">
+              <h4 className="text-xs font-semibold text-text-secondary capitalize flex items-center gap-1.5">
                 <Truck className="w-3.5 h-3.5 text-blue-600" />
                 Active Issuances / On Rent ({productDetail.activeIssuances?.length || 0})
               </h4>
@@ -581,7 +579,7 @@ export const Inventory = () => {
 
             {/* Ongoing Maintenance */}
             <div className="space-y-2">
-              <h4 className="text-xs font-semibold text-text-secondary uppercase tracking-wider flex items-center gap-1.5">
+              <h4 className="text-xs font-semibold text-text-secondary capitalize flex items-center gap-1.5">
                 <Wrench className="w-3.5 h-3.5 text-slate-600" />
                 Ongoing Maintenance ({productDetail.ongoingMaintenance?.length || 0})
               </h4>

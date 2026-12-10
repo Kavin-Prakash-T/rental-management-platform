@@ -34,7 +34,7 @@ export const Footer = ({ business = STATIC_BUSINESS_INFO }) => {
         </div>
 
         <div className="space-y-2.5">
-          <h4 className="text-xs font-semibold text-white uppercase tracking-wider">
+          <h4 className="text-xs font-semibold text-white capitalize">
             Sections
           </h4>
           <nav
@@ -66,7 +66,7 @@ export const Footer = ({ business = STATIC_BUSINESS_INFO }) => {
         </div>
 
         <div className="space-y-2.5 text-xs">
-          <h4 className="text-xs font-semibold text-white uppercase tracking-wider">
+          <h4 className="text-xs font-semibold text-white capitalize">
             Contact &amp; Hours
           </h4>
 

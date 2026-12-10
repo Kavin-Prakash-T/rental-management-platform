@@ -21,13 +21,11 @@ const TABS = [
   {
     id: "payments",
     label: "Payments, Tax & Fees",
-    description: "UPI, GST, deposits & transport",
     icon: CreditCard,
   },
   {
     id: "notifications",
     label: "Notifications",
-    description: "Reminders & email logs",
     icon: Bell,
   },
 ];
@@ -121,7 +119,6 @@ export const Settings = () => {
     <div className="space-y-6">
       <PageHeader
         title="Business Settings"
-        subtitle="Manage invoicing, UPI, tax rates, security deposits, and customer reminders"
         actions={
           <Button
             variant="outline"
@@ -186,9 +183,6 @@ export const Settings = () => {
                     >
                       {tab.label}
                     </p>
-                    <p className="text-[11px] text-text-secondary truncate">
-                      {tab.description}
-                    </p>
                   </div>
                 </button>
               );
@@ -218,7 +212,6 @@ export const Settings = () => {
                 mode="global"
                 showEntityLinks
                 title="Customer Email Notification Logs"
-                subtitle="Monitor automated booking, invoice, payment receipt, and reminder emails and retry failures"
               />
             )}
           </div>

@@ -53,14 +53,9 @@ export const UtilizationChart = ({
   return (
     <div className="bg-card rounded-xl border border-border shadow-2xs p-6 flex flex-col h-full min-w-0">
       <div className="flex items-start justify-between gap-4 mb-5">
-        <div>
-          <h3 className="text-base font-semibold text-text-primary">
-            Equipment Utilization
-          </h3>
-          <p className="text-xs text-text-secondary mt-0.5">
-            Rented unit-days vs eligible capacity ({periodDays}d window)
-          </p>
-        </div>
+        <h3 className="text-base font-semibold text-text-primary">
+          Equipment Utilization ({periodDays}d)
+        </h3>
 
         {!isLoading && utilizationData && (
           <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-icon-bg text-primary shrink-0">

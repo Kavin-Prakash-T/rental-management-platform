@@ -57,9 +57,6 @@ export const Login = () => {
           <h1 className="text-2xl font-bold text-text-primary tracking-tight">
             RentSphere Admin
           </h1>
-          <p className="text-sm text-text-secondary mt-1">
-            Sign in to access your rental business management console
-          </p>
         </div>
 
         {serverError && (
@@ -72,7 +69,7 @@ export const Login = () => {
           <Input
             label="Email or Username"
             type="text"
-            placeholder="admin@rentsphere.com or Admin"
+            placeholder="Enter admin email or username"
             icon={Mail}
             autoComplete="username"
             required
@@ -119,12 +116,6 @@ export const Login = () => {
             Sign In to Console
           </Button>
         </form>
-
-        <div className="mt-8 pt-6 border-t border-border text-center">
-          <p className="text-xs text-text-secondary">
-            Administrative management portal.
-          </p>
-        </div>
       </div>
     </div>
   );

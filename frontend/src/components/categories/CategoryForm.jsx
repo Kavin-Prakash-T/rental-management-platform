@@ -74,7 +74,6 @@ export const CategoryForm = ({
         placeholder="e.g. Sound Systems, Stage Lighting"
         required
         error={errors.name?.message}
-        helperText="Must be unique and at least 2 characters long"
         {...register("name", {
           required: "Category name is required",
           validate: (val) => {
@@ -91,7 +90,6 @@ export const CategoryForm = ({
         rows={3}
         placeholder="Describe the type of rental equipment in this category..."
         error={errors.description?.message}
-        helperText="Optional summary (max 500 characters)"
         {...register("description", {
           validate: (val) =>
             val.trim().length <= 500 || "Description cannot exceed 500 characters",
@@ -99,16 +97,9 @@ export const CategoryForm = ({
       />
 
       <div className="p-3.5 rounded-lg border border-border bg-surface/60 flex items-center justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold text-text-primary">
-            Active Category
-          </p>
-          <p className="text-[11px] text-text-secondary mt-0.5">
-            {isEditing
-              ? "Inactive categories are hidden from public catalog and new product assignments"
-              : "Make category immediately available for products"}
-          </p>
-        </div>
+        <p className="text-xs font-semibold text-text-primary">
+          Active Category
+        </p>
 
         <input
           type="checkbox"

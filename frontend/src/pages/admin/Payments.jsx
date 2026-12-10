@@ -245,7 +245,6 @@ export const Payments = () => {
     <div className="space-y-6">
       <PageHeader
         title="Manual Payment Ledger"
-        subtitle="Record verified cash, UPI & bank receipts, process security deposit refunds, and manage payment reversals"
         actions={
           <>
             <Button
@@ -440,7 +439,6 @@ export const Payments = () => {
         isOpen={Boolean(reverseTarget)}
         onClose={() => setReverseTarget(null)}
         title="Confirm Payment Reversal"
-        description="Reversing a payment voids the receipt and restores the amount onto any linked invoice balance."
         maxWidth="max-w-md"
       >
         <form onSubmit={handleReverseSubmit} className="space-y-4">

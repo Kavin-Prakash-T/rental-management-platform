@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import { Receipt, Save, AlertCircle, AlertTriangle } from "lucide-react";
+import { Receipt, Save, AlertCircle } from "lucide-react";
 import Modal from "../common/Modal.jsx";
 import Input from "../common/Input.jsx";
 import Select from "../common/Select.jsx";
@@ -113,24 +113,6 @@ const ExpenseFormInner = ({ initialExpense = null, onClose, onSuccess }) => {
         </div>
       )}
 
-      {watchedCategory === "maintenance" && (
-        <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 flex items-start gap-2 text-xs text-amber-900">
-          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-          <span>
-            Repair costs tracked inside <strong>Equipment Maintenance</strong> are already included in operating analytics. Only log unlinked overhead repairs here to avoid double-counting.
-          </span>
-        </div>
-      )}
-
-      {watchedCategory === "fuel" && (
-        <div className="p-3 rounded-lg bg-slate-50 border border-border flex items-start gap-2 text-xs text-text-secondary">
-          <AlertTriangle className="w-4 h-4 text-slate-600 shrink-0 mt-0.5" />
-          <span>
-            Customer-direct external carrier charges and pass-through bookings are handled under <strong>External Transportation</strong> — do not double-count carrier pass-through payments as shop expenses.
-          </span>
-        </div>
-      )}
-
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Select
           label="Expense Category"
@@ -240,11 +222,6 @@ export const ExpenseForm = ({
       isOpen={isOpen}
       onClose={onClose}
       title={isEditing ? "Edit Operating Expense" : "Record Business Expense"}
-      description={
-        isEditing
-          ? "Update expense category, amount, date, payment method, or notes."
-          : "Record shop operating expenses accurately in RentSphere ledger."
-      }
       maxWidth="max-w-xl"
     >
       {isOpen && (

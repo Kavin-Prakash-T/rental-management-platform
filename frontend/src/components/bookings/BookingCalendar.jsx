@@ -154,7 +154,7 @@ export const BookingCalendar = ({
               {WEEKDAYS.map((day) => (
                 <div
                   key={day}
-                  className="py-2.5 px-3 text-xs font-semibold text-text-secondary uppercase tracking-wider text-center"
+                  className="py-2.5 px-3 text-xs font-semibold text-text-secondary capitalize text-center"
                 >
                   {day}
                 </div>

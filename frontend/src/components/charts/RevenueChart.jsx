@@ -57,14 +57,9 @@ export const RevenueChart = ({ data = [], year, isLoading = false }) => {
   return (
     <div className="bg-card rounded-xl border border-border shadow-2xs p-6 flex flex-col h-full min-w-0">
       <div className="flex items-start justify-between gap-4 mb-5">
-        <div>
-          <h3 className="text-base font-semibold text-text-primary">
-            Revenue vs Operating Expenses
-          </h3>
-          <p className="text-xs text-text-secondary mt-0.5">
-            Monthly billed rental revenue compared with active expenses {year ? `(${year})` : ""}
-          </p>
-        </div>
+        <h3 className="text-base font-semibold text-text-primary">
+          Revenue vs Operating Expenses{year ? ` (${year})` : ""}
+        </h3>
       </div>
 
       {isLoading ? (

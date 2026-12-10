@@ -82,11 +82,7 @@ export const InventorySummary = ({
         <StockStatusCard
           title="Maintenance"
           value={maintenance}
-          subtitle={
-            damaged > 0
-              ? `${damaged} marked damaged`
-              : "In service / inspection"
-          }
+          subtitle={damaged > 0 ? `${damaged} marked damaged` : undefined}
           icon={Wrench}
           iconBgClass="bg-slate-100 text-slate-600"
           subtitleClass={damaged > 0 ? "text-danger" : "text-text-secondary"}
@@ -96,11 +92,6 @@ export const InventorySummary = ({
         <StockStatusCard
           title="Overdue Rentals"
           value={overdueCount}
-          subtitle={
-            overdueCount > 0
-              ? "Click to inspect overdue"
-              : "All rentals on schedule"
-          }
           icon={AlertTriangle}
           iconBgClass={
             overdueCount > 0

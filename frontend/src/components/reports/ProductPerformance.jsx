@@ -15,14 +15,9 @@ export const ProductPerformance = ({ data = null, isLoading = false }) => {
 
       <div className="bg-card rounded-xl border border-border shadow-2xs overflow-hidden">
         <div className="px-6 py-4 border-b border-border flex items-center justify-between">
-          <div>
-            <h3 className="text-base font-semibold text-text-primary">
-              Best-Performing Rental Equipment
-            </h3>
-            <p className="text-xs text-text-secondary mt-0.5">
-              Ranked by total units rented and billed equipment revenue across confirmed/active/completed bookings
-            </p>
-          </div>
+          <h3 className="text-base font-semibold text-text-primary">
+            Best-Performing Rental Equipment
+          </h3>
           <span className="text-xs font-medium text-text-secondary">
             Top {mostRented.length} SKU(s)
           </span>
@@ -44,7 +39,7 @@ export const ProductPerformance = ({ data = null, isLoading = false }) => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm border-collapse">
               <thead>
-                <tr className="bg-slate-50/75 border-b border-border text-xs font-semibold text-text-secondary uppercase tracking-wider">
+                <tr className="bg-slate-50/75 border-b border-border text-xs font-semibold text-text-secondary capitalize">
                   <th className="py-3 px-4">Equipment</th>
                   <th className="py-3 px-4">Category</th>
                   <th className="py-3 px-4 text-center">Units Rented</th>

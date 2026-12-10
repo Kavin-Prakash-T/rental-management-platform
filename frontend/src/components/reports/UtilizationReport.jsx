@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Activity, Clock, Boxes, Info } from "lucide-react";
+import { Activity, Clock, Boxes } from "lucide-react";
 import StatCard from "../dashboard/StatCard.jsx";
 import UtilizationChart from "../charts/UtilizationChart.jsx";
 import Skeleton from "../common/Skeleton.jsx";
@@ -23,7 +23,6 @@ export const UtilizationReport = ({ data = null, isLoading = false }) => {
         <StatCard
           title="Rented Unit-Days"
           value={data?.fleetRentedUnitDays ?? 0}
-          subtitle="Active unit-days booked"
           icon={Clock}
           iconBgClass="bg-slate-100 text-slate-700"
           isLoading={isLoading}
@@ -38,13 +37,6 @@ export const UtilizationReport = ({ data = null, isLoading = false }) => {
           isLoading={isLoading}
         />
       </div>
-
-      {data?.definition && (
-        <div className="p-3.5 rounded-xl bg-slate-50 border border-border flex items-start gap-2 text-xs text-text-secondary">
-          <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-          <span>{data.definition}</span>
-        </div>
-      )}
 
       <UtilizationChart utilizationData={data} isLoading={isLoading} />
 
@@ -71,7 +63,7 @@ export const UtilizationReport = ({ data = null, isLoading = false }) => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm border-collapse">
               <thead>
-                <tr className="bg-slate-50/75 border-b border-border text-xs font-semibold text-text-secondary uppercase tracking-wider">
+                <tr className="bg-slate-50/75 border-b border-border text-xs font-semibold text-text-secondary capitalize">
                   <th className="py-3 px-4">Equipment</th>
                   <th className="py-3 px-4">Category</th>
                   <th className="py-3 px-4 text-center">Units</th>

@@ -10,7 +10,6 @@ import {
   Plus,
   ChevronDown,
   AlertTriangle,
-  Info,
   Wallet,
   Receipt,
   CreditCard,
@@ -305,7 +304,6 @@ export const Dashboard = () => {
       <div className="space-y-6">
         <PageHeader
           title="Dashboard"
-          subtitle="Overview of your event rental operations and financial metrics"
         />
         <ErrorState
           title="Unable to load dashboard"
@@ -320,7 +318,6 @@ export const Dashboard = () => {
     <div className="space-y-6">
       <PageHeader
         title="Dashboard"
-        subtitle="Overview of rental operations, inventory utilization, and financial health"
         actions={
           <>
             <Button
@@ -350,7 +347,7 @@ export const Dashboard = () => {
 
               {exportMenuOpen && (
                 <div className="absolute right-0 mt-2 w-56 bg-card border border-border rounded-xl shadow-lg py-1.5 z-30">
-                  <p className="px-3.5 py-1.5 text-[11px] font-semibold text-text-secondary uppercase tracking-wider border-b border-border">
+                  <p className="px-3.5 py-1.5 text-[11px] font-semibold text-text-secondary capitalize border-b border-border">
                     Export CSV ({periodLabel})
                   </p>
                   {EXPORT_OPTIONS.map((opt) => (
@@ -498,18 +495,9 @@ export const Dashboard = () => {
 
       <div className="bg-card rounded-xl border border-border shadow-2xs p-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-border">
-          <div>
-            <h3 className="text-sm font-semibold text-text-primary">
-              Financial Accounting Breakdown ({periodLabel})
-            </h3>
-            <p className="text-xs text-text-secondary">
-              Distinguishing billed accrual revenue, actual verified cash collections, receivables, and deposit liabilities
-            </p>
-          </div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-text-secondary bg-slate-100 px-2.5 py-1 rounded-md self-start sm:self-auto">
-            <Info className="w-3.5 h-3.5 text-primary" />
-            {financials.accountingBasis?.method || "Accrual & Cash Distinction"}
-          </span>
+          <h3 className="text-sm font-semibold text-text-primary">
+            Financial Accounting Breakdown ({periodLabel})
+          </h3>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -521,9 +509,6 @@ export const Dashboard = () => {
             <p className="text-base font-bold text-text-primary">
               {isLoading ? "..." : formatCurrency(financials.invoicedRentalRevenue || 0)}
             </p>
-            <p className="text-[11px] text-text-secondary mt-0.5">
-              Billed rental + arrangement fees
-            </p>
           </div>
 
           <div className="p-3.5 rounded-lg bg-surface border border-border/70">
@@ -533,9 +518,6 @@ export const Dashboard = () => {
             </div>
             <p className="text-base font-bold text-emerald-700">
               {isLoading ? "..." : formatCurrency(financials.verifiedPaymentsCollected || 0)}
-            </p>
-            <p className="text-[11px] text-text-secondary mt-0.5">
-              Actual cash, UPI & bank receipts
             </p>
           </div>
 
@@ -547,9 +529,6 @@ export const Dashboard = () => {
             <p className="text-base font-bold text-amber-700">
               {isLoading ? "..." : formatCurrency(financials.outstandingInvoiceBalances || 0)}
             </p>
-            <p className="text-[11px] text-text-secondary mt-0.5">
-              Unpaid invoice receivables
-            </p>
           </div>
 
           <div className="p-3.5 rounded-lg bg-surface border border-border/70">
@@ -560,9 +539,6 @@ export const Dashboard = () => {
             <p className="text-base font-bold text-text-primary">
               {isLoading ? "..." : formatCurrency(financials.monthlyOperatingExpenses || 0)}
             </p>
-            <p className="text-[11px] text-text-secondary mt-0.5">
-              Active non-voided expenses
-            </p>
           </div>
 
           <div className="p-3.5 rounded-lg bg-surface border border-border/70">
@@ -572,9 +548,6 @@ export const Dashboard = () => {
             </div>
             <p className="text-base font-bold text-text-primary">
               {isLoading ? "..." : formatCurrency(financials.refundableDepositsHeld || 0)}
-            </p>
-            <p className="text-[11px] text-text-secondary mt-0.5">
-              Liability (excluded from income)
             </p>
           </div>
         </div>
