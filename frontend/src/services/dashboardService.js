@@ -27,27 +27,6 @@ export const dashboardService = {
     return response.data;
   },
 
-  getRevenueAnalytics: async (filters = {}) => {
-    const response = await api.get("/reports/revenue", {
-      params: buildCleanParams(filters),
-    });
-    return response.data;
-  },
-
-  getExpenseAnalytics: async (filters = {}) => {
-    const response = await api.get("/reports/expenses", {
-      params: buildCleanParams(filters),
-    });
-    return response.data;
-  },
-
-  getProfitAnalytics: async (filters = {}) => {
-    const response = await api.get("/reports/profit", {
-      params: buildCleanParams(filters),
-    });
-    return response.data;
-  },
-
   getProductPerformance: async (filters = {}) => {
     const response = await api.get("/reports/products", {
       params: buildCleanParams(filters),

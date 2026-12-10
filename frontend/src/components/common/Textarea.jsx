@@ -8,7 +8,6 @@ export const Textarea = ({
   defaultValue,
   onChange,
   error,
-  helperText,
   disabled = false,
   required = false,
   className = "",
@@ -48,8 +47,6 @@ export const Textarea = ({
 
       {error ? (
         <p className="text-xs text-danger font-medium">{error}</p>
-      ) : helperText ? (
-        <p className="text-xs text-text-secondary">{helperText}</p>
       ) : null}
     </div>
   );

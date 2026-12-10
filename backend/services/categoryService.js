@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 import Category from "../models/Category.js";
 import ApiError from "../utils/ApiError.js";
 
-export const generateSlug = (name) => {
+const generateSlug = (name) => {
   return name
     .toLowerCase()
     .trim()

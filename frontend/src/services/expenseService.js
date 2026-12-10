@@ -52,11 +52,6 @@ export const expenseService = {
     return response.data;
   },
 
-  getExpenseById: async (id) => {
-    const response = await api.get(`/expenses/${id}`);
-    return response.data;
-  },
-
   updateExpense: async (id, payload) => {
     const response = await api.patch(`/expenses/${id}`, payload);
     return response.data;

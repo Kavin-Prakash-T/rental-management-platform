@@ -1,12 +1,12 @@
 import Customer from "../models/Customer.js";
 import ApiError from "../utils/ApiError.js";
 
-export const normalizePhone = (phone) => {
+const normalizePhone = (phone) => {
   if (!phone) return "";
   return phone.replace(/[\s\-()]/g, "");
 };
 
-export const normalizeEmail = (email) => {
+const normalizeEmail = (email) => {
   if (!email || !email.trim()) return undefined;
   return email.trim().toLowerCase();
 };

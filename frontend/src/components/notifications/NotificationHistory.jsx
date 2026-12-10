@@ -51,7 +51,6 @@ export const NotificationHistory = ({
   bookingId = null,
   canSendReturnReminder = false,
   title = "Customer Email Notifications",
-  subtitle,
   showEntityLinks = false,
   emptyMessage = "No customer email notifications recorded yet.",
 }) => {
@@ -254,9 +253,6 @@ export const NotificationHistory = ({
             <h3 className="text-base font-semibold text-text-primary truncate">
               {title}
             </h3>
-            {subtitle && (
-              <p className="text-xs text-text-secondary truncate">{subtitle}</p>
-            )}
           </div>
         </div>
 

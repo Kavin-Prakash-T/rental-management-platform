@@ -11,7 +11,7 @@ import {
   generateUpiQrDataUrl,
 } from "../utils/qrCode.js";
 
-export const generateInvoiceNumber = async (prefix = "INV") => {
+const generateInvoiceNumber = async (prefix = "INV") => {
   const cleanPrefix = (prefix || "INV").trim().toUpperCase();
   const yearMonth = new Date().toISOString().slice(0, 7).replace("-", "");
   let invoiceNumber = "";

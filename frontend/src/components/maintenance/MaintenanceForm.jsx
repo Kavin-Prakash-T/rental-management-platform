@@ -75,7 +75,6 @@ const MaintenanceFormInner = ({
   });
 
   const watchedProductId = useWatch({ control, name: "product" });
-  const watchedStatus = useWatch({ control, name: "status" });
 
   const selectedProduct = useMemo(
     () => products.find((p) => p._id === watchedProductId) || initialRecord?.product || null,

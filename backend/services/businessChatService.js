@@ -1,7 +1,7 @@
 import * as analyticsService from "./analyticsService.js";
 import * as dashboardService from "./dashboardService.js";
 
-export const serviceAdapters = {
+const serviceAdapters = {
   getProfitAnalytics: analyticsService.getProfitAnalytics,
   getExpenseAnalytics: analyticsService.getExpenseAnalytics,
   getProductPerformanceAnalytics: analyticsService.getProductPerformanceAnalytics,

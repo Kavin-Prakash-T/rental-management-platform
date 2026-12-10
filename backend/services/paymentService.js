@@ -4,7 +4,7 @@ import Booking from "../models/Booking.js";
 import ApiError from "../utils/ApiError.js";
 import { withInventoryTransaction } from "./availabilityService.js";
 
-export const generatePaymentNumber = async (prefix = "PAY") => {
+const generatePaymentNumber = async (prefix = "PAY") => {
   const cleanPrefix = (prefix || "PAY").trim().toUpperCase();
   const yearMonth = new Date().toISOString().slice(0, 7).replace("-", "");
   let paymentNumber = "";
@@ -58,7 +58,7 @@ export const createPayment = async (paymentData, adminId) => {
   }
 
   let targetInvoiceId = paymentData.invoice || null;
-  let activeInvoice = null;
+  let activeInvoice;
 
   if (targetInvoiceId) {
     activeInvoice = await Invoice.findById(targetInvoiceId);

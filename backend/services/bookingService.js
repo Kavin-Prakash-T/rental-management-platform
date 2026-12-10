@@ -1,4 +1,3 @@
-import mongoose from "mongoose";
 import Booking from "../models/Booking.js";
 import Product from "../models/Product.js";
 import Customer from "../models/Customer.js";
@@ -10,7 +9,7 @@ import {
   withInventoryTransaction,
 } from "./availabilityService.js";
 
-export const generateBookingNumber = async () => {
+const generateBookingNumber = async () => {
   let exists = true;
   let bookingNumber = "";
   let attempts = 0;
@@ -26,7 +25,7 @@ export const generateBookingNumber = async () => {
   return bookingNumber;
 };
 
-export const calculateBookingPricing = async (
+const calculateBookingPricing = async (
   itemsInput,
   startDate,
   endDate,
@@ -40,7 +39,7 @@ export const calculateBookingPricing = async (
   const reqEnd = new Date(endDate);
   const diffMs = reqEnd.getTime() - reqStart.getTime();
 
-  let duration = 1;
+  let duration;
   if (rentalType === "hourly") {
     duration = Math.max(1, Math.ceil(diffMs / (1000 * 60 * 60)));
   } else {

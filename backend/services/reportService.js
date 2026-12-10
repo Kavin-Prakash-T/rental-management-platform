@@ -44,13 +44,9 @@ export const getMaintenanceReport = async (filters = {}) => {
   return await analyticsService.getMaintenanceAnalytics(filters);
 };
 
-export const getTransportationReport = async (filters = {}) => {
-  return await analyticsService.getTransportationRevenueAnalytics(filters);
-};
-
 export const generateReportCsv = async (reportType, filters = {}) => {
-  let headers = [];
-  let rows = [];
+  let headers;
+  let rows;
 
   switch (reportType) {
     case "revenue": {

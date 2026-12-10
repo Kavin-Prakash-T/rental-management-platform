@@ -5,7 +5,6 @@ export const Modal = ({
   isOpen,
   onClose,
   title,
-  description,
   children,
   maxWidth = "max-w-lg",
   showCloseButton = true,
@@ -57,11 +56,6 @@ export const Modal = ({
                 >
                   {title}
                 </h3>
-              )}
-              {description && (
-                <p className="text-xs text-text-secondary mt-1">
-                  {description}
-                </p>
               )}
             </div>
 

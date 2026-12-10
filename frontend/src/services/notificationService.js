@@ -40,11 +40,6 @@ export const getNotificationLogs = async (params = {}) => {
   return response.data;
 };
 
-export const getNotificationById = async (id) => {
-  const response = await api.get(`/notifications/${id}`);
-  return response.data;
-};
-
 export const retryNotification = async (id) => {
   const response = await api.post(`/notifications/${id}/retry`);
   return response.data;
@@ -100,7 +95,6 @@ export const getEntityNotificationLogs = async ({
 
 export default {
   getNotificationLogs,
-  getNotificationById,
   retryNotification,
   sendReturnReminder,
   getEntityNotificationLogs,

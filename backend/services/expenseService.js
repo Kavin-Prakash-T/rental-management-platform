@@ -3,7 +3,7 @@ import Maintenance from "../models/Maintenance.js";
 import Transport from "../models/Transport.js";
 import ApiError from "../utils/ApiError.js";
 
-export const generateExpenseNumber = async (prefix = "EXP") => {
+const generateExpenseNumber = async (prefix = "EXP") => {
   const cleanPrefix = (prefix || "EXP").trim().toUpperCase();
   const yearMonth = new Date().toISOString().slice(0, 7).replace("-", "");
   let expenseNumber = "";

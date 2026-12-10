@@ -2,7 +2,7 @@ import Product from "../models/Product.js";
 import Category from "../models/Category.js";
 import ApiError from "../utils/ApiError.js";
 
-export const generateSKU = async (name, categoryName = "EQ") => {
+const generateSKU = async (name, categoryName = "EQ") => {
   const catPart = (categoryName || "EQ").replace(/[^a-zA-Z0-9]/g, "").slice(0, 3).toUpperCase() || "EQ";
   const namePart = name.replace(/[^a-zA-Z0-9]/g, "").slice(0, 3).toUpperCase() || "PRD";
 

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { Receipt, Save, AlertCircle } from "lucide-react";
 import Modal from "../common/Modal.jsx";
 import Input from "../common/Input.jsx";
@@ -30,7 +30,6 @@ const ExpenseFormInner = ({ initialExpense = null, onClose, onSuccess }) => {
 
   const {
     register,
-    control,
     handleSubmit,
     setError,
     formState: { errors, isSubmitting },
@@ -48,8 +47,6 @@ const ExpenseFormInner = ({ initialExpense = null, onClose, onSuccess }) => {
       notes: initialExpense?.notes || "",
     },
   });
-
-  const watchedCategory = useWatch({ control, name: "category" });
 
   const onSubmit = async (data) => {
     setServerError("");

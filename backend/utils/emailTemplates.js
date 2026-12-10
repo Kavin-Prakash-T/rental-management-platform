@@ -218,7 +218,7 @@ export const invoicePdfTemplate = ({ invoice, customer, business }) => {
   };
 };
 
-export const paymentReceiptTemplate = ({ payment, invoice, booking, customer, business }) => {
+export const paymentReceiptTemplate = ({ payment, invoice, customer, business }) => {
   const content = `
     <h2 style="margin: 0 0 8px 0; font-size: 18px; color: #0f172a;">Payment Received</h2>
     <p style="margin: 0 0 16px 0; font-size: 14px; color: #475569;">

@@ -411,7 +411,7 @@ export const retryNotification = async (logId) => {
     throw ApiError.notFound("Notification record not found");
   }
 
-  const { entityType, entityId } = log.relatedEntity;
+  const { entityId } = log.relatedEntity;
 
   switch (log.notificationType) {
     case "booking_confirmation": {

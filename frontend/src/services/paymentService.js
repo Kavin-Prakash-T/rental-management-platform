@@ -30,11 +30,6 @@ export const paymentService = {
     return response.data;
   },
 
-  getPaymentById: async (id) => {
-    const response = await api.get(`/payments/${id}`);
-    return response.data;
-  },
-
   getPaymentsByInvoice: async (invoiceId) => {
     const response = await api.get(`/payments/invoice/${invoiceId}`);
     return response.data;

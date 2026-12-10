@@ -65,13 +65,6 @@ export const reportService = {
     return response.data;
   },
 
-  getCustomerReport: async (filters = {}) => {
-    const response = await api.get("/reports/customers", {
-      params: buildParams(filters),
-    });
-    return response.data;
-  },
-
   getOutstandingReport: async (filters = {}) => {
     const response = await api.get("/reports/outstanding", {
       params: buildParams(filters),

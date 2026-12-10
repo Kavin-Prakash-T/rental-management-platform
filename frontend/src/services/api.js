@@ -15,7 +15,7 @@ export const setClientCsrfToken = (token) => {
   currentCsrfToken = token;
 };
 
-export const getClientCsrfToken = () => {
+const getClientCsrfToken = () => {
   return currentCsrfToken || getCookie("csrfToken");
 };
 
