@@ -132,7 +132,7 @@ const settingsSchema = new mongoose.Schema(
       },
       reminderHourIST: {
         type: Number,
-        default: 9,
+        default: 8,
         min: 0,
         max: 23,
       },

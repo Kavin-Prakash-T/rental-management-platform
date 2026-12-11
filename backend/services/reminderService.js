@@ -1,5 +1,6 @@
 import Booking from "../models/Booking.js";
 import NotificationLog from "../models/NotificationLog.js";
+import Settings from "../models/Settings.js";
 import {
   sendUpcomingReturnReminder,
   sendOverdueRentalReminder,
@@ -20,7 +21,31 @@ export const processAutomatedRentalReminders = async ({ batchSize = 25 } = {}) =
   const now = new Date();
   const kolkataDateStr = getKolkataDateString(now);
 
-  const upcomingWindowEnd = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+  const settings = await Settings.getSettings();
+  const reminderPrefs = settings?.returnReminderPreferences || {};
+
+  if (reminderPrefs.enabled === false) {
+    return {
+      executedAt: now.toISOString(),
+      kolkataDate: kolkataDateStr,
+      skipped: true,
+      reason: "Automated return reminders are disabled in settings",
+      upcomingFound: 0,
+      overdueFound: 0,
+      upcomingSent: 0,
+      upcomingSkippedDuplicate: 0,
+      upcomingSkippedNoEmail: 0,
+      upcomingFailed: 0,
+      overdueSent: 0,
+      overdueSkippedDuplicate: 0,
+      overdueSkippedNoEmail: 0,
+      overdueFailed: 0,
+      details: [],
+    };
+  }
+
+  const remindDays = Math.max(1, Number(reminderPrefs.remindDaysBefore ?? 1) || 1);
+  const upcomingWindowEnd = new Date(now.getTime() + remindDays * 24 * 60 * 60 * 1000);
 
   const [upcomingBookings, overdueBookings] = await Promise.all([
     Booking.find({
