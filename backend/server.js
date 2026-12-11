@@ -1,4 +1,6 @@
 import "dotenv/config";
+import path from "path";
+import { fileURLToPath } from "url";
 import express from "express";
 import helmet from "helmet";
 import morgan from "morgan";
@@ -31,6 +33,13 @@ import cronRoutes from "./routes/cronRoutes.js";
 
 const app = express();
 
+app.set("trust proxy", 1);
+
+const allowedOrigins = (process.env.FRONTEND_URL || "")
+  .split(",")
+  .map((o) => o.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
 app.use(helmet());
 app.use(morgan("dev"));
 app.use(express.json({ limit: "10kb" }));
@@ -38,12 +47,33 @@ app.use(express.urlencoded({ extended: true, limit: "10kb" }));
 app.use(cookieParser());
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL,
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true);
+      const normalizedOrigin = origin.trim().replace(/\/+$/, "");
+      if (allowedOrigins.includes(normalizedOrigin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
   })
 );
 
-app.get("/api/health", (_req, res) => {
+app.get("/", (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "RentSphere API is running",
+  });
+});
+
+app.get("/api/health", async (_req, res) => {
+  let dbError = null;
+  try {
+    await connectDB();
+  } catch (err) {
+    dbError = err.message;
+  }
+
   const dbState = mongoose.connection.readyState;
   const dbStatus = {
     0: "disconnected",
@@ -57,10 +87,19 @@ app.get("/api/health", (_req, res) => {
   res.status(status).json({
     success: dbState === 1,
     message: dbState === 1 ? "RentSphere API is running" : "Database unavailable",
-    environment: process.env.NODE_ENV || "development",
     database: dbStatus,
+    ...(dbError ? { error: dbError } : {}),
     timestamp: new Date().toISOString(),
   });
+});
+
+app.use("/api", async (_req, _res, next) => {
+  try {
+    await connectDB();
+    return next();
+  } catch (err) {
+    return next(err);
+  }
 });
 
 app.use("/api/auth", authRoutes);
@@ -96,7 +135,11 @@ const start = async () => {
   });
 };
 
-if (!process.env.VERCEL && process.env.NODE_ENV !== "test") {
+const isMainModule =
+  Boolean(process.argv[1]) &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isMainModule) {
   start().catch((err) => {
     console.error("💥  Failed to start server:", err.message);
     process.exit(1);

@@ -9,6 +9,7 @@ try {
 
 let cachedConn = null;
 let cachedPromise = null;
+let listenersAttached = false;
 
 const connectDB = async () => {
   if (cachedConn && mongoose.connection.readyState === 1) {
@@ -16,6 +17,9 @@ const connectDB = async () => {
   }
 
   const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    throw new Error("MONGODB_URI environment variable is not configured.");
+  }
 
   if (cachedPromise) {
     cachedConn = await cachedPromise;
@@ -28,21 +32,25 @@ const connectDB = async () => {
     maxPoolSize: 10,
   };
 
-  mongoose.connection.on("connected", () => {
-    const host = mongoose.connection.host ?? "unknown host";
-    const dbName = mongoose.connection.name ?? "unknown db";
-    console.log(`✅  MongoDB connected → host: ${host}  db: ${dbName}`);
-  });
+  if (!listenersAttached) {
+    listenersAttached = true;
 
-  mongoose.connection.on("error", (err) => {
-    console.error(`❌  MongoDB connection error: ${err.message}`);
-  });
+    mongoose.connection.on("connected", () => {
+      const host = mongoose.connection.host ?? "unknown host";
+      const dbName = mongoose.connection.name ?? "unknown db";
+      console.log(`✅  MongoDB connected → host: ${host}  db: ${dbName}`);
+    });
 
-  mongoose.connection.on("disconnected", () => {
-    console.warn("⚠️   MongoDB disconnected.");
-    cachedConn = null;
-    cachedPromise = null;
-  });
+    mongoose.connection.on("error", (err) => {
+      console.error(`❌  MongoDB connection error: ${err.message}`);
+    });
+
+    mongoose.connection.on("disconnected", () => {
+      console.warn("⚠️   MongoDB disconnected.");
+      cachedConn = null;
+      cachedPromise = null;
+    });
+  }
 
   cachedPromise = mongoose.connect(uri, options).then((m) => m.connection);
 
